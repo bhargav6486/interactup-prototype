@@ -1,0 +1,80 @@
+/**
+ * InteractUp Design Tokens — Option A: Civic Stage
+ *
+ * Typography:
+ *   Display: Fraunces (SIL Open Font License 1.1)
+ *   Body:    Plus Jakarta Sans (SIL Open Font License 1.1)
+ *   Rationale: Fraunces brings editorial stage authority to headlines while
+ *   Plus Jakarta Sans delivers crisp, accessible legibility for dense student
+ *   and partner interfaces.
+ *
+ * Verified WCAG 2.1 Contrast Ratios (via scripts/check-contrast.py):
+ *   - ink-primary (#111827) on bg-ivory (#FAF8F5):           16.73:1 [AAA]
+ *   - ink-primary (#111827) on bg-surface (#FFFFFF):         17.74:1 [AAA]
+ *   - ink-primary (#111827) on bg-stone (#F1EDE6):           15.20:1 [AAA]
+ *   - ink-secondary (#374151) on bg-ivory (#FAF8F5):          9.72:1 [AAA]
+ *   - ink-secondary (#374151) on bg-surface (#FFFFFF):       10.31:1 [AAA]
+ *   - ink-secondary (#374151) on bg-stone (#F1EDE6):          8.83:1 [AAA]
+ *   - ink-muted (#4B5563) on bg-ivory (#FAF8F5):              7.13:1 [AAA]
+ *   - ink-muted (#4B5563) on bg-surface (#FFFFFF):            7.56:1 [AAA]
+ *   - ink-muted (#4B5563) on bg-stone (#F1EDE6):              6.48:1 [AA]
+ *   - accent-terracotta (#C2410C) on bg-ivory (#FAF8F5):      4.89:1 [AA]
+ *   - accent-terracotta (#C2410C) on bg-surface (#FFFFFF):    5.18:1 [AA]
+ *   - accent-terracotta-hover (#9A3412) on bg-stone (#F1EDE6):6.26:1 [AA]
+ *   - bg-surface (#FFFFFF) on accent-terracotta (#C2410C):    5.18:1 [AA]
+ *   - bg-surface (#FFFFFF) on accent-terracotta-hover (#9A3412): 7.31:1 [AAA]
+ *   - accent-forest (#0F5132) on bg-ivory (#FAF8F5):          8.83:1 [AAA]
+ *   - accent-forest (#0F5132) on bg-surface (#FFFFFF):        9.36:1 [AAA]
+ *   - accent-forest (#0F5132) on bg-stone (#F1EDE6):          8.02:1 [AAA]
+ *   - bg-surface (#FFFFFF) on accent-forest (#0F5132):        9.36:1 [AAA]
+ *   - ink-on-dark (#FAF8F5) on bg-stage (#111827):           16.73:1 [AAA]
+ *   - muted-on-dark (#D1D5DB) on bg-stage (#111827):         12.04:1 [AAA]
+ *   - accent-on-dark (#FB923C) on bg-stage (#111827):         7.84:1 [AAA]
+ */
+
+:root {
+  /* Surfaces */
+  --bg-ivory: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-stone: #F1EDE6;
+  --bg-stage: #111827;
+
+  /* Ink */
+  --ink-primary: #111827;
+  --ink-secondary: #374151;
+  --ink-muted: #4B5563;
+  --ink-on-dark: #FAF8F5;
+  --muted-on-dark: #D1D5DB;
+
+  /* Brand Accents */
+  --accent-terracotta: #C2410C;
+  --accent-terracotta-hover: #9A3412;
+  --accent-forest: #0F5132;
+  --accent-on-dark: #FB923C;
+
+  /* Borders */
+  --border-subtle: #E5DFD5;
+  --border-strong: #111827;
+
+  /* Semantic Theme Aliases (Civic Stage -> shadcn-compatible tokens) */
+  --background: var(--bg-ivory);
+  --foreground: var(--ink-primary);
+  --muted: var(--bg-stone);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--border-subtle);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink-primary);
+  --primary: var(--accent-terracotta);
+  --ring: var(--accent-terracotta);
+  --chart-1: var(--accent-terracotta);
+  --chart-2: var(--accent-forest);
+  --chart-3: var(--ink-primary);
+  --chart-4: var(--accent-terracotta);
+  --chart-5: var(--accent-forest);
+
+  /* Radii & Layout */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --max-width: 76rem;
+}
