@@ -19,7 +19,7 @@ export function HomeCollaborateTrigger({
     <button
       type="button"
       onClick={() => openCollaborate("member", { sourcePage })}
-      className="btn-primary-glass press group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-terracotta py-2 pl-5 pr-2 text-base font-semibold text-surface transition-colors duration-150 hover:bg-terracotta-hover"
+      className="glass-strong press group inline-flex min-h-[48px] items-center gap-3 rounded-full py-2 pl-5 pr-2 text-base font-semibold text-ink transition-colors duration-150 hover:bg-surface"
     >
       <span className="relative block h-5 overflow-hidden leading-5">
         <span className="flex flex-col transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1/2">
@@ -30,7 +30,7 @@ export function HomeCollaborateTrigger({
         </span>
       </span>
       <span
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface text-terracotta transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stage text-ivory transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
         aria-hidden="true"
       >
         <ArrowRight className="h-3.5 w-3.5" />

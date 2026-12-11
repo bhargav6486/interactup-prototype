@@ -47,11 +47,11 @@ export default async function InitiativeDetailPage({
         description={initiative.summary}
       />
 
-      <section className="clip-reveal mx-auto max-w-[var(--max-width)] space-y-10 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <section className="section-clip mx-auto max-w-[var(--max-width)] space-y-10 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <div>
           <Link
             href="/initiatives"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-ink"
+            className="link-underline inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             All 13 initiatives
@@ -59,14 +59,14 @@ export default async function InitiativeDetailPage({
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
+          <div className="glass-strong rounded-[20px] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-semibold text-ink">Who it suits</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-secondary">
               {initiative.whoItSuits}
             </p>
           </div>
 
-          <div className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
+          <div className="glass-strong rounded-[20px] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-semibold text-ink">How to join</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-secondary">
               {initiative.howToJoin}
@@ -84,29 +84,30 @@ export default async function InitiativeDetailPage({
           </div>
         </div>
 
-        <div className="border-t border-border-subtle pt-10">
+        <div className="border-t border-border-subtle/70 pt-10">
           <h2 className="font-display text-2xl font-semibold text-ink">Related initiatives</h2>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {related.map((rel) => (
-              <Link
-                key={rel.slug}
-                href={`/initiatives/${rel.slug}`}
-                className="hover-lift flex flex-col justify-between rounded-[20px] border border-border-subtle bg-surface p-6 hover:border-ink/40"
-              >
-                <div>
-                  <span className="text-xs font-semibold tracking-[0.04em] text-terracotta">
-                    {rel.track}
+              <div key={rel.slug} className="card-rise">
+                <Link
+                  href={`/initiatives/${rel.slug}`}
+                  className="glass hover-lift flex h-full flex-col justify-between rounded-[20px] p-6 hover:border-ink/40"
+                >
+                  <div>
+                    <span className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+                      {rel.track}
+                    </span>
+                    <h3 className="text-display-card mt-2 font-display font-semibold text-ink">
+                      {rel.name}
+                    </h3>
+                    <p className="mt-2 text-base text-ink-secondary">{rel.summary}</p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-forest">
+                    View details
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="text-display-card mt-2 font-display font-semibold text-ink">
-                    {rel.name}
-                  </h3>
-                  <p className="mt-2 text-base text-ink-secondary">{rel.summary}</p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-forest">
-                  View details
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
+                </Link>
+              </div>
             ))}
           </div>
         </div>

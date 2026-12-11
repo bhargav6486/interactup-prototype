@@ -15,7 +15,7 @@ export function PageHeader({
   indexNumber = "01",
 }: PageHeaderProps) {
   return (
-    <section className="page-header-wipe border-b border-border-subtle bg-stone/50 py-16 md:py-20">
+    <section className="page-header-wipe border-b border-border-subtle/70 py-16 md:py-20">
       <div className="mx-auto max-w-[var(--max-width)] px-4 sm:px-6 lg:px-8">
         <SectionIndex number={indexNumber} label={eyebrow} />
         <h1 className="text-display-section mt-3 max-w-3xl font-display text-ink">

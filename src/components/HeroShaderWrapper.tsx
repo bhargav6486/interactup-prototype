@@ -7,9 +7,25 @@ const HeroShaderBackground = dynamic(() => import("./HeroShaderBackground"), {
   ssr: false,
 });
 
+function StaticHeroBackdrop() {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      aria-hidden="true"
+      style={{
+        backgroundImage:
+          "linear-gradient(125deg, #FAF8F5 0%, #F1EDE6 46%, rgba(255,255,255,0.72) 54%, #F1EDE6 64%, #FAF8F5 100%)",
+      }}
+    >
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ivory to-transparent" />
+    </div>
+  );
+}
+
 /**
- * Restores the interactive WebGL shader background on the Home hero after initial idle,
- * while pausing when scrolled offscreen or tab-hidden and skipping on mobile/reduced-motion.
+ * Serves the static ivory/sand CSS gradient on mobile (< 768px), reduced-motion,
+ * or low-core devices to protect LCP and 60fps scrolling.
+ * Serves the WebGL shader stack only on capable desktop devices after idle when visible.
  */
 export function HeroShaderWrapper() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -73,6 +89,7 @@ export function HeroShaderWrapper() {
 
   return (
     <div ref={containerRef} className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <StaticHeroBackdrop />
       {shouldRenderWebGL && <HeroShaderBackground />}
     </div>
   );

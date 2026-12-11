@@ -1,8 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { m, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import { Compass, ArrowRight, RotateCcw } from "lucide-react";
 import { useCollaborate } from "./SiteShell";
+import {
+  EASE,
+  SPRING,
+  EyebrowReveal,
+  TitleReveal,
+  Scroll3DCard,
+  SpotlightCard,
+  MotionButton,
+  useIsDesktop,
+} from "./PracticeMotion";
 
 const PROFILES = [
   { id: "student", label: "College Student (any stream)" },
@@ -68,155 +79,238 @@ function computeMatch(profile: string, priority: string, commitment: string): Ma
 }
 
 export function CircleMatcher() {
+  const reduced = useReducedMotion();
+  const desktop = useIsDesktop();
   const [profile, setProfile] = useState<string>("student");
   const [priority, setPriority] = useState<string>("speaking");
   const [commitment, setCommitment] = useState<string>("light");
+  const [resetCount, setResetCount] = useState(0);
   const { openCollaborate } = useCollaborate();
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrapRef, { once: false, amount: 0.15 });
   const match = computeMatch(profile, priority, commitment);
 
+  const questions = [
+    {
+      id: "q1",
+      layoutId: "matcher-q1",
+      title: "1. What is your current profile?",
+      options: PROFILES,
+      value: profile,
+      onChange: setProfile,
+    },
+    {
+      id: "q2",
+      layoutId: "matcher-q2",
+      title: "2. What is your highest upskilling priority?",
+      options: PRIORITIES,
+      value: priority,
+      onChange: setPriority,
+    },
+    {
+      id: "q3",
+      layoutId: "matcher-q3",
+      title: "3. What is your weekly commitment?",
+      options: COMMITMENTS,
+      value: commitment,
+      onChange: setCommitment,
+    },
+  ];
+
   return (
-    <div id="circle-matcher" className="scroll-mt-28 rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
-        <div>
-          <p className="text-sm font-medium text-terracotta">Find your perfect circle</p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-ink">
-            3-question initiative matcher.
-          </h2>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setProfile("student");
-            setPriority("speaking");
-            setCommitment("light");
-          }}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-ivory px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-stone"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          Reset
-        </button>
-      </div>
-
-      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
-          <div>
-            <p className="text-xs font-semibold text-ink-secondary">
-              1. What is your current profile?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {PROFILES.map((item) => {
-                const active = profile === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setProfile(item.id)}
-                    className={`rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
-                      active
-                        ? "border-stage bg-stage text-ivory"
-                        : "border-border-subtle bg-ivory text-ink hover:bg-stone"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+    <Scroll3DCard id="circle-matcher" className="scroll-mt-28">
+      <SpotlightCard className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
+        <div ref={wrapRef}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+            <div>
+              <EyebrowReveal label="Find your perfect circle" className="text-terracotta" />
+              <TitleReveal
+                as="h2"
+                text="3-question initiative matcher."
+                className="mt-1 font-display text-2xl font-bold text-ink"
+              />
             </div>
+            <MotionButton
+              type="button"
+              onClick={() => {
+                setProfile("student");
+                setPriority("speaking");
+                setCommitment("light");
+                setResetCount((c) => c + 1);
+              }}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border-subtle bg-ivory px-4 py-1.5 text-xs font-semibold text-ink hover:bg-stone"
+            >
+              <m.span
+                key={resetCount}
+                initial={reduced ? false : { rotate: 0 }}
+                animate={reduced ? undefined : { rotate: resetCount > 0 ? -360 : 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="inline-flex"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              </m.span>
+              Reset
+            </MotionButton>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold text-ink-secondary">
-              2. What is your highest upskilling priority?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {PRIORITIES.map((item) => {
-                const active = priority === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setPriority(item.id)}
-                    className={`rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
-                      active
-                        ? "border-stage bg-stage text-ivory"
-                        : "border-border-subtle bg-ivory text-ink hover:bg-stone"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold text-ink-secondary">
-              3. What is your weekly commitment?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {COMMITMENTS.map((item) => {
-                const active = commitment === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setCommitment(item.id)}
-                    className={`rounded-md border px-3 py-2 text-xs font-semibold transition-colors ${
-                      active
-                        ? "border-stage bg-stage text-ivory"
-                        : "border-border-subtle bg-ivory text-ink hover:bg-stone"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Curated Match Output */}
-        <div className="flex flex-col justify-between rounded-[20px] border border-border-subtle bg-ivory p-6 lg:col-span-5">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              Recommended Primary Circle
-            </div>
-            <h3 className="mt-2 font-display text-2xl font-bold text-ink">{match.primary}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{match.reason}</p>
-
-            <p className="mt-4 text-xs font-medium text-ink-muted">Also fits your path:</p>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {match.secondary.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-ink"
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-7">
+              {questions.map((q, qIdx) => (
+                <m.div
+                  key={q.id}
+                  initial={reduced ? { opacity: 0 } : { y: 16, opacity: 0 }}
+                  animate={
+                    inView
+                      ? { y: 0, opacity: 1 }
+                      : reduced
+                        ? { opacity: 0 }
+                        : { y: 16, opacity: 0 }
+                  }
+                  transition={{ duration: 0.45, delay: inView ? qIdx * 0.08 : 0, ease: EASE }}
                 >
-                  {s}
-                </li>
+                  <p className="text-xs font-semibold text-ink-secondary">{q.title}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {q.options.map((item, optIdx) => {
+                      const active = q.value === item.id;
+                      return (
+                        <m.button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => q.onChange(item.id)}
+                          initial={reduced ? { opacity: 0 } : { scale: 0.85, y: 20, opacity: 0 }}
+                          animate={
+                            inView
+                              ? { scale: 1, y: 0, opacity: 1 }
+                              : reduced
+                                ? { opacity: 0 }
+                                : { scale: 0.85, y: 20, opacity: 0 }
+                          }
+                          transition={{
+                            ...SPRING,
+                            delay: inView ? qIdx * 0.06 + optIdx * 0.07 : 0,
+                          }}
+                          whileTap={reduced ? undefined : { scale: 0.96 }}
+                          className={`relative min-h-[44px] rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                            active ? "text-ivory" : "border border-border-subtle bg-ivory text-ink hover:bg-stone"
+                          }`}
+                        >
+                          {active && (
+                            <m.span
+                              layoutId={q.layoutId}
+                              transition={reduced ? { duration: 0 } : SPRING}
+                              className="absolute inset-0 rounded-full bg-stage"
+                            />
+                          )}
+                          <span className="relative z-10">{item.label}</span>
+                        </m.button>
+                      );
+                    })}
+                  </div>
+                </m.div>
               ))}
-            </ul>
-          </div>
+            </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              openCollaborate("member", {
-                sourcePage: "circle-matcher",
-                selectedCircle: match.primary,
-              })
-            }
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
-          >
-            Join {match.primary}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+            {/* Curated Match Output */}
+            <div className="lg:col-span-5" style={desktop ? { perspective: "900px" } : undefined}>
+              <AnimatePresence mode="wait">
+                <m.div
+                  key={match.primary}
+                  initial={
+                    reduced
+                      ? { opacity: 0 }
+                      : desktop
+                        ? { clipPath: "inset(0 0 100% 0 round 20px)", rotateX: 16, opacity: 0 }
+                        : { y: 14, opacity: 0 }
+                  }
+                  animate={
+                    inView
+                      ? reduced
+                        ? { opacity: 1 }
+                        : desktop
+                          ? { clipPath: "inset(0 0 0% 0 round 20px)", rotateX: 0, opacity: 1 }
+                          : { y: 0, opacity: 1 }
+                      : reduced
+                        ? { opacity: 0 }
+                        : desktop
+                          ? { clipPath: "inset(0 0 100% 0 round 20px)", rotateX: 16, opacity: 0 }
+                          : { y: 14, opacity: 0 }
+                  }
+                  exit={
+                    reduced
+                      ? { opacity: 0 }
+                      : desktop
+                        ? { rotateX: -14, opacity: 0 }
+                        : { y: -10, opacity: 0 }
+                  }
+                  transition={{ duration: 0.35, ease: EASE }}
+                  className="flex h-full flex-col justify-between rounded-[20px] border border-border-subtle bg-ivory p-6"
+                >
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
+                      <m.span
+                        initial={reduced ? false : { rotate: -180, scale: 0.6 }}
+                        animate={{ rotate: 0, scale: 1 }}
+                        transition={SPRING}
+                        className="inline-flex"
+                      >
+                        <Compass className="h-4 w-4" aria-hidden="true" />
+                      </m.span>
+                      Recommended Primary Circle
+                    </div>
+                    <TitleReveal
+                      as="h3"
+                      text={match.primary}
+                      immediate
+                      className="mt-2 font-display text-2xl font-bold text-ink"
+                    />
+                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                      {match.reason}
+                    </p>
+
+                    <p className="mt-4 text-xs font-medium text-ink-muted">Also fits your path:</p>
+                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                      {match.secondary.map((s, idx) => (
+                        <m.li
+                          key={s}
+                          initial={reduced ? { opacity: 0 } : { scale: 0.9, y: 10, opacity: 0 }}
+                          animate={{ scale: 1, y: 0, opacity: 1 }}
+                          transition={{ duration: 0.3, delay: 0.1 + idx * 0.06, ease: EASE }}
+                          className="rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-ink"
+                        >
+                          {s}
+                        </m.li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <m.div
+                    initial={reduced ? { opacity: 0 } : { y: 12, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.35, delay: 0.22, ease: EASE }}
+                  >
+                    <MotionButton
+                      magnetic
+                      type="button"
+                      onClick={() =>
+                        openCollaborate("member", {
+                          sourcePage: "circle-matcher",
+                          selectedCircle: match.primary,
+                        })
+                      }
+                      className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                    >
+                      Join {match.primary}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </MotionButton>
+                  </m.div>
+                </m.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </SpotlightCard>
+    </Scroll3DCard>
   );
 }

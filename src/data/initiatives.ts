@@ -28,6 +28,35 @@ const FEATURED_NAMES = new Set([
   "Connect Circle",
 ]);
 
+const SUMMARY_BY_NAME: Record<string, string> = {
+  "Core Student Community":
+    "Open pan-India community across Engineering, Medical, Law, Management, Commerce, and Arts.",
+  "Fluency & Weekend Sessions":
+    "Low-pressure weekend speaking reps and fluency practice across streams.",
+  InspireTalk:
+    "Student and leader stage sessions focused on speaking with clarity and conviction.",
+  "Theatre Group":
+    "Stagecraft and roleplay that remove the fear of speaking in front of a room.",
+  "InteractUp Professionals":
+    "Cross-industry peer circle for working professionals building executive voice.",
+  "Live Projects":
+    "Hands-on Mystery Audits, Fixed Asset Audits, Stock Audits, and Pan-India Youth Research.",
+  "LinkedIn Personal Branding":
+    "Turn weekly projects and speaking milestones into a credible public portfolio.",
+  "Blueprint Syndicate":
+    "Strategic thinking and structured venture-building peer circle.",
+  "Start-Up Group":
+    "Startup Launchpad check-ins and Co-Founder Matching for student and early-stage builders.",
+  "Mind Nutrients":
+    "Invite-only reflective circle focused on clarity, mental models, and leadership habits.",
+  "Connect Circle":
+    "Local city-chapter meetups and peer networking across metro and Tier-2/3 hubs.",
+  "InteractUp Social":
+    "Youth-led civic outreach and campus awareness initiatives across India.",
+  "InteractUp International":
+    "International delegation exposure and global youth leadership exchange.",
+};
+
 const SUITS_BY_TRACK: Record<string, string> = {
   "Voice & Stage":
     "Students across Engineering, Medical, Law, Management, Commerce, and Arts who want structured speaking practice and stage confidence.",
@@ -44,7 +73,7 @@ const ALL_RAW = INITIATIVE_PILLARS.flatMap((pillar) =>
     slug: toSlug(name),
     name,
     track: pillar.track,
-    summary: pillar.description,
+    summary: SUMMARY_BY_NAME[name] ?? pillar.description,
   }))
 );
 

@@ -1,70 +1,150 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
-import { SITE_META, VERIFIED_METRICS } from "@/data/site";
+import { Sparkles, ArrowRight, ExternalLink } from "lucide-react";
+import { CONTACT } from "@/data/contact";
+import { HERO_CONTENT } from "@/data/home";
+import { HOME_FAQS } from "@/data/faq";
 import { HeroShaderWrapper } from "@/components/HeroShaderWrapper";
 import { MaskTextReveal } from "@/components/MaskTextReveal";
 import { CountUpMetric } from "@/components/CountUpMetric";
 import { ScrollManifesto } from "@/components/ScrollManifesto";
 import { AudienceRouter } from "@/components/AudienceRouter";
-import { FeaturedInitiativesSection } from "@/components/FeaturedInitiativesSection";
-import { CollegeSearchSection } from "@/components/CollegeSearchSection";
-import { UpcomingEventsSection } from "@/components/UpcomingEventsSection";
+import { HomeTracksOverview } from "@/components/HomeTracksOverview";
+import { HomeImpactRibbon } from "@/components/HomeImpactRibbon";
+import { HomeLiveProjectsTeaser } from "@/components/HomeLiveProjectsTeaser";
 import { PanIndiaHubsSection } from "@/components/PanIndiaHubsSection";
 import { GalleryArchiveMosaic } from "@/components/GalleryArchiveMosaic";
+import { FaqSection } from "@/components/FaqSection";
 import { ClosingJoinSection } from "@/components/ClosingJoinSection";
 import { HomeCollaborateTrigger } from "@/components/HomeCollaborateTrigger";
 import { SectionIndex } from "@/components/SectionIndex";
 
+export const metadata: Metadata = {
+  title: "InteractUp: Where Nervous Talkers Become National Leaders",
+  description:
+    "Free youth leadership and public speaking community with 6,000+ members across streams and 45+ campus chapters pan-India.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "InteractUp: Where Nervous Talkers Become National Leaders",
+    description:
+      "Free youth leadership and public speaking community with 6,000+ members and 45+ campus chapters across India.",
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+  },
+};
+
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: HOME_FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero + 2. Key Numbers */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+      />
+
+      {/* A1. Hero + Key Numbers */}
       <section className="relative overflow-x-clip border-b border-border-subtle/70">
         <HeroShaderWrapper />
 
         <div className="relative z-10 mx-auto max-w-[var(--max-width)] px-4 py-16 sm:px-6 md:py-24 lg:px-8">
           <div className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <SectionIndex number="01" label="National Stage" animateOnLoad />
-              <div className="glass load-pill inline-flex flex-wrap items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.04em] text-forest">
-                <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                <span>{SITE_META.status}</span>
-                <span className="rounded-full bg-stone px-2.5 py-0.5 text-ink">
-                  {SITE_META.costModel}
+              {HERO_CONTENT.badges.map((badge, idx) => (
+                <span
+                  key={badge}
+                  className={`glass load-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.04em] ${
+                    idx === 0 ? "text-forest" : "text-ink"
+                  }`}
+                >
+                  {idx === 0 && (
+                    <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                  )}
+                  {badge}
                 </span>
-              </div>
+              ))}
             </div>
 
             <MaskTextReveal
               as="h1"
-              text="Where Nervous Talkers Become (National) Leaders."
+              text={HERO_CONTENT.headline}
               className="text-display-hero mt-6 font-display text-ink"
             />
 
-            <p className="load-rise mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg" style={{ animationDelay: "120ms" }}>
-              Free weekly speaking practice, 45+ campus chapters, and live corporate projects across
-              India.
+            <p
+              className="load-rise mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg"
+              style={{ animationDelay: "120ms" }}
+            >
+              {HERO_CONTENT.subline}
             </p>
 
-            <div className="load-rise mt-8 flex flex-wrap items-center gap-3.5" style={{ animationDelay: "180ms" }}>
-              <HomeCollaborateTrigger label="Join free" sourcePage="hero" />
+            <div
+              className="load-rise mt-8 flex flex-wrap items-center gap-3.5"
+              style={{ animationDelay: "180ms" }}
+            >
               <Link
-                href="/practice"
-                className="glass press inline-flex min-h-[48px] items-center rounded-full px-6 py-3 text-base font-semibold text-ink transition-colors hover:bg-surface/80"
+                href="/practice#challenge"
+                className="btn-primary-glass press inline-flex min-h-[48px] items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover"
               >
-                Try practice
+                Try the 30-Sec Impromptu Challenge
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <HomeCollaborateTrigger label="Collaborate / Join" sourcePage="hero" />
+            </div>
+
+            {/* Official WhatsApp Community + LinkedIn */}
+            <div
+              className="load-rise mt-5 flex flex-wrap items-center gap-4"
+              style={{ animationDelay: "240ms" }}
+            >
+              <a
+                href={CONTACT.whatsappCommunityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-forest hover:text-ink"
+              >
+                Join our WhatsApp community
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={CONTACT.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="InteractUp on LinkedIn (opens in a new tab)"
+                className="glass inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink hover:bg-surface/80"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 fill-current"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
             </div>
           </div>
 
-          {/* 2. Key Numbers */}
-          <dl className="glass stagger mt-14 grid grid-cols-2 gap-6 rounded-[20px] p-6 sm:grid-cols-4 sm:p-7">
-            {VERIFIED_METRICS.map((metric) => (
+          {/* Stats Strip */}
+          <dl className="glass stagger mt-12 grid grid-cols-2 gap-6 rounded-[20px] p-6 sm:grid-cols-4 sm:p-7">
+            {HERO_CONTENT.stats.map((metric) => (
               <div key={metric.label} className="load-rise">
-                <dt className="text-sm font-medium text-ink-muted">
-                  {metric.label}
-                </dt>
+                <dt className="text-sm font-medium text-ink-muted">{metric.label}</dt>
                 <dd className="mt-1.5 font-display text-3xl font-semibold tabular-nums text-ink sm:text-4xl">
                   <CountUpMetric value={metric.value} />
                 </dd>
@@ -74,23 +154,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Choose Your Path (3-Path Selector) */}
+      {/* A2. Manifesto */}
+      <ScrollManifesto />
+
+      {/* A3. Audience Switcher (4 tabs, deep-linkable ?path=...) */}
       <div className="section-clip">
         <AudienceRouter />
       </div>
 
-      {/* 4. Featured Initiatives (6) + View All + Find My Circle */}
-      <FeaturedInitiativesSection />
+      {/* A4. Everything Under One Roof (4 track cards) */}
+      <HomeTracksOverview />
 
-      {/* 5. Find Your College */}
-      <CollegeSearchSection />
+      {/* A5. Impact Ribbon */}
+      <HomeImpactRibbon />
 
-      {/* 6. Upcoming Events */}
-      <UpcomingEventsSection />
+      {/* A6. Live Projects Teaser */}
+      <HomeLiveProjectsTeaser />
 
-      {/* 7. Manifesto, Chapters Map & Photo Archive */}
-      <ScrollManifesto />
-
+      {/* A7 & A8. Pan-India Hubs + Gallery */}
       <section className="section-clip content-visibility-auto border-t border-border-subtle/70 py-16 md:py-24">
         <div className="mx-auto max-w-[var(--max-width)] space-y-20 px-4 sm:px-6 lg:px-8">
           <PanIndiaHubsSection />
@@ -98,7 +179,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Closing "Join free" Section */}
+      {/* A9. FAQ + FAQPage JSON-LD */}
+      <FaqSection items={HOME_FAQS} indexNumber="07" />
+
+      {/* A10. Closing Band */}
       <ClosingJoinSection />
     </>
   );
