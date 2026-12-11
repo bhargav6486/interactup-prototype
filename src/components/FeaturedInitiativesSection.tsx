@@ -58,7 +58,7 @@ export function FeaturedInitiativesSection() {
                   {item.name}
                 </h3>
                 <p className="mt-2 text-base leading-relaxed text-ink-secondary">
-                  {item.summary}
+                  {item.description}
                 </p>
               </div>
               <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-forest group-hover:text-ink">

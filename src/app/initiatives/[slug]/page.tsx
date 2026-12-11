@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!initiative) return { title: "Initiative Not Found" };
   return {
     title: initiative.name,
-    description: `${initiative.name} (${initiative.track}) — ${initiative.summary}`,
+    description: `${initiative.name} (${initiative.track}) — ${initiative.description}`,
   };
 }
 
@@ -44,7 +44,7 @@ export default async function InitiativeDetailPage({
         indexNumber="01"
         eyebrow={initiative.track}
         title={initiative.name}
-        description={initiative.summary}
+        description={initiative.description}
       />
 
       <section className="section-clip mx-auto max-w-[var(--max-width)] space-y-10 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
@@ -100,7 +100,7 @@ export default async function InitiativeDetailPage({
                     <h3 className="text-display-card mt-2 font-display font-semibold text-ink">
                       {rel.name}
                     </h3>
-                    <p className="mt-2 text-base text-ink-secondary">{rel.summary}</p>
+                    <p className="mt-2 text-base text-ink-secondary">{rel.description}</p>
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-forest">
                     View details

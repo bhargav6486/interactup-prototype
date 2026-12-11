@@ -587,9 +587,18 @@ export function CollaborateDrawer({
               </>
             )}
 
-            <p className="text-center text-xs text-ink-muted">
-              Or message us directly on WhatsApp: {SITE_META.phone}
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-center text-xs text-ink-muted">
+              <a
+                href={SITE_META.whatsappCommunityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-forest underline"
+              >
+                Join official WhatsApp community
+              </a>
+              <span aria-hidden="true">·</span>
+              <span>Direct WhatsApp: {SITE_META.phone}</span>
+            </div>
           </form>
         )}
       </div>
