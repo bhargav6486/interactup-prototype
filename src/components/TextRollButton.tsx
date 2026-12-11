@@ -30,7 +30,7 @@ export function TextRollButton({
   const inner = (
     <>
       <span className="relative block h-5 overflow-hidden leading-5">
-        <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:-translate-y-1/2">
+        <span className="flex flex-col transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1/2">
           <span className="block h-5 leading-5">{label}</span>
           <span className="block h-5 leading-5" aria-hidden="true">
             {label}
@@ -38,7 +38,7 @@ export function TextRollButton({
         </span>
       </span>
       <span
-        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:-rotate-45 ${arrowColor}`}
+        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45 ${arrowColor}`}
         aria-hidden="true"
       >
         <ArrowRight className="h-3.5 w-3.5" />
@@ -46,7 +46,7 @@ export function TextRollButton({
     </>
   );
 
-  const baseClass = `group inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2 text-sm font-semibold transition-colors duration-300 ${bg} ${className}`;
+  const baseClass = `group inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2 text-sm font-semibold transition-colors duration-150 ${bg} ${className}`;
 
   if (href) {
     return (

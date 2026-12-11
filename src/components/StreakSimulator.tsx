@@ -33,7 +33,7 @@ export function StreakSimulator() {
     [...MILESTONES].reverse().find((m) => weeks >= m.week) ?? MILESTONES[0];
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm sm:p-8">
+    <div className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-forest">Streak reward simulator</p>
@@ -75,7 +75,7 @@ export function StreakSimulator() {
           return (
             <div
               key={m.week}
-              className={`rounded-xl border p-4 transition-colors ${
+              className={`rounded-[20px] border p-4 transition-colors ${
                 current
                   ? "border-terracotta bg-ivory"
                   : unlocked

@@ -1,65 +1,83 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import React, { useRef } from "react";
+import {
+  m,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+  type MotionValue,
+} from "motion/react";
+import { SectionIndex } from "./SectionIndex";
 
 const STATEMENT =
   "We believe leadership starts the moment a hesitant voice gets a safe stage. Across campuses, live projects, and peer circles, InteractUp turns practice into national confidence.";
 
 const WORDS = STATEMENT.split(" ");
 
+function ManifestoWord({
+  word,
+  index,
+  total,
+  progress,
+}: {
+  word: string;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  const start = index / (total + 3);
+  const end = Math.min(1, (index + 3) / (total + 3));
+  const opacity = useTransform(progress, [start, end], [0.25, 1]);
+
+  return (
+    <m.span style={{ opacity }} className="text-ink">
+      {word}
+      {index < total - 1 ? " " : ""}
+    </m.span>
+  );
+}
+
+/**
+ * Scroll-scrubbed reversible word-by-word manifesto using useScroll + useSpring.
+ * GPU-only opacity property.
+ */
 export function ScrollManifesto() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
-  const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    if (reduced) return;
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.88", "center 0.42"],
+  });
 
-    const update = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      // 0 when top enters 85% viewport, 1 when center reaches 45% viewport
-      const raw = (vh * 0.85 - rect.top) / (vh * 0.55);
-      setProgress(Math.min(1, Math.max(0, raw)));
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [reduced]);
-
-  const effectiveProgress = reduced ? 1 : progress;
-  const activeWordFloat = effectiveProgress * (WORDS.length + 3);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 30,
+    mass: 0.25,
+  });
 
   return (
     <section
       ref={sectionRef}
       aria-label="InteractUp Mission Statement"
-      className="border-b border-border-subtle bg-ivory py-16 sm:py-20"
+      className="border-b border-border-subtle/70 py-20 md:py-28"
     >
       <div className="mx-auto max-w-[var(--max-width)] px-4 sm:px-6 lg:px-8">
-        <p className="max-w-4xl font-display text-2xl font-medium leading-[1.35] tracking-tight sm:text-4xl">
-          {WORDS.map((word, idx) => {
-            const blend = Math.min(1, Math.max(0, (activeWordFloat - idx) / 3));
-            const opacity = 0.3 + blend * 0.7;
-            return (
-              <span
-                key={`${word}-${idx}`}
-                style={{ opacity }}
-                className="text-ink transition-opacity duration-300"
-              >
-                {word}
-                {idx < WORDS.length - 1 ? " " : ""}
-              </span>
-            );
-          })}
+        <SectionIndex number="02" label="Manifesto" className="mb-5" />
+        <p className="max-w-4xl font-display text-2xl font-medium leading-[1.3] tracking-tight sm:text-4xl">
+          {reduced
+            ? STATEMENT
+            : WORDS.map((word, idx) => (
+                <ManifestoWord
+                  key={`${word}-${idx}`}
+                  word={word}
+                  index={idx}
+                  total={WORDS.length}
+                  progress={smoothProgress}
+                />
+              ))}
         </p>
       </div>
     </section>

@@ -1,12 +1,24 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
-import { CollaborateDrawer, CollaboratePath } from "./CollaborateDrawer";
+import React, { createContext, useCallback, useContext, useState } from "react";
+import { LazyMotion, MotionConfig } from "motion/react";
+import { CollaborateDrawer, type CollaboratePath } from "./CollaborateDrawer";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { ScrollProgressBar } from "./ScrollProgressBar";
+
+const loadDomMax = () => import("motion/react").then((mod) => mod.domMax);
+
+export interface CollaborateContextData {
+  sourcePage?: string;
+  selectedCircle?: string;
+  selectedVertical?: string;
+  targetHubs?: string[];
+  prefillOrganization?: string;
+}
 
 interface CollaborateContextValue {
-  openCollaborate: (path?: CollaboratePath) => void;
+  openCollaborate: (path?: CollaboratePath, context?: CollaborateContextData) => void;
 }
 
 const CollaborateContext = createContext<CollaborateContextValue>({
@@ -20,30 +32,44 @@ export function useCollaborate() {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [initialPath, setInitialPath] = useState<CollaboratePath>("member");
+  const [collabContext, setCollabContext] = useState<CollaborateContextData | undefined>(
+    undefined
+  );
 
-  function openCollaborate(path: CollaboratePath = "member") {
-    setInitialPath(path);
-    setDrawerOpen(true);
-  }
+  const openCollaborate = useCallback(
+    (path: CollaboratePath = "member", context?: CollaborateContextData) => {
+      setInitialPath(path);
+      setCollabContext(context);
+      setDrawerOpen(true);
+    },
+    []
+  );
 
   return (
-    <CollaborateContext.Provider value={{ openCollaborate }}>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-stage focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
-      >
-        Skip to main content
-      </a>
-      <Navbar onOpenCollaborate={() => openCollaborate("member")} />
-      <main id="main-content" className="flex-1">
-        {children}
-      </main>
-      <Footer onOpenCollaborate={openCollaborate} />
-      <CollaborateDrawer
-        isOpen={drawerOpen}
-        initialPath={initialPath}
-        onClose={() => setDrawerOpen(false)}
-      />
-    </CollaborateContext.Provider>
+    <LazyMotion features={loadDomMax} strict>
+      <MotionConfig reducedMotion="user">
+        <CollaborateContext.Provider value={{ openCollaborate }}>
+          <div className="glass-backdrop" aria-hidden="true" />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-stage focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
+          >
+            Skip to main content
+          </a>
+          <ScrollProgressBar />
+          <Navbar onOpenCollaborate={() => openCollaborate("member", { sourcePage: "navbar" })} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer onOpenCollaborate={openCollaborate} />
+          <CollaborateDrawer
+            isOpen={drawerOpen}
+            initialPath={initialPath}
+            contextData={collabContext}
+            onClose={() => setDrawerOpen(false)}
+          />
+        </CollaborateContext.Provider>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

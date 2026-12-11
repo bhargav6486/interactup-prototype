@@ -5,17 +5,21 @@ import { SiteShell } from "@/components/SiteShell";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://interactup.in"),
   title: {
     default: "InteractUp — Where Nervous Talkers Become National Leaders",
     template: "%s | InteractUp",
@@ -31,6 +35,20 @@ export const metadata: Metadata = {
   },
 };
 
+const NGO_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: "InteractUp",
+  description:
+    "Registered national-level youth NGO building a pan-India leadership, career, and public speaking ecosystem—100% free and inclusive.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://interactup.in",
+  sameAs: [
+    "https://www.linkedin.com/company/interactup/",
+    "https://www.instagram.com/interactup.in/",
+  ],
+  areaServed: "IN",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,7 +59,11 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${plusJakarta.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-ivory font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-transparent font-sans text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(NGO_SCHEMA) }}
+        />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

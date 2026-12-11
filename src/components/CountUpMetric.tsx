@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 interface CountUpMetricProps {
@@ -8,39 +8,79 @@ interface CountUpMetricProps {
 }
 
 /**
- * Counts up numeric metrics (e.g. "6,000+", "45+", "13", "100%") smoothly on mount.
- * Respects prefers-reduced-motion by rendering the final value immediately.
+ * Reversible count-up metric: animates when entering viewport and resets cleanly
+ * when scrolled away, while preserving `tabular-nums` so layout width never shifts.
  */
 export function CountUpMetric({ value }: CountUpMetricProps) {
   const reduced = useReducedMotion();
-  const match = value.match(/^([\d,]+)(.*)$/);
-  const targetNum = match ? parseInt(match[1].replace(/,/g, ""), 10) : 0;
-  const suffix = match ? match[2] : "";
-  const hasComma = match ? match[1].includes(",") : false;
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+
+  const parsed = useMemo(() => {
+    const match = value.match(/^([\d,]+)(.*)$/);
+    if (!match) return null;
+    return {
+      targetNum: parseInt(match[1].replace(/,/g, ""), 10),
+      suffix: match[2],
+      hasComma: match[1].includes(","),
+    };
+  }, [value]);
 
   const [display, setDisplay] = useState(value);
-  const startedRef = useRef(false);
 
   useEffect(() => {
-    if (reduced || !match || startedRef.current) return;
-    startedRef.current = true;
+    const el = spanRef.current;
+    if (reduced || !parsed || !el) return;
 
-    const duration = 1100;
-    const start = performance.now();
+    const { targetNum, suffix, hasComma } = parsed;
     let raf = 0;
+    let isInView = false;
 
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const current = Math.round(targetNum * eased);
-      const formatted = hasComma ? current.toLocaleString("en-IN") : String(current);
-      setDisplay(`${formatted}${suffix}`);
-      if (t < 1) raf = requestAnimationFrame(tick);
+    const runCountUp = () => {
+      cancelAnimationFrame(raf);
+      const duration = 450;
+      const start = performance.now();
+
+      const tick = (now: number) => {
+        if (!isInView) return;
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = Math.round(targetNum * eased);
+        const formatted = hasComma ? current.toLocaleString("en-IN") : String(current);
+        setDisplay(`${formatted}${suffix}`);
+        if (t < 1) {
+          raf = requestAnimationFrame(tick);
+        }
+      };
+
+      raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [reduced, match, targetNum, suffix, hasComma]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        if (entry.isIntersecting && !isInView) {
+          isInView = true;
+          runCountUp();
+        } else if (!entry.isIntersecting && isInView) {
+          isInView = false;
+          cancelAnimationFrame(raf);
+          setDisplay(`0${suffix}`);
+        }
+      },
+      { threshold: 0.25 }
+    );
 
-  return <span className="tabular-nums">{reduced ? value : display}</span>;
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced, parsed]);
+
+  return (
+    <span ref={spanRef} className="tabular-nums">
+      {reduced ? value : display}
+    </span>
+  );
 }

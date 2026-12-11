@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
-import { Menu, X, ArrowRight, Clock } from "lucide-react";
+import { m, useReducedMotion } from "motion/react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { PRIMARY_NAV } from "@/data/site";
 import { BrandMark } from "./BrandMark";
 
@@ -12,33 +12,18 @@ interface NavbarProps {
   onOpenCollaborate: () => void;
 }
 
-function useIstTime() {
-  const [time, setTime] = useState<string>("");
-
-  useEffect(() => {
-    const fmt = () =>
-      new Intl.DateTimeFormat("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(new Date());
-
-    const update = () => setTime(fmt());
-    update();
-    const id = window.setInterval(update, 15000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return time;
-}
+const PILL_SPRING = {
+  type: "spring" as const,
+  stiffness: 450,
+  damping: 32,
+  mass: 0.4,
+};
 
 export function Navbar({ onOpenCollaborate }: NavbarProps) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const istTime = useIstTime();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -59,16 +44,20 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
   return (
     <>
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-[var(--max-width)] items-center justify-between gap-3 rounded-full border border-border-subtle bg-surface/95 p-1.5 shadow-sm backdrop-blur-sm">
-          <div className="flex items-center gap-4 pl-2">
-            <Link href="/" aria-label="InteractUp Home" className="rounded-full">
+        <div className="nav-scroll-shrink glass-blur mx-auto flex max-w-[var(--max-width)] items-center justify-between gap-2 rounded-full p-1.5">
+          <div className="flex items-center gap-3 pl-2">
+            <Link
+              href="/"
+              aria-label="InteractUp Home"
+              className="inline-flex min-h-[44px] items-center rounded-full"
+            >
               <BrandMark />
             </Link>
 
-            {/* Desktop Segmented Nav with Sliding Pill */}
+            {/* Desktop Segmented Nav with Reversible Sliding Pill */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden items-center gap-0.5 rounded-full bg-ivory/80 p-1 md:flex"
+              className="hidden items-center gap-0.5 rounded-full bg-stone/50 p-1 md:flex"
               onMouseLeave={() => setHoveredHref(null)}
             >
               {PRIMARY_NAV.map((item) => {
@@ -78,23 +67,20 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     onMouseEnter={() => setHoveredHref(item.href)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                    className={`relative inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-200 ${
                       isPillHere
                         ? "text-ivory"
                         : isActive
-                          ? "text-ink font-semibold"
+                          ? "font-semibold text-ink"
                           : "text-ink-secondary hover:text-ink"
                     }`}
                   >
                     {isPillHere && (
-                      <motion.span
+                      <m.span
                         layoutId="nav-sliding-pill"
-                        transition={
-                          reduced
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 420, damping: 34 }
-                        }
+                        transition={reduced ? { duration: 0 } : PILL_SPRING}
                         className="absolute inset-0 rounded-full bg-stage"
                       />
                     )}
@@ -105,31 +91,24 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3 pr-0.5">
-            {istTime && (
-              <span className="hidden items-center gap-1.5 text-xs font-medium tabular-nums text-ink-muted xl:inline-flex">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {istTime} IST
-              </span>
-            )}
-
-            {/* Text-Roll Collaborate CTA */}
+          <div className="flex items-center gap-2 pr-0.5">
+            {/* Primary "Join free" CTA — always visible on mobile & desktop */}
             <button
               type="button"
               onClick={onOpenCollaborate}
-              className="group hidden items-center gap-2.5 rounded-full bg-terracotta py-1.5 pl-4 pr-1.5 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-terracotta-hover sm:inline-flex"
+              className="btn-primary-glass press group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta py-1.5 pl-4 pr-1.5 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-terracotta-hover"
             >
               <span className="relative block h-5 overflow-hidden leading-5">
-                <span className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:-translate-y-1/2">
-                  <span className="block h-5 leading-5">Collaborate</span>
+                <span className="flex flex-col transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1/2">
+                  <span className="block h-5 leading-5">Join free</span>
                   <span className="block h-5 leading-5" aria-hidden="true">
-                    Collaborate
+                    Join free
                   </span>
                 </span>
               </span>
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-surface text-terracotta transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:-rotate-45"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-surface text-terracotta transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
@@ -141,7 +120,7 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-sheet"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex items-center justify-center rounded-full bg-stage p-2.5 text-ivory md:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-stage p-2.5 text-ivory md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -160,32 +139,33 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
           <nav
             id="mobile-nav-sheet"
             aria-label="Mobile Navigation"
-            className="mx-3 mb-3 w-full rounded-2xl border border-border-subtle bg-surface p-5 shadow-2xl"
+            className="glass-blur mx-3 mb-3 w-full rounded-[20px] p-5"
           >
             <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-              <span className="text-xs font-medium text-ink-muted">
-                {istTime ? `${istTime} IST` : "InteractUp"}
+              <span className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
+                InteractUp Menu
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="rounded-full bg-stone p-1.5 text-ink"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-stone p-2 text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-4 flex flex-col gap-1">
+            <div className="stagger mt-4 flex flex-col gap-1.5">
               {PRIMARY_NAV.map((item) => {
                 const active = item.href === activeHref;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-xl px-3.5 py-2.5 text-xl font-medium ${
-                      active ? "bg-stone font-semibold text-ink" : "text-ink-secondary"
+                    className={`load-rise flex min-h-[48px] items-center rounded-full px-4 text-base font-medium ${
+                      active ? "bg-stage font-semibold text-ivory" : "text-ink-secondary hover:bg-stone"
                     }`}
                   >
                     {item.label}
@@ -200,10 +180,10 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenCollaborate();
               }}
-              className="mt-5 inline-flex w-full items-center justify-between rounded-full bg-terracotta px-5 py-3 text-sm font-semibold text-surface"
+              className="btn-primary-glass mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-3 text-base font-semibold text-surface hover:bg-terracotta-hover"
             >
-              <span>Collaborate with InteractUp</span>
-              <ArrowRight className="h-4 w-4" />
+              Join free
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </nav>
         </div>

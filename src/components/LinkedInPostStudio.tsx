@@ -59,7 +59,7 @@ export function LinkedInPostStudio() {
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm sm:p-8">
+    <div className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div>
           <p className="text-sm font-medium text-terracotta">LinkedIn post studio</p>
@@ -126,7 +126,7 @@ export function LinkedInPostStudio() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-border-subtle bg-ivory p-5 lg:col-span-6">
+        <div className="flex flex-col justify-between rounded-[20px] border border-border-subtle bg-ivory p-5 lg:col-span-6">
           <div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
@@ -145,7 +145,7 @@ export function LinkedInPostStudio() {
           <button
             type="button"
             onClick={copyPost}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
           >
             {copied ? (
               <>

@@ -14,7 +14,7 @@ export default function HeroShaderBackground() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden will-change-transform"
       aria-hidden="true"
     >
       <Shader className="h-full w-full">
@@ -51,3 +51,4 @@ export default function HeroShaderBackground() {
     </div>
   );
 }
+

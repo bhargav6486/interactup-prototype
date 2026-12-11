@@ -52,10 +52,12 @@ const COLUMNS: { id: string; direction: "down" | "up"; offsetClass: string; tile
 function TileCard({ tile }: { tile: ArchiveTile }) {
   if (tile.variant === "photo") {
     return (
-      <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-[22px] border-2 border-dashed border-border-subtle bg-stone/80 p-5 text-center">
-        <ImageIcon className="h-6 w-6 text-ink-muted" aria-hidden="true" />
-        <p className="mt-2 text-xs font-semibold text-ink-muted">{tile.title}</p>
-        <p className="mt-1 text-xs leading-snug text-ink-secondary">{tile.subtitle}</p>
+      <div className="image-reveal-frame rounded-[20px]">
+        <div className="image-reveal flex aspect-[4/5] flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-border-subtle bg-stone/80 p-5 text-center">
+          <ImageIcon className="h-6 w-6 text-ink-muted" aria-hidden="true" />
+          <p className="mt-2 text-xs font-semibold text-ink-muted">{tile.title}</p>
+          <p className="mt-1 text-xs leading-snug text-ink-secondary">{tile.subtitle}</p>
+        </div>
       </div>
     );
   }
@@ -71,7 +73,7 @@ function TileCard({ tile }: { tile: ArchiveTile }) {
 
   return (
     <div
-      className={`grain-tile flex aspect-[4/5] flex-col justify-between rounded-[22px] p-5 ${toneMap[tile.variant]}`}
+      className={`grain-tile flex aspect-[4/5] flex-col justify-between rounded-[20px] p-5 ${toneMap[tile.variant]}`}
     >
       <span className={`text-xs font-medium ${subTone}`}>InteractUp Archive</span>
       <div>
@@ -100,16 +102,21 @@ export function GalleryArchiveMosaic() {
       </div>
 
       <div className="lg:col-span-7">
-        <div
-          aria-label="InteractUp Gallery Archive Mosaic"
-          className="mosaic-stage relative h-[480px] overflow-hidden rounded-[22px] border border-border-subtle bg-surface p-3 shadow-sm sm:h-[540px]"
-        >
+        <div className="glass rounded-[20px] p-2">
+          <div
+            aria-label="InteractUp Gallery Archive Mosaic"
+            className="mosaic-stage relative h-[480px] overflow-hidden rounded-[14px] bg-surface p-3 sm:h-[540px]"
+          >
           <div className="grid h-full grid-cols-2 gap-3 sm:grid-cols-3">
-            {COLUMNS.map((col) => (
+            {COLUMNS.map((col, colIdx) => (
               <div key={col.id} className={`overflow-hidden ${col.offsetClass}`}>
                 <div
                   className={`flex flex-col gap-3 ${
-                    col.direction === "down" ? "mosaic-col-down" : "mosaic-col-up"
+                    col.direction === "up"
+                      ? "mosaic-col-up"
+                      : colIdx === 2
+                        ? "mosaic-col-slow"
+                        : "mosaic-col-down"
                   }`}
                 >
                   {[...col.tiles, ...col.tiles].map((tile, idx) => (
@@ -118,6 +125,7 @@ export function GalleryArchiveMosaic() {
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </div>

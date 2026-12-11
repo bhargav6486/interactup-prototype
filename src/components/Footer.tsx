@@ -13,10 +13,10 @@ interface FooterProps {
 
 export function Footer({ onOpenCollaborate }: FooterProps) {
   return (
-    <footer className="border-t border-border-subtle bg-stage text-ivory">
+    <footer className="glass-dark border-t border-white/15 text-ivory">
       <div className="mx-auto max-w-[var(--max-width)] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+        <div className="stagger grid grid-cols-1 gap-10 md:grid-cols-4">
+          <div className="text-rise md:col-span-2">
             <div className="inline-flex items-center gap-2 rounded-md bg-ivory px-3 py-1.5">
               <BrandMark />
             </div>
@@ -53,14 +53,14 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
             </div>
           </div>
 
-          <div>
+          <div className="text-rise">
             <h3 className="font-sans text-xs font-semibold text-muted-dark">
               Explore
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               {PRIMARY_NAV.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-muted-dark transition-colors hover:text-ivory">
+                  <Link href={item.href} className="link-underline text-muted-dark transition-colors hover:text-ivory">
                     {item.label}
                   </Link>
                 </li>
@@ -68,7 +68,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div className="text-rise">
             <h3 className="font-sans text-xs font-semibold text-muted-dark">
               Governance &amp; Access
             </h3>
@@ -77,7 +77,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenCollaborate("partner")}
-                  className="text-left text-muted-dark transition-colors hover:text-ivory"
+                  className="link-underline text-left text-muted-dark transition-colors hover:text-ivory"
                 >
                   Partner / Live Projects
                 </button>
@@ -86,19 +86,19 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenCollaborate("campus")}
-                  className="text-left text-muted-dark transition-colors hover:text-ivory"
+                  className="link-underline text-left text-muted-dark transition-colors hover:text-ivory"
                 >
                   Launch Campus Chapter
                 </button>
               </li>
               <li>
-                <Link href="/governance" className="text-muted-dark transition-colors hover:text-ivory">
+                <Link href="/governance" className="link-underline text-muted-dark transition-colors hover:text-ivory">
                   NCC Charter &amp; Governance
                 </Link>
               </li>
               <li>
-                <Link href="/portal" className="text-muted-dark transition-colors hover:text-ivory">
-                  Member Portal (Stub)
+                <Link href="/privacy" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                  Privacy Policy
                 </Link>
               </li>
             </ul>

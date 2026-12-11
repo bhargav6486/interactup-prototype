@@ -76,7 +76,7 @@ export function CircleMatcher() {
   const match = computeMatch(profile, priority, commitment);
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm sm:p-8">
+    <div id="circle-matcher" className="scroll-mt-28 rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div>
           <p className="text-sm font-medium text-terracotta">Find your perfect circle</p>
@@ -91,7 +91,7 @@ export function CircleMatcher() {
             setPriority("speaking");
             setCommitment("light");
           }}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-ivory px-3 py-1.5 text-xs font-semibold text-ink hover:bg-stone"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-ivory px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-stone"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           Reset
@@ -180,7 +180,7 @@ export function CircleMatcher() {
         </div>
 
         {/* Curated Match Output */}
-        <div className="flex flex-col justify-between rounded-xl border border-border-subtle bg-ivory p-6 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-[20px] border border-border-subtle bg-ivory p-6 lg:col-span-5">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
               <Compass className="h-4 w-4" aria-hidden="true" />
@@ -204,8 +204,13 @@ export function CircleMatcher() {
 
           <button
             type="button"
-            onClick={() => openCollaborate("member")}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+            onClick={() =>
+              openCollaborate("member", {
+                sourcePage: "circle-matcher",
+                selectedCircle: match.primary,
+              })
+            }
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
           >
             Join {match.primary}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

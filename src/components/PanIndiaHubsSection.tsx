@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { MapPin, Check } from "lucide-react";
 import { HUB_PINS, OVERVIEW_HUB, getHubById, type HubId } from "@/data/hubs";
 import { mapTheme } from "@/lib/mapTheme";
+import { SectionIndex } from "./SectionIndex";
+import { MaskTextReveal } from "./MaskTextReveal";
 
 const HubMap = dynamic(() => import("./HubMap"), {
   ssr: false,
@@ -52,10 +54,12 @@ export function PanIndiaHubsSection() {
   return (
     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
       <div className="lg:col-span-6">
-        <p className="text-sm font-medium text-forest">Pan-India presence</p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Active across metro &amp; Tier-2/3 hubs.
-        </h2>
+        <SectionIndex number="05" label="Pan-India Footprint" />
+        <MaskTextReveal
+          as="h2"
+          text="Active across metro & (Tier-2/3) hubs."
+          className="text-display-section mt-3 font-display text-ink"
+        />
         <p className="mt-3 text-base leading-relaxed text-ink-secondary">
           Select any hub below—or click a pin on the map—to see verified chapters and live
           project capabilities.
@@ -71,10 +75,10 @@ export function PanIndiaHubsSection() {
                 type="button"
                 aria-pressed={pressed}
                 onClick={() => setActiveHub(hub.id)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   pressed
-                    ? "border-terracotta bg-terracotta text-surface"
-                    : "border-border-subtle bg-surface text-ink hover:bg-stone"
+                    ? "btn-primary-glass bg-terracotta text-surface"
+                    : "glass text-ink hover:bg-surface/80"
                 }`}
               >
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -87,10 +91,10 @@ export function PanIndiaHubsSection() {
             type="button"
             aria-pressed={activeHub === "overview"}
             onClick={() => setActiveHub("overview")}
-            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeHub === "overview"
-                ? "border-terracotta bg-terracotta text-surface"
-                : "border-border-subtle bg-surface text-ink hover:bg-stone"
+                ? "btn-primary-glass bg-terracotta text-surface"
+                : "glass text-ink hover:bg-surface/80"
             }`}
           >
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -99,9 +103,13 @@ export function PanIndiaHubsSection() {
         </div>
 
         {/* Active Hub Info Card */}
-        <div className="mt-5 rounded-xl border border-border-subtle bg-surface p-5">
-          <p className="text-xs font-medium text-terracotta">{currentHub.focus}</p>
-          <h3 className="mt-1 font-display text-xl font-bold text-ink">{currentHub.name}</h3>
+        <div className="glass mt-5 rounded-[20px] p-6">
+          <p className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+            {currentHub.focus}
+          </p>
+          <h3 className="text-display-card mt-1.5 font-display font-semibold text-ink">
+            {currentHub.name}
+          </h3>
           <ul className="mt-3 space-y-2">
             {currentHub.activities.map((item) => (
               <li key={item} className="flex items-center gap-2 text-sm text-ink-secondary">
@@ -123,14 +131,16 @@ export function PanIndiaHubsSection() {
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {liveMessage}
         </p>
-        <div
-          ref={mapCardRef}
-          className="relative h-[360px] w-full overflow-hidden rounded-2xl border-[0.5px] border-border-subtle shadow-sm lg:h-[440px]"
-          style={{ backgroundColor: mapTheme.mapSurface }}
-        >
-          {nearViewport && (
-            <HubMap active={activeHub} onActiveChange={setActiveHub} />
-          )}
+        <div className="glass rounded-[20px] p-2">
+          <div
+            ref={mapCardRef}
+            className="relative h-[360px] w-full overflow-hidden rounded-[14px] lg:h-[440px]"
+            style={{ backgroundColor: mapTheme.mapSurface }}
+          >
+            {nearViewport && (
+              <HubMap active={activeHub} onActiveChange={setActiveHub} />
+            )}
+          </div>
         </div>
       </div>
     </div>

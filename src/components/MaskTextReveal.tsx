@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 interface MaskTextRevealProps {
   text: string;
@@ -9,40 +6,51 @@ interface MaskTextRevealProps {
   as?: "h1" | "h2" | "h3" | "p";
 }
 
+function renderWordContent(word: string) {
+  const parenMatch = word.match(/^(\([^)]+\))([.,!?;:]*)$/);
+  if (parenMatch) {
+    return (
+      <>
+        <span className="italic font-normal text-terracotta">{parenMatch[1]}</span>
+        {parenMatch[2]}
+      </>
+    );
+  }
+  return word;
+}
+
 /**
- * Editorial stage-curtain text reveal. Always visible (opacity 1) so headlines never disappear.
+ * Editorial heading with parenthetical Fraunces accents.
+ * Hero H1 animates once on load via `.load-mask-line` without delaying LCP (`opacity: 1`).
+ * Below-the-fold headings use `.heading-mask` tied to CSS `animation-timeline: view()`.
  */
 export function MaskTextReveal({
   text,
   className = "",
   as = "h1",
 }: MaskTextRevealProps) {
-  const reduced = useReducedMotion();
   const Tag = as;
-
-  if (reduced) {
-    return <Tag className={className}>{text}</Tag>;
-  }
-
   const words = text.split(" ");
+  const isHero = as === "h1";
 
   return (
     <Tag className={className} aria-label={text}>
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "85%" }}
-            animate={{ y: "0%" }}
-            transition={{
-              duration: 0.85,
-              delay: Math.min(idx * 0.085, 0.55),
-              ease: [0.16, 1, 0.3, 1],
-            }}
+        <span
+          key={`${word}-${idx}`}
+          className="heading-mask-wrap inline-block align-bottom"
+        >
+          <span
+            className={isHero ? "load-mask-line" : "heading-mask inline-block"}
+            style={
+              isHero
+                ? { animationDelay: `${Math.min(idx, 5) * 45}ms` }
+                : undefined
+            }
           >
-            {word}
+            {renderWordContent(word)}
             {idx < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
+          </span>
         </span>
       ))}
     </Tag>

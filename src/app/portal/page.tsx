@@ -17,8 +17,8 @@ export default function PortalStubPage() {
         title="Member & Admin Portal"
         description="Member login and admin consoles are intentionally separated from the public NGO website to keep the public experience fast, clear, and focused."
       />
-      <section className="mx-auto max-w-[var(--max-width)] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-md rounded-xl border border-border-subtle bg-surface p-6">
+      <section className="mx-auto max-w-[var(--max-width)] px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <div className="max-w-md rounded-[20px] border border-border-subtle bg-surface p-6">
           <div className="flex items-center gap-2 text-ink-muted">
             <Lock className="h-5 w-5" aria-hidden="true" />
             <span className="text-xs font-semibold text-ink-muted">
@@ -34,7 +34,7 @@ export default function PortalStubPage() {
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex rounded-md bg-stage px-4 py-2 text-sm font-semibold text-ivory hover:bg-ink-secondary"
+            className="mt-5 inline-flex rounded-full bg-stage px-5 py-2.5 text-sm font-semibold text-ivory hover:bg-ink-secondary"
           >
             Return to Public Home
           </Link>
