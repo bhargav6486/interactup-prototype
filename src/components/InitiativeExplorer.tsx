@@ -98,9 +98,10 @@ export function InitiativeExplorer() {
         {filtered.map((item) => (
           <m.div
             key={item.slug}
+            id={item.slug}
             layout={!reduced}
             transition={SPRING_TRANSITION}
-            className="hover-lift flex flex-col justify-between rounded-[20px] border border-border-subtle bg-surface p-6 transition-colors hover:border-ink/40"
+            className="hover-lift scroll-mt-28 flex flex-col justify-between rounded-[20px] border border-border-subtle bg-surface p-6 transition-colors hover:border-ink/40"
           >
             <div>
               <span className="text-xs font-semibold tracking-[0.04em] text-terracotta">

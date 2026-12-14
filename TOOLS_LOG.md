@@ -15,4 +15,9 @@ Running log of all tools, libraries, skills, and AI models used to design, build
 | **Fonts** | `Fraunces` & `Plus Jakarta Sans` (`next/font/google`) | SIL OFL 1.1 | Editorial display + clean UI body typography |
 | **Contrast Audit** | `scripts/check-contrast.py` (Python stdlib) | — | Automated WCAG 2.1 AA/AAA verification of all 21 token pairs |
 | **Design Audit** | Hallmark (`v2.0.0`) + `ponytail` skill | MIT | Anti-slop floor checks & minimal diff discipline |
+| **Live Content Audit** | `curl` + Python extraction from `interactup.in` & `immersion.html` | — | Sourced verified 13 initiative descriptions, 10 Mind Games, 12 Delhi destinations, 4-day itinerary, and `₹3,000/day` Immersion baseline |
 | **Hosting** | Vercel (Free Hobby Tier) | — | Early continuous deployment & preview URLs |
+| **AI Assistant** | DeepSeek V4.1 Flash (OpenCode agent) | — | Part A (`/partners`) and Part B (`/launchpad`, `/governance`) rebuild: component architecture, typed data files, accessibility fixes, verification |
+| **Agent Skills** | `get-shit-done`, `ponytail`, `ponytail-audit`, `ponytail-review` (adapted from Antigravity) | MIT | Phased plan → build → verify discipline, minimal-diff reviews, lazy-senior defaults |
+| **Verification** | Headless Chrome + Chrome DevTools Protocol (Node script, no extra dependency) | — | 375/768/1440 screenshots, horizontal-overflow checks, reduced-motion emulation, keyboard checks, console-error capture |
+| **Verification** | Lighthouse 12 (via `npx lighthouse`, headless Chrome) | Apache-2.0 | Before/after Performance + Accessibility scores, LCP, CLS and TBT for `/partners` and `/launchpad` |

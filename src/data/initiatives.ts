@@ -19,6 +19,39 @@ function toSlug(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
+/**
+ * Real initiative descriptions sourced directly from https://www.interactup.in.
+ * Non-engineers can edit any description here in one place.
+ */
+export const REAL_INITIATIVE_DESCRIPTIONS: Record<string, string> = {
+  "Core Student Community":
+    "Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence.",
+  "InteractUp Professionals":
+    "Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights.",
+  "Fluency & Weekend Sessions":
+    "Weekly certified fluency batches, impromptu debates, and interpersonal skill circles designed to eliminate stage fear—100% free.",
+  "Mind Nutrients":
+    "Invite-only weekly peer-learning batches where groups of 6–7 members study a modern topic and teach it to each other in 10 minutes.",
+  "Live Projects":
+    "Multi-city industry assignments including stock audits, mystery & fixed asset audits, market research, and direct corporate collaborations.",
+  InspireTalk:
+    "Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons.",
+  "Theatre Group":
+    "Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence.",
+  "LinkedIn Personal Branding":
+    "Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility.",
+  "Blueprint Syndicate":
+    "Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live.",
+  "Start-Up Group":
+    "Founder ecosystem connecting early-stage startups with funding expos, venture capital pathways, pitch arenas, and business exposure.",
+  "Connect Circle":
+    "Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness.",
+  "InteractUp Social":
+    "Grassroots social welfare drives across schools and local communities delivering education support and civic impact.",
+  "InteractUp International":
+    "Monthly international youth conferences uniting delegates across countries for global dialogue, summits, and cross-border exchanges.",
+};
+
 const FEATURED_NAMES = new Set([
   "Core Student Community",
   "Fluency & Weekend Sessions",
@@ -44,7 +77,7 @@ const ALL_RAW = INITIATIVE_PILLARS.flatMap((pillar) =>
     slug: toSlug(name),
     name,
     track: pillar.track,
-    summary: pillar.description,
+    summary: REAL_INITIATIVE_DESCRIPTIONS[name] ?? pillar.description,
   }))
 );
 

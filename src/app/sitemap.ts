@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INITIATIVES_DIRECTORY } from "@/data/initiatives";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://interactup.in";
 
@@ -6,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/initiatives",
+    ...INITIATIVES_DIRECTORY.map((initiative) => `/initiatives/${initiative.slug}`),
     "/practice",
     "/campuses",
     "/partners",
