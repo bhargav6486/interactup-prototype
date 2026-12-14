@@ -9,7 +9,6 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "motion/react";
-import { SectionIndex } from "./SectionIndex";
 
 const STATEMENT =
   "We believe leadership starts the moment a hesitant voice gets a safe stage. Across campuses, live projects, and peer circles, InteractUp turns practice into national confidence.";
@@ -65,7 +64,6 @@ export function ScrollManifesto() {
       className="border-b border-border-subtle/70 py-20 md:py-28"
     >
       <div className="mx-auto max-w-[var(--max-width)] px-4 sm:px-6 lg:px-8">
-        <SectionIndex number="02" label="Manifesto" className="mb-5" />
         <p className="max-w-4xl font-display text-2xl font-medium leading-[1.3] tracking-tight sm:text-4xl">
           {reduced
             ? STATEMENT

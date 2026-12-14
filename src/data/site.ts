@@ -1,3 +1,5 @@
+import { CONTACT } from "./contact";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -17,10 +19,11 @@ export const SITE_META = {
   tagline: "Where Nervous Talkers Become National Leaders",
   status: "Registered National-Level Youth NGO",
   costModel: "100% Free & Inclusive Community",
-  phone: "+91 83838 48516",
-  whatsappUrl: "https://wa.me/918383848516",
-  linkedinUrl: "https://www.linkedin.com/company/interactup/",
-  instagramUrl: "https://www.instagram.com/interactup.in/",
+  phone: CONTACT.whatsappNumberDisplay,
+  whatsappUrl: CONTACT.whatsappDirectUrl,
+  whatsappCommunityUrl: CONTACT.whatsappCommunityUrl,
+  linkedinUrl: CONTACT.linkedinUrl,
+  instagramUrl: CONTACT.instagramUrl,
 };
 
 export const VERIFIED_METRICS = [

@@ -1,42 +1,79 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { ImpromptuChallenge } from "@/components/ImpromptuChallenge";
 import { CircleMatcher } from "@/components/CircleMatcher";
 import { StreakSimulator } from "@/components/StreakSimulator";
 import { LinkedInPostStudio } from "@/components/LinkedInPostStudio";
+import { PracticeLiveStrip } from "@/components/PracticeLiveStrip";
+import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "Practice Studio",
   description:
-    "30-Second Impromptu Challenge, Circle Matcher, Streak Simulator, and LinkedIn Post Studio.",
+    "Private, no-microphone practice tools for students: 30-second impromptu challenge, circle matcher, streak simulator, and LinkedIn post studio.",
+  alternates: {
+    canonical: "/practice",
+  },
+  openGraph: {
+    title: "Practice Studio | InteractUp",
+    description:
+      "Private, no-microphone practice tools for students: deliberate reps, honest reflection.",
+    url: "/practice",
+    type: "website",
+  },
 };
 
+const PRACTICE_FAQS: FaqItem[] = [
+  {
+    question: "How can I practice public speaking online for free on InteractUp?",
+    answer:
+      "Start with the 30-second impromptu challenge on this page, then join weekly Fluency batches, Turncoat debates, extempore battles, and InteractUp International meets, all at no cost.",
+  },
+  {
+    question: "Can students and working professionals anywhere in the world join?",
+    answer:
+      "Yes. Alongside 45+ campus chapters across India, InteractUp International hosts online monthly global meets and open speaking cohorts across time zones.",
+  },
+  {
+    question: "How does InteractUp help overcome stage fear?",
+    answer:
+      "Supportive peer-led Connect Circles and progressive live speaking rounds (JAM, Debate, Mock Press, Storytelling, Theatre) help hesitant speakers build stage presence step by step.",
+  },
+];
+
 export default function PracticePage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: PRACTICE_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHeader
-        indexNumber="01"
         eyebrow="Practice Studio"
         title="Build speaking clarity through structured, zero-judgment practice."
-        description="Privacy-first practice tools designed for students—no microphone access, no fake AI scores, just deliberate reps."
+        description="Private, no-microphone practice tools for students: deliberate reps, honest reflection."
       />
-      <section className="clip-reveal mx-auto max-w-[var(--max-width)] space-y-10 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-border-subtle bg-stone/60 px-5 py-3.5">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-forest">
-            <Sparkles className="h-4 w-4 text-terracotta" aria-hidden="true" />
-            <span>No signup. No mic. Try it right now.</span>
-          </div>
-          <span className="text-xs font-semibold tracking-[0.04em] tabular-nums text-ink-muted">
-            4 interactive tools · 100% client-side
-          </span>
-        </div>
-
+      <section className="mx-auto max-w-[var(--max-width)] space-y-10 px-4 py-14 sm:px-6 lg:px-8">
         <ImpromptuChallenge />
         <CircleMatcher />
         <StreakSimulator />
         <LinkedInPostStudio />
+        <PracticeLiveStrip />
+        <FaqAccordion title="Frequently Asked Questions" items={PRACTICE_FAQS} />
       </section>
     </>
   );

@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import { Search, MapPin, ArrowRight, Building2 } from "lucide-react";
 import { CAMPUS_CHAPTERS } from "@/data/chapters";
-import { SectionIndex } from "./SectionIndex";
 import { useCollaborate } from "./SiteShell";
 
 export function CollegeSearchSection() {
@@ -29,10 +28,9 @@ export function CollegeSearchSection() {
       className="clip-reveal mx-auto max-w-[var(--max-width)] px-4 py-16 sm:px-6 md:py-24 lg:px-8"
     >
       <div className="glass rounded-[20px] p-6 sm:p-8 lg:p-10">
-        <SectionIndex number="05" label="Find Your College" />
         <h2
           id="college-search-heading"
-          className="text-display-section mt-3 font-display text-ink"
+          className="text-display-section font-display text-ink"
         >
           Search 45+ campus chapters across India.
         </h2>

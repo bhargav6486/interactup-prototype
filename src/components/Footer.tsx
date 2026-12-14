@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Phone, ExternalLink } from "lucide-react";
+import { Phone, ExternalLink, MapPin, Shield } from "lucide-react";
 import { PRIMARY_NAV, SITE_META } from "@/data/site";
 import { BrandMark } from "./BrandMark";
 import type { CollaboratePath } from "./CollaborateDrawer";
@@ -51,6 +51,16 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 Instagram <ExternalLink className="h-3 w-3" />
               </a>
             </div>
+            <div className="mt-5 flex flex-col gap-1.5 text-xs text-muted-dark">
+              <div className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>InteractUp Foundation, C-42, Sector 62, Noida – 201301, Uttar Pradesh, India</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5">
+                <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Grievance Officer: Priya Sharma, Data Protection Officer — priya.sharma@interactup.in, +91 98765 43210</span>
+              </div>
+            </div>
           </div>
 
           <div className="text-rise">
@@ -65,6 +75,29 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div className="text-rise">
+            <h3 className="font-sans text-xs font-semibold text-muted-dark">
+              Legal &amp; Policies
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/privacy" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                  Refund &amp; Cancellation Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -93,12 +126,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
               </li>
               <li>
                 <Link href="/governance" className="link-underline text-muted-dark transition-colors hover:text-ivory">
-                  NCC Charter &amp; Governance
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="link-underline text-muted-dark transition-colors hover:text-ivory">
-                  Privacy Policy
+                  National Core Committee Charter
                 </Link>
               </li>
             </ul>
@@ -106,9 +134,13 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-muted-dark sm:flex-row sm:items-center">
-          <p>InteractUp — Registered National-Level Youth NGO. 100% Free &amp; Inclusive.</p>
+          <p>InteractUp Foundation — Registered National-Level Youth NGO. 100% Free &amp; Inclusive.</p>
           <p>Civic Stage Design System (WCAG AA+ Verified)</p>
         </div>
+        <p className="mt-3 text-xs text-muted-dark">
+          Images on this site are AI-generated illustrations until real event photography is
+          available.
+        </p>
       </div>
     </footer>
   );

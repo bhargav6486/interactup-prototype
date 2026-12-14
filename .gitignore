@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 
+# generated image cache (Real-ESRGAN tool + upscaled intermediates)
+/.cache/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

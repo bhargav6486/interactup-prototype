@@ -44,6 +44,8 @@
 }
 
 html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   overflow-x: clip;
 }
 
@@ -150,6 +152,29 @@ a,
   }
 }
 
+.nav-glass {
+  background-color: rgb(250 248 245 / 0.68);
+  border: 1px solid rgb(255 255 255 / 0.65);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 8px 28px -8px rgb(17 24 39 / 0.1);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+.nav-glass-scrolled {
+  background-color: rgb(250 248 245 / 0.78);
+  border-color: rgb(229 223 213 / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 14px 36px -10px rgb(17 24 39 / 0.16);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .btn-primary-glass {
   box-shadow: var(--glass-highlight), 0 4px 14px rgb(194 65 12 / 0.22);
 }
@@ -157,7 +182,8 @@ a,
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass,
   .glass-strong,
-  .glass-blur {
+  .glass-blur,
+  .nav-glass {
     background-color: var(--bg-surface) !important;
     border-color: var(--border-strong) !important;
     -webkit-backdrop-filter: none !important;
@@ -513,7 +539,10 @@ a,
 
 .mosaic-stage:hover .mosaic-col-down,
 .mosaic-stage:hover .mosaic-col-up,
-.mosaic-stage:hover .mosaic-col-slow {
+.mosaic-stage:hover .mosaic-col-slow,
+.mosaic-stage:focus-within .mosaic-col-down,
+.mosaic-stage:focus-within .mosaic-col-up,
+.mosaic-stage:focus-within .mosaic-col-slow {
   animation-play-state: paused;
 }
 
@@ -575,6 +604,21 @@ a,
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* No motion: let the collage be scrolled instead of silently cropped. */
+  .mosaic-stage {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  .mosaic-stage > .grid {
+    height: auto !important;
+  }
+  .mosaic-stage > .grid > div {
+    overflow: visible !important;
+  }
+  /* The duplicated half of the loop is pointless without movement. */
+  .mosaic-stage [aria-hidden="true"] {
+    display: none !important;
   }
   *,
   *::before,

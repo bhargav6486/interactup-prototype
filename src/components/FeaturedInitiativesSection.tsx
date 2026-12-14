@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import { INITIATIVES_DIRECTORY } from "@/data/initiatives";
-import { SectionIndex } from "./SectionIndex";
 
 export function FeaturedInitiativesSection() {
   const featured = INITIATIVES_DIRECTORY.filter((item) => item.featured).slice(0, 6);
@@ -14,8 +13,7 @@ export function FeaturedInitiativesSection() {
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <SectionIndex number="04" label="Featured Initiatives" />
-          <div className="heading-mask-wrap mt-3">
+          <div className="heading-mask-wrap">
             <h2
               id="featured-initiatives-heading"
               className="heading-mask text-display-section font-display text-ink"

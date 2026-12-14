@@ -5,7 +5,6 @@ import Link from "next/link";
 import { m, useReducedMotion } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
 import { useCollaborate } from "./SiteShell";
-import { SectionIndex } from "./SectionIndex";
 import { MaskTextReveal } from "./MaskTextReveal";
 
 const SPRING_TRANSITION = {
@@ -87,11 +86,10 @@ export function AudienceRouter() {
       <div className="mx-auto max-w-[var(--max-width)] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <SectionIndex number="03" label="Choose Your Path" />
             <MaskTextReveal
               as="h2"
               text="Three ways to (step) onto the stage."
-              className="text-display-section mt-3 font-display text-ink"
+              className="text-display-section font-display text-ink"
             />
           </div>
 
@@ -139,10 +137,7 @@ export function AudienceRouter() {
             className="grid grid-cols-1 gap-8 lg:grid-cols-12"
           >
             <div className="lg:col-span-8">
-              <p className="text-xs font-semibold tracking-[0.04em] text-forest">
-                {active.eyebrow}
-              </p>
-              <h3 className="text-display-card mt-2 font-display font-semibold text-ink sm:text-3xl">
+              <h3 className="text-display-card font-display font-semibold text-ink sm:text-3xl">
                 {active.headline}
               </h3>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary">

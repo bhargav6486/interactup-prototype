@@ -14,7 +14,6 @@ import { PanIndiaHubsSection } from "@/components/PanIndiaHubsSection";
 import { GalleryArchiveMosaic } from "@/components/GalleryArchiveMosaic";
 import { ClosingJoinSection } from "@/components/ClosingJoinSection";
 import { HomeCollaborateTrigger } from "@/components/HomeCollaborateTrigger";
-import { SectionIndex } from "@/components/SectionIndex";
 
 export default function HomePage() {
   return (
@@ -23,10 +22,9 @@ export default function HomePage() {
       <section className="relative overflow-x-clip border-b border-border-subtle/70">
         <HeroShaderWrapper />
 
-        <div className="relative z-10 mx-auto max-w-[var(--max-width)] px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-[var(--max-width)] px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-32 lg:px-8">
           <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
-              <SectionIndex number="01" label="National Stage" animateOnLoad />
               <div className="glass load-pill inline-flex flex-wrap items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.04em] text-forest">
                 <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                 <span>{SITE_META.status}</span>

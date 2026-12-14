@@ -3,7 +3,6 @@
 import React, { useSyncExternalStore } from "react";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { UPCOMING_EVENTS } from "@/data/events";
-import { SectionIndex } from "./SectionIndex";
 import { useCollaborate } from "./SiteShell";
 
 const emptySubscribe = () => () => {};
@@ -30,10 +29,9 @@ export function UpcomingEventsSection() {
       className="clip-reveal border-y border-border-subtle/70 py-16 md:py-24"
     >
       <div className="mx-auto max-w-[var(--max-width)] px-4 sm:px-6 lg:px-8">
-        <SectionIndex number="06" label="Upcoming Events" />
         <h2
           id="upcoming-events-heading"
-          className="text-display-section mt-3 font-display text-ink"
+          className="text-display-section font-display text-ink"
         >
           Sessions, meetups &amp; immersion dates.
         </h2>

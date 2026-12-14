@@ -24,6 +24,21 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
   const reduced = useReducedMotion();
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -41,15 +56,33 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
 
   const pillTarget = hoveredHref ?? activeHref;
 
+  const handleTabClick = (href: string) => {
+    setMobileOpen(false);
+    if (typeof window !== "undefined" && !window.location.hash && href === activeHref) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: reduced ? ("instant" as ScrollBehavior) : "smooth",
+      });
+    }
+  };
+
   return (
     <>
-      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
-        <div className="nav-scroll-shrink glass-blur mx-auto flex max-w-[var(--max-width)] items-center justify-between gap-2 rounded-full p-1.5">
-          <div className="flex items-center gap-3 pl-2">
+      <header className="pointer-events-none fixed left-0 right-0 top-0 z-40 px-3 pb-2 pt-3 sm:px-6 lg:px-8">
+        <div
+          className={`nav-scroll-shrink nav-glass pointer-events-auto mx-auto flex items-center justify-between gap-2 rounded-full transition-[max-width,padding,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled
+              ? "nav-glass-scrolled max-w-[1040px] p-1"
+              : "max-w-[var(--max-width)] p-1.5"
+          }`}
+        >
+          <div className="flex min-w-0 items-center gap-3 pl-2">
             <Link
               href="/"
               aria-label="InteractUp Home"
-              className="inline-flex min-h-[44px] items-center rounded-full"
+              onClick={() => handleTabClick("/")}
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full"
             >
               <BrandMark />
             </Link>
@@ -57,7 +90,7 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
             {/* Desktop Segmented Nav with Reversible Sliding Pill */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden items-center gap-0.5 rounded-full bg-stone/50 p-1 md:flex"
+              className="no-scrollbar hidden max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-stone/45 p-1 backdrop-blur-sm md:flex"
               onMouseLeave={() => setHoveredHref(null)}
             >
               {PRIMARY_NAV.map((item) => {
@@ -69,7 +102,8 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     onMouseEnter={() => setHoveredHref(item.href)}
-                    className={`relative inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-200 ${
+                    onClick={() => handleTabClick(item.href)}
+                    className={`relative inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors duration-200 ${
                       isPillHere
                         ? "text-ivory"
                         : isActive
@@ -163,7 +197,7 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => handleTabClick(item.href)}
                     className={`load-rise flex min-h-[48px] items-center rounded-full px-4 text-base font-medium ${
                       active ? "bg-stage font-semibold text-ivory" : "text-ink-secondary hover:bg-stone"
                     }`}

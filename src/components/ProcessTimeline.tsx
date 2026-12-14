@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { Check, ArrowRight } from "lucide-react";
-import { SectionIndex } from "./SectionIndex";
 
 export interface ProcessStep {
   code: string;
@@ -13,8 +12,8 @@ export interface ProcessStep {
 }
 
 interface ProcessTimelineProps {
-  indexNumber: string;
-  indexLabel: string;
+  indexNumber?: string;
+  indexLabel?: string;
   title: string;
   description: string;
   steps: ProcessStep[];
@@ -26,8 +25,6 @@ interface ProcessTimelineProps {
  * Interactive, reversible 4-step process timeline in flat Civic Stage tonal surfaces.
  */
 export function ProcessTimeline({
-  indexNumber,
-  indexLabel,
   title,
   description,
   steps,
@@ -42,8 +39,7 @@ export function ProcessTimeline({
     <section className="clip-reveal rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8 lg:p-10">
       <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 lg:flex-row lg:items-end">
         <div>
-          <SectionIndex number={indexNumber} label={indexLabel} />
-          <h2 className="text-display-section mt-3 font-display text-ink">{title}</h2>
+          <h2 className="text-display-section font-display text-ink">{title}</h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-secondary">
             {description}
           </p>

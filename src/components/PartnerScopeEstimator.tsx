@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { CITY_HUBS } from "@/data/site";
 import { useCollaborate } from "./SiteShell";
-import { SectionIndex } from "./SectionIndex";
 
 const PROJECT_TRACKS = [
   "Mystery Audit",
@@ -28,8 +27,7 @@ export function PartnerScopeEstimator() {
 
   return (
     <div className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8 lg:p-10">
-      <SectionIndex number="03" label="Interactive Brief Builder" />
-      <h2 className="text-display-section mt-3 font-display text-ink">
+      <h2 className="text-display-section font-display text-ink">
         Scope a pan-India live project
       </h2>
       <p className="mt-2 text-sm text-ink-secondary">

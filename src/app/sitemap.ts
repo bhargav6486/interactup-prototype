@@ -10,10 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...INITIATIVES_DIRECTORY.map((initiative) => `/initiatives/${initiative.slug}`),
     "/practice",
     "/campuses",
+    "/campuses/immersion",
     "/partners",
     "/launchpad",
     "/governance",
     "/privacy",
+    "/terms",
+    "/refund",
   ];
 
   return routes.map((route) => ({

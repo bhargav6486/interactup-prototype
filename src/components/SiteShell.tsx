@@ -1,11 +1,12 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { LazyMotion, MotionConfig } from "motion/react";
 import { CollaborateDrawer, type CollaboratePath } from "./CollaborateDrawer";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ScrollProgressBar } from "./ScrollProgressBar";
+import { CookieConsentBanner } from "./CookieConsentBanner";
 
 const loadDomMax = () => import("motion/react").then((mod) => mod.domMax);
 
@@ -72,8 +73,53 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             contextData={collabContext}
             onClose={() => setDrawerOpen(false)}
           />
+          <CookieConsentBanner />
+          <GoogleAnalytics />
         </CollaborateContext.Provider>
       </MotionConfig>
     </LazyMotion>
   );
+}
+
+function GoogleAnalytics() {
+  const [consent] = useState<"accepted" | "rejected" | null>(() => {
+    if (typeof window === "undefined") return null;
+    const stored = localStorage.getItem("interactup-cookie-consent");
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (parsed.version === "1") {
+          return parsed.choice;
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    if (consent !== "accepted") return;
+
+    // Load Google Analytics only after consent
+    const script1 = document.createElement("script");
+    script1.async = true;
+    script1.src = "https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX";
+    document.head.appendChild(script1);
+
+    const win = window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+    win.dataLayer = win.dataLayer || [];
+    function gtag(...args: unknown[]) {
+      win.dataLayer!.push(args);
+    }
+    win.gtag = gtag;
+    gtag("js", new Date());
+    gtag("config", "G-XXXXXXXXXX");
+
+    return () => {
+      document.head.removeChild(script1);
+    };
+  }, [consent]);
+
+  return null;
 }

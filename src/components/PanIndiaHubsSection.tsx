@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { MapPin, Check } from "lucide-react";
 import { HUB_PINS, OVERVIEW_HUB, getHubById, type HubId } from "@/data/hubs";
 import { mapTheme } from "@/lib/mapTheme";
-import { SectionIndex } from "./SectionIndex";
 import { MaskTextReveal } from "./MaskTextReveal";
 
 const HubMap = dynamic(() => import("./HubMap"), {
@@ -54,11 +53,10 @@ export function PanIndiaHubsSection() {
   return (
     <div id="presence" className="grid scroll-mt-28 grid-cols-1 items-center gap-10 lg:grid-cols-12">
       <div className="lg:col-span-6">
-        <SectionIndex number="05" label="Pan-India Footprint" />
         <MaskTextReveal
           as="h2"
           text="Active across metro & (Tier-2/3) hubs."
-          className="text-display-section mt-3 font-display text-ink"
+          className="text-display-section font-display text-ink"
         />
         <p className="mt-3 text-base leading-relaxed text-ink-secondary">
           Select any hub below—or click a pin on the map—to see verified chapters and live

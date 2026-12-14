@@ -3,72 +3,107 @@
 import React, { useState } from "react";
 import { Copy, Check, FileText } from "lucide-react";
 
-const PRESETS = [
+const ACCOMPLISHMENTS = [
   {
-    id: "practice",
-    label: "Speaking Practice",
-    headline: "30 seconds on stage taught me more than 3 hours of silent prep.",
-    body: "Completed another round in InteractUp's Practice Studio today. Pausing intentionally and anchoring my opening point made the biggest difference.",
-    tags: "#PublicSpeaking #InteractUp #StudentLeadership",
+    id: "fluency",
+    label: "Weekly Fluency debate",
+    hook: "30 seconds on stage taught me more than hours of silent prep.",
+    defaultWin: "Completed a weekly Fluency debate session with InteractUp peers.",
+    takeaway:
+      "Practicing impromptu speaking in a supportive, zero-judgment circle helped me slow down and structure my point clearly.",
+    tags: "#PublicSpeaking #InteractUp #FluencySessions",
   },
   {
-    id: "project",
-    label: "Live Project Win",
-    headline: "Field execution beats textbook theory every single time.",
-    body: "Wrapped up a pan-India Mystery Audit / Youth Research sprint with InteractUp's Live Projects team. Grateful for real-world accountability and sharp peer feedback.",
-    tags: "#LiveProjects #MarketResearch #InteractUp",
+    id: "streak",
+    label: "Streak certificate",
+    hook: "Consistency compounds faster than one-off bursts.",
+    defaultWin: "Unlocked a Streak Rewards certificate through consistent weekly showcases.",
+    takeaway:
+      "Showing up every week—even when a round feels tough—turns stage hesitation into steady confidence.",
+    tags: "#StreakRewards #InteractUp #StudentLeadership",
+  },
+  {
+    id: "case-study",
+    label: "Case-study challenge",
+    hook: "Structured thinking under time pressure is a learnable habit.",
+    defaultWin: "Solved a corporate case-study challenge with my InteractUp peer group.",
+    takeaway:
+      "Breaking ambiguous prompts into clear unit economics and next steps made our team's presentation sharper.",
+    tags: "#CaseStudy #ProblemSolving #InteractUp",
+  },
+  {
+    id: "wellness",
+    label: "Connect Circle wellness",
+    hook: "Growth is easier when you do not have to figure it out alone.",
+    defaultWin: "Shared a wellness and peer-support milestone in InteractUp's Connect Circle.",
+    takeaway:
+      "Honest conversations with peers across streams turned campus stress into practical encouragement.",
+    tags: "#ConnectCircle #StudentWellbeing #InteractUp",
+  },
+  {
+    id: "startup",
+    label: "Startup pitch",
+    hook: "Early feedback beats building in isolation.",
+    defaultWin: "Pitched a co-created startup idea at the InteractUp hub.",
+    takeaway:
+      "Testing our problem statement live with founders and peers surfaced three concrete improvements right away.",
+    tags: "#StartupGroup #StudentFounders #InteractUp",
   },
   {
     id: "campus",
-    label: "Campus Chapter",
-    headline: "Bringing a free, cross-stream speaking community to our campus.",
-    body: "Excited to collaborate with InteractUp's 45+ campus chapter network—open to Engineering, Medical, Law, Management, Commerce, and Arts students.",
+    label: "Campus chapter",
+    hook: "Bringing a 100% free speaking community to campus.",
+    defaultWin: "Participated in an InteractUp campus chapter initiative across streams.",
+    takeaway:
+      "Connecting Engineering, Law, Management, Medical, Commerce, and Arts students in one room makes every debate richer.",
     tags: "#CampusChapter #YouthLeadership #InteractUp",
   },
 ] as const;
 
 export function LinkedInPostStudio() {
-  const [presetId, setPresetId] = useState<string>("practice");
-  const activePreset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
+  const [presetId, setPresetId] = useState<string>(ACCOMPLISHMENTS[0].id);
+  const active = ACCOMPLISHMENTS.find((p) => p.id === presetId) ?? ACCOMPLISHMENTS[0];
 
-  const [headline, setHeadline] = useState<string>(activePreset.headline);
-  const [body, setBody] = useState<string>(activePreset.body);
-  const [tags, setTags] = useState<string>(activePreset.tags);
+  const [winSentence, setWinSentence] = useState<string>(active.defaultWin);
+  const [hook, setHook] = useState<string>(active.hook);
+  const [takeaway, setTakeaway] = useState<string>(active.takeaway);
+  const [tags, setTags] = useState<string>(active.tags);
   const [copied, setCopied] = useState(false);
 
   function selectPreset(id: string) {
-    const found = PRESETS.find((p) => p.id === id);
+    const found = ACCOMPLISHMENTS.find((p) => p.id === id);
     if (!found) return;
     setPresetId(id);
-    setHeadline(found.headline);
-    setBody(found.body);
+    setWinSentence(found.defaultWin);
+    setHook(found.hook);
+    setTakeaway(found.takeaway);
     setTags(found.tags);
     setCopied(false);
   }
 
-  const fullPost = `${headline}\n\n${body}\n\n${tags}`;
+  const fullPost = `${hook}\n\n${winSentence}\n\n${takeaway}\n\n${tags}`;
 
   async function copyPost() {
     try {
       await navigator.clipboard.writeText(fullPost);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
     }
   }
 
   return (
-    <div className="rounded-[20px] border border-border-subtle bg-surface p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+    <div className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-sm sm:p-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-4">
         <div>
           <p className="text-sm font-medium text-terracotta">LinkedIn post studio</p>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink">
-            Turn your milestones into a crisp post.
+            Draft an authentic post from your practice win.
           </h2>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {PRESETS.map((p) => (
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Accomplishment types">
+          {ACCOMPLISHMENTS.map((p) => (
             <button
               key={p.id}
               type="button"
@@ -89,26 +124,38 @@ export function LinkedInPostStudio() {
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-6">
           <div>
+            <label htmlFor="li-win" className="block text-xs font-semibold text-ink-secondary">
+              Your one-sentence win (editable)
+            </label>
+            <input
+              id="li-win"
+              type="text"
+              value={winSentence}
+              onChange={(e) => setWinSentence(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-border-subtle bg-ivory px-3 py-2 text-sm text-ink"
+            />
+          </div>
+          <div>
             <label htmlFor="li-hook" className="block text-xs font-semibold text-ink-secondary">
               Opening hook
             </label>
             <input
               id="li-hook"
               type="text"
-              value={headline}
-              onChange={(e) => setHeadline(e.target.value)}
+              value={hook}
+              onChange={(e) => setHook(e.target.value)}
               className="mt-1.5 w-full rounded-md border border-border-subtle bg-ivory px-3 py-2 text-sm text-ink"
             />
           </div>
           <div>
-            <label htmlFor="li-body" className="block text-xs font-semibold text-ink-secondary">
-              Key takeaway
+            <label htmlFor="li-takeaway" className="block text-xs font-semibold text-ink-secondary">
+              Takeaway
             </label>
             <textarea
-              id="li-body"
+              id="li-takeaway"
               rows={3}
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
+              value={takeaway}
+              onChange={(e) => setTakeaway(e.target.value)}
               className="mt-1.5 w-full rounded-md border border-border-subtle bg-ivory px-3 py-2 text-sm text-ink"
             />
           </div>
@@ -126,12 +173,12 @@ export function LinkedInPostStudio() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-[20px] border border-border-subtle bg-ivory p-5 lg:col-span-6">
+        <div className="flex flex-col justify-between rounded-xl border border-border-subtle bg-ivory p-5 lg:col-span-6">
           <div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                Live preview
+                Editable template preview
               </span>
               <span className="text-xs tabular-nums text-ink-muted">
                 {fullPost.length} chars
@@ -145,7 +192,7 @@ export function LinkedInPostStudio() {
           <button
             type="button"
             onClick={copyPost}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
           >
             {copied ? (
               <>
