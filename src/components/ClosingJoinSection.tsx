@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { CONTACT } from "@/data/contact";
 import { useCollaborate } from "./SiteShell";
 
 export function ClosingJoinSection() {
@@ -23,29 +23,32 @@ export function ClosingJoinSection() {
               id="closing-join-heading"
               className="text-display-section mt-2 font-display text-ink"
             >
-              Ready to take your first turn on stage?
+              Don&apos;t just watch. Jump in!
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-              Apply in under a minute to join a speaking circle, launch a chapter at your college,
-              or collaborate on live projects.
+              Join InteractUp&apos;s official WhatsApp community or collaborate with our national
+              team as a member, campus chapter, or live project partner.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={CONTACT.whatsappCommunityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary-glass press inline-flex min-h-[48px] items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+            >
+              Join the WhatsApp community
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
             <button
               type="button"
               onClick={() => openCollaborate("member", { sourcePage: "closing-cta" })}
-              className="btn-primary-glass press inline-flex min-h-[48px] items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+              className="glass-strong press inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-ink transition-colors hover:bg-surface"
             >
-              Join free
+              Collaborate
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            <Link
-              href="/practice"
-              className="glass press inline-flex min-h-[48px] items-center rounded-full px-5 py-3 text-base font-semibold text-ink transition-colors hover:bg-surface/80"
-            >
-              Try practice
-            </Link>
           </div>
         </div>
       </div>

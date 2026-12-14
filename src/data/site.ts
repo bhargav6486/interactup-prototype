@@ -19,7 +19,7 @@ export const SITE_META = {
   tagline: "Where Nervous Talkers Become National Leaders",
   status: "Registered National-Level Youth NGO",
   costModel: "100% Free & Inclusive Community",
-  phone: CONTACT.whatsappNumberDisplay,
+  phone: CONTACT.phone,
   whatsappUrl: CONTACT.whatsappDirectUrl,
   whatsappCommunityUrl: CONTACT.whatsappCommunityUrl,
   linkedinUrl: CONTACT.linkedinUrl,

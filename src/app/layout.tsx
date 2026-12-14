@@ -35,20 +35,19 @@ export const metadata: Metadata = {
   },
 };
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://interactup.in";
+import { CONTACT } from "@/data/contact";
 
 const NGO_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "NGO",
-  "@id": `${SITE_URL}/#organization`,
-  name: "InteractUp",
+  "@id": `${CONTACT.siteUrl}/#organization`,
+  name: CONTACT.organizationName,
   description:
     "Registered national-level youth NGO building a pan-India leadership, career, and public speaking ecosystem—100% free and inclusive.",
-  url: SITE_URL,
-  sameAs: [
-    "https://www.linkedin.com/company/interactup/",
-    "https://www.instagram.com/interactup.in/",
-  ],
+  url: CONTACT.siteUrl,
+  logo: `${CONTACT.siteUrl}/opengraph-image`,
+  telephone: CONTACT.phone,
+  sameAs: [CONTACT.linkedinUrl, CONTACT.instagramUrl],
   areaServed: "IN",
 };
 

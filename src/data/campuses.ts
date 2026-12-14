@@ -91,3 +91,17 @@ export const CAMPUSES_FAQS: FaqItem[] = [
       "It covers student accommodation arrangements, meals throughout the programme, structured immersion and market challenges, expert-led workshops and facilitators, behavioural tracking and InteractUp Credits, curated mind games and technical sprints, a guided Delhi sightseeing itinerary, and on-ground coordination and materials.",
   },
 ];
+
+/** Short labels used by the home audience switcher. */
+export const CHAPTER_BENEFITS_NOTE =
+  "Plus many other evolving benefits disclosed to partner colleges upon chapter onboarding.";
+
+export const NEW_DELHI_IMMERSION = {
+  title: "University Immersion Program — New Delhi Edition",
+  duration: "2 to 7 days",
+  cohortSize: "20+ students",
+  startingPrice: "Starting Rs 3,000 per student per day",
+  summary:
+    "Partner chapters nominate multidisciplinary student cohorts for immersive leadership, public speaking, and real-world exposure in New Delhi.",
+} as const;
+

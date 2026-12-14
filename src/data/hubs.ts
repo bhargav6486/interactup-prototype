@@ -2,8 +2,9 @@
  * Pan-India Hub Directory for InteractUp.
  *
  * Non-engineers can edit hub titles, focus lines, or bullet points here.
- * Coordinates (`lat`, `lng`) are real geographic coordinates used by `HubGlobe`.
- * `tier-2-3` has no pin coordinates because it represents the pan-India overview mode.
+ * Coordinates (`lat`, `lng`) are real geographic coordinates used by `HubMap`.
+ * Per-city bullets use neutral wording grounded in the 6 verified live project tracks
+ * (see docs/PLACEHOLDERS.md for city-specific confirmation notes).
  */
 
 export type HubId =
@@ -38,11 +39,11 @@ export const HUB_PINS: HubPin[] = [
   {
     id: "delhi-ncr",
     name: "Delhi NCR",
-    focus: "Immersion & National Chapters",
+    focus: "Campus Chapters & Immersion",
     activities: [
       "University Immersion (New Delhi Edition)",
-      "Campus Chapters",
-      "Mystery & Stock Audits",
+      "Campus Activation & Youth Awareness",
+      "Mystery, Fixed Asset & Stock Audits",
     ],
     lat: 28.61,
     lng: 77.21,
@@ -51,11 +52,11 @@ export const HUB_PINS: HubPin[] = [
   {
     id: "mumbai",
     name: "Mumbai",
-    focus: "Brand Collaborations & Audits",
+    focus: "Live Projects & Corporate Tracks",
     activities: [
-      "Corporate Collaborations",
-      "Mystery Audit",
-      "Fixed Asset Audit",
+      "Mystery, Fixed Asset & Stock Audits",
+      "Pan-India Market & Youth Research",
+      "Corporate Collaborations & Competitions",
     ],
     lat: 19.08,
     lng: 72.88,
@@ -64,11 +65,11 @@ export const HUB_PINS: HubPin[] = [
   {
     id: "bengaluru",
     name: "Bengaluru",
-    focus: "Connect Circle & Founders",
+    focus: "Research, Founders & Connect Circles",
     activities: [
-      "Connect Circle City Chapter",
-      "Startup Launchpad",
-      "Pan-India Youth Research",
+      "Pan-India Market & Youth Research",
+      "Campus Activation & Youth Awareness",
+      "Connect Circle & Startup Group",
     ],
     lat: 12.97,
     lng: 77.59,
@@ -77,11 +78,11 @@ export const HUB_PINS: HubPin[] = [
   {
     id: "pune",
     name: "Pune",
-    focus: "Campus & Fluency Circles",
+    focus: "Campus Activation & Skill Circles",
     activities: [
-      "Campus Live Projects",
+      "Campus Activation & Youth Awareness",
+      "Mystery, Fixed Asset & Stock Audits",
       "Fluency & Weekend Sessions",
-      "Campus Internships",
     ],
     lat: 18.52,
     lng: 73.86,
@@ -90,11 +91,11 @@ export const HUB_PINS: HubPin[] = [
   {
     id: "kolkata",
     name: "Kolkata",
-    focus: "Stagecraft & Youth Outreach",
+    focus: "Youth Outreach & Field Execution",
     activities: [
-      "Theatre Group & InspireTalk",
-      "Campus Activation",
-      "Youth Awareness",
+      "Campus Activation & Youth Awareness",
+      "Pan-India Market & Youth Research",
+      "Corporate Collaborations & Competitions",
     ],
     lat: 22.57,
     lng: 88.36,
@@ -105,11 +106,11 @@ export const HUB_PINS: HubPin[] = [
 export const OVERVIEW_HUB: HubOverviewInfo = {
   id: "overview",
   name: "Tier-2 & Tier-3 Hubs",
-  focus: "100% Free Pan-India Access",
+  focus: "Pan-India Reach (45+ Chapters)",
   activities: [
-    "Pan-India Market Research",
-    "Stock & Asset Audits",
-    "Remote Fluency Circles",
+    "Pan-India Market & Youth Research",
+    "Mystery, Fixed Asset & Stock Audits",
+    "Campus Activation & Youth Awareness",
   ],
 };
 

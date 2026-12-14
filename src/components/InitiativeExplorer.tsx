@@ -1,145 +1,189 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
-import { m, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
-import { CITY_HUBS, INITIATIVE_PILLARS } from "@/data/site";
-import { INITIATIVES_DIRECTORY } from "@/data/initiatives";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import {
+  INITIATIVES_DIRECTORY,
+  INITIATIVE_TRACKS,
+  type InitiativeTrackSlug,
+} from "@/data/initiatives";
 import { useCollaborate } from "./SiteShell";
 
-const TRACKS = ["All (13)", ...INITIATIVE_PILLARS.map((p) => p.track)];
+const VALID_SLUGS = new Set<InitiativeTrackSlug>([
+  "voice-stage",
+  "career-audits",
+  "ventures-mind",
+  "global-social",
+]);
 
-const SPRING_TRANSITION = {
-  type: "spring" as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.45,
-};
+function InitiativeExplorerInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawTrack = searchParams.get("track") as InitiativeTrackSlug | null;
+  const activeTrack: "all" | InitiativeTrackSlug =
+    rawTrack && VALID_SLUGS.has(rawTrack) ? rawTrack : "all";
 
-export function InitiativeExplorer() {
-  const [selectedTrack, setSelectedTrack] = useState("All (13)");
   const { openCollaborate } = useCollaborate();
-  const reduced = useReducedMotion();
+
+  function selectTrack(slug: "all" | InitiativeTrackSlug) {
+    const nextUrl = slug === "all" ? "/initiatives" : `/initiatives?track=${slug}`;
+    router.replace(nextUrl, { scroll: false });
+  }
 
   const filtered =
-    selectedTrack === "All (13)"
+    activeTrack === "all"
       ? INITIATIVES_DIRECTORY
-      : INITIATIVES_DIRECTORY.filter((item) => item.track === selectedTrack);
+      : INITIATIVES_DIRECTORY.filter((item) => item.trackSlug === activeTrack);
+
+  // Add "Not sure where to start?" card when visible count leaves an orphan single card on 3-col desktop
+  const showMatcherFiller = filtered.length % 3 === 1;
 
   return (
     <div>
-      {/* Dual-Direction Scroll-Driven CSS Marquee */}
+      {/* Filter Chips synced with ?track=... */}
       <div
-        aria-label="Initiatives and Pan-India Hubs Showcase"
-        className="marquee-stage mb-10 space-y-2.5 overflow-x-clip rounded-[20px] border border-border-subtle bg-stone/50 py-4"
+        className="glass inline-flex flex-wrap gap-1.5 rounded-[20px] p-1.5 sm:rounded-full"
+        role="group"
+        aria-label="Filter initiatives by track"
       >
-        <div className="flex w-max gap-3 marquee-track-left marquee-scroll-left">
-          {[...INITIATIVES_DIRECTORY, ...INITIATIVES_DIRECTORY].map((item, idx) => (
-            <span
-              key={`top-${item.slug}-${idx}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border-subtle bg-surface px-4 py-1.5 text-xs font-semibold text-ink"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-terracotta" aria-hidden="true" />
-              {item.name}
-            </span>
-          ))}
-        </div>
-        <div className="flex w-max gap-3 marquee-track-right marquee-scroll-right">
-          {[
-            ...CITY_HUBS,
-            ...INITIATIVE_PILLARS.map((p) => p.track),
-            ...CITY_HUBS,
-            ...INITIATIVE_PILLARS.map((p) => p.track),
-          ].map((label, idx) => (
-            <span
-              key={`bot-${label}-${idx}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border-subtle bg-ivory px-4 py-1.5 text-xs font-semibold text-ink-secondary"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
+        <button
+          type="button"
+          aria-pressed={activeTrack === "all"}
+          onClick={() => selectTrack("all")}
+          className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+            activeTrack === "all"
+              ? "bg-stage text-ivory"
+              : "text-ink-secondary hover:bg-surface/60 hover:text-ink"
+          }`}
+        >
+          All ({INITIATIVES_DIRECTORY.length})
+        </button>
 
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Initiative Tracks">
-        {TRACKS.map((track) => {
-          const active = track === selectedTrack;
+        {INITIATIVE_TRACKS.map((track) => {
+          const active = activeTrack === track.slug;
           return (
             <button
-              key={track}
+              key={track.slug}
               type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSelectedTrack(track)}
-              className={`relative min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              aria-pressed={active}
+              onClick={() => selectTrack(track.slug)}
+              className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 active
-                  ? "text-ivory"
-                  : "border border-border-subtle bg-surface text-ink-secondary hover:text-ink"
+                  ? "bg-stage text-ivory"
+                  : "text-ink-secondary hover:bg-surface/60 hover:text-ink"
               }`}
             >
-              {active && (
-                <m.span
-                  layoutId="initiative-track-pill"
-                  transition={reduced ? { duration: 0 } : SPRING_TRANSITION}
-                  className="absolute inset-0 rounded-full bg-stage"
-                />
-              )}
-              <span className="relative z-10">{track}</span>
+              {track.label} ({track.count})
             </button>
           );
         })}
       </div>
 
-      {/* Initiative Grid with smooth layout rearrange */}
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Live region announcing result count */}
+      <p className="mt-4 text-sm font-medium tabular-nums text-ink-muted" aria-live="polite">
+        Showing {filtered.length} of {INITIATIVES_DIRECTORY.length} initiatives
+      </p>
+
+      {/* 3 cols desktop, 2 tablet, 1 mobile; opacity-only transitions to prevent layout jumps */}
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
-          <m.div
+          <article
             key={item.slug}
             id={item.slug}
-            layout={!reduced}
-            transition={SPRING_TRANSITION}
-            className="hover-lift scroll-mt-28 flex flex-col justify-between rounded-[20px] border border-border-subtle bg-surface p-6 transition-colors hover:border-ink/40"
+            className="glass flex h-full scroll-mt-28 flex-col justify-between rounded-[20px] p-6 transition-opacity duration-200"
           >
             <div>
-              <span className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+              <span className="text-xs font-semibold tracking-[0.04em] text-forest">
                 {item.track}
               </span>
               <h2 className="text-display-card mt-2 font-display font-semibold text-ink">
-                <Link href={`/initiatives/${item.slug}`} className="hover:underline">
+                <Link href={`/initiatives/${item.slug}`} className="link-underline">
                   {item.name}
                 </Link>
               </h2>
-              <p className="mt-2 text-base leading-relaxed text-ink-secondary">
-                {item.summary}
+              <p className="mt-1 text-xs font-semibold tracking-[0.04em] text-terracotta">
+                {item.tagline}
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+                {item.description}
               </p>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  openCollaborate(item.name === "Live Projects" ? "partner" : "member", {
-                    sourcePage: "initiatives",
-                    selectedCircle: item.name,
-                  })
-                }
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border-subtle bg-ivory px-4 py-2 text-xs font-semibold text-forest transition-colors hover:bg-stage hover:text-ivory"
-              >
-                {item.name === "Live Projects" ? "Partner" : "Join free"}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+
+            <div className="mt-6">
+              {item.cta.type === "drawer" ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    openCollaborate("member", {
+                      sourcePage: "initiatives",
+                      selectedCircle: item.name,
+                    })
+                  }
+                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                >
+                  {item.cta.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : item.cta.type === "external" ? (
+                <a
+                  href={item.cta.target}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.cta.label} (opens in a new tab)`}
+                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                >
+                  {item.cta.label}
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  href={item.cta.target}
+                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                >
+                  {item.cta.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          </article>
+        ))}
+
+        {showMatcherFiller && (
+          <article className="glass-strong flex h-full flex-col justify-between rounded-[20px] p-6">
+            <div>
+              <span className="text-xs font-semibold tracking-[0.04em] text-forest">
+                Guided Match
+              </span>
+              <h2 className="text-display-card mt-2 font-display font-semibold text-ink">
+                Not sure where to start?
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+                Answer three quick questions in Practice Studio to find the circle that fits your
+                goals and weekly schedule.
+              </p>
+            </div>
+            <div className="mt-6">
               <Link
-                href={`/initiatives/${item.slug}`}
-                className="inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-ink-secondary hover:text-ink"
+                href="/practice#matcher"
+                className="glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-stage px-5 py-2 text-sm font-semibold text-ivory hover:bg-ink-secondary"
               >
-                Details
+                Open Circle Matcher
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </m.div>
-        ))}
+          </article>
+        )}
       </div>
     </div>
+  );
+}
+
+export function InitiativeExplorer() {
+  return (
+    <Suspense fallback={<div className="glass h-96 rounded-[20px]" />}>
+      <InitiativeExplorerInner />
+    </Suspense>
   );
 }
