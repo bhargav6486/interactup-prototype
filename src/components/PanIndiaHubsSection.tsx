@@ -52,7 +52,7 @@ export function PanIndiaHubsSection() {
       : `Showing ${currentHub.name} on the map`;
 
   return (
-    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+    <div id="presence" className="grid scroll-mt-28 grid-cols-1 items-center gap-10 lg:grid-cols-12">
       <div className="lg:col-span-6">
         <SectionIndex number="05" label="Pan-India Footprint" />
         <MaskTextReveal

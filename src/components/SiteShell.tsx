@@ -15,6 +15,10 @@ export interface CollaborateContextData {
   selectedVertical?: string;
   targetHubs?: string[];
   prefillOrganization?: string;
+  /** Partner path: project tracks chosen in the brief builder. */
+  selectedTracks?: string[];
+  /** Partner path: the required "What are you looking for" answer. */
+  lookingFor?: string;
 }
 
 interface CollaborateContextValue {

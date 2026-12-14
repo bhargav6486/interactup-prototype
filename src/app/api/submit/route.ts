@@ -17,6 +17,8 @@ interface SubmitPayload {
     selectedCircle?: string;
     selectedVertical?: string;
     targetHubs?: string[];
+    selectedTracks?: string[];
+    lookingFor?: string;
   };
 }
 

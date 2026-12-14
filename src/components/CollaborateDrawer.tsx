@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { X, Users, Building2, Briefcase, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { SITE_META } from "@/data/site";
+import { PARTNER_LOOKING_FOR } from "@/data/projects";
 import type { CollaborateContextData } from "./SiteShell";
 
 export type CollaboratePath = "member" | "campus" | "partner";
@@ -77,6 +78,17 @@ export function CollaborateDrawer({
     }
   }
 
+  // Partner path: the "what are you looking for" answer, prefilled when the
+  // drawer is opened from a specific track or the branded-competition card.
+  const [prevPrefillLooking, setPrevPrefillLooking] = useState<string | undefined>(
+    contextData?.lookingFor
+  );
+  const [lookingFor, setLookingFor] = useState(contextData?.lookingFor ?? "");
+  if (contextData?.lookingFor !== prevPrefillLooking) {
+    setPrevPrefillLooking(contextData?.lookingFor);
+    setLookingFor(contextData?.lookingFor ?? "");
+  }
+
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -85,6 +97,9 @@ export function CollaborateDrawer({
   const [parentalConsent, setParentalConsent] = useState(false);
   const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
   const [city, setCity] = useState("");
+  const [campusRole, setCampusRole] = useState("Coordinator");
+  const [cohortSize, setCohortSize] = useState("");
+  const [preferredMonth, setPreferredMonth] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
@@ -151,8 +166,8 @@ export function CollaborateDrawer({
       setError("Enter a valid email address like name@example.com.");
       return;
     }
-    if (digits.length < 10) {
-      setError("Enter a 10-digit phone number (with or without +91) so we can reach you.");
+    if (phone.trim().length > 0 && digits.length < 10) {
+      setError("Enter a 10-digit phone number (with or without +91) or leave it blank.");
       return;
     }
     setStep(2);
@@ -168,6 +183,10 @@ export function CollaborateDrawer({
           ? "Enter your college or university name."
           : "Enter your company or organization name."
       );
+      return;
+    }
+    if (selectedPath === "partner" && !lookingFor) {
+      setError("Choose what you are looking for so the team can route your brief.");
       return;
     }
     if (!Number.isFinite(ageNum) || ageNum < 10 || ageNum > 99) {
@@ -198,9 +217,14 @@ export function CollaborateDrawer({
           agreedToPrivacy,
           organization,
           city,
+          campusRole: selectedPath === "campus" ? campusRole : undefined,
+          cohortSize: selectedPath === "campus" && cohortSize ? cohortSize : undefined,
+          preferredMonth: selectedPath === "campus" && preferredMonth ? preferredMonth : undefined,
           message,
           website,
-          context: contextData,
+          context: selectedPath === "partner"
+            ? { ...contextData, lookingFor: lookingFor || undefined }
+            : contextData,
         }),
       });
       const data = await res.json();
@@ -229,6 +253,7 @@ export function CollaborateDrawer({
     setOrganization("");
     setCity("");
     setMessage("");
+    setLookingFor(contextData?.lookingFor ?? "");
   }
 
   const contextParts = [
@@ -238,6 +263,14 @@ export function CollaborateDrawer({
       ? contextData.targetHubs.join(", ")
       : undefined,
   ].filter(Boolean);
+
+  // Read-only echo of what the brief builder sent, so the partner can check it
+  // before submitting. Tracks and hubs are edited on /partners, not here.
+  const prefilledTracks = contextData?.selectedTracks ?? [];
+  const prefilledHubs = contextData?.targetHubs ?? [];
+  const showPartnerSummary =
+    selectedPath === "partner" &&
+    (prefilledTracks.length > 0 || prefilledHubs.length > 0 || Boolean(contextData?.lookingFor || lookingFor));
 
   return (
     <div
@@ -290,10 +323,36 @@ export function CollaborateDrawer({
           </div>
         )}
 
-        {contextParts.length > 0 && (
+        {contextParts.length > 0 && !showPartnerSummary && (
           <div className="mt-4 inline-flex w-fit flex-wrap items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3.5 py-1.5 text-xs font-semibold text-forest">
             <span>Selected:</span>
             <span className="text-ink">{contextParts.join(" · ")}</span>
+          </div>
+        )}
+
+        {showPartnerSummary && !confirmation && (
+          <div className="mt-4 rounded-[14px] border border-border-subtle bg-ivory/80 px-4 py-3">
+            <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">Your brief</p>
+            <dl className="mt-1.5 space-y-1 text-xs leading-relaxed text-ink-secondary">
+              {prefilledTracks.length > 0 && (
+                <div className="flex gap-1.5">
+                  <dt className="shrink-0 font-semibold text-ink">Tracks:</dt>
+                  <dd>{prefilledTracks.join(", ")}</dd>
+                </div>
+              )}
+              {lookingFor && (
+                <div className="flex gap-1.5">
+                  <dt className="shrink-0 font-semibold text-ink">Looking for:</dt>
+                  <dd>{lookingFor}</dd>
+                </div>
+              )}
+              {prefilledHubs.length > 0 && (
+                <div className="flex gap-1.5">
+                  <dt className="shrink-0 font-semibold text-ink">Hubs:</dt>
+                  <dd>{prefilledHubs.join(", ")}</dd>
+                </div>
+              )}
+            </dl>
           </div>
         )}
 
@@ -350,11 +409,8 @@ export function CollaborateDrawer({
                 What happens next
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                Our coordinator team will review your details and contact you{" "}
-                <span className="font-semibold text-ink">
-                  [Response time placeholder — to be confirmed by InteractUp]
-                </span>
-                .
+                Our coordinator team will review your details and reply on WhatsApp or email using
+                the contact details you shared.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -426,12 +482,11 @@ export function CollaborateDrawer({
 
                 <div>
                   <label htmlFor="collab-phone" className="block text-sm font-semibold text-ink-secondary">
-                    Phone / WhatsApp number *
+                    Phone / WhatsApp (optional)
                   </label>
                   <input
                     id="collab-phone"
                     type="tel"
-                    required
                     autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -523,6 +578,78 @@ export function CollaborateDrawer({
                   />
                 </div>
 
+                {selectedPath === "partner" && (
+                  <div>
+                    <label htmlFor="collab-looking-for" className="block text-sm font-semibold text-ink-secondary">
+                      What are you looking for *
+                    </label>
+                    <select
+                      id="collab-looking-for"
+                      required
+                      value={lookingFor}
+                      onChange={(e) => {
+                        setLookingFor(e.target.value);
+                        setError(null);
+                      }}
+                      className="glass-strong mt-1.5 min-h-[44px] w-full rounded-md px-3 py-2.5 text-base text-ink"
+                    >
+                      <option value="">Select a track or collaboration</option>
+                      {PARTNER_LOOKING_FOR.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {selectedPath === "campus" && (
+                  <div className="grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-ivory/70 p-3.5 sm:grid-cols-3">
+                    <div>
+                      <label htmlFor="collab-campus-role" className="block text-xs font-semibold text-ink-secondary">
+                        Role
+                      </label>
+                      <select
+                        id="collab-campus-role"
+                        value={campusRole}
+                        onChange={(e) => setCampusRole(e.target.value)}
+                        className="glass-strong mt-1 min-h-[40px] w-full rounded-md px-2.5 py-1.5 text-sm text-ink"
+                      >
+                        <option value="Coordinator">Coordinator</option>
+                        <option value="Dean / Faculty">Dean / Faculty</option>
+                        <option value="Student Council">Student Council</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="collab-cohort" className="block text-xs font-semibold text-ink-secondary">
+                        Cohort size (opt.)
+                      </label>
+                      <input
+                        id="collab-cohort"
+                        type="number"
+                        min={20}
+                        value={cohortSize}
+                        onChange={(e) => setCohortSize(e.target.value)}
+                        placeholder="20+"
+                        className="glass-strong mt-1 min-h-[40px] w-full rounded-md px-2.5 py-1.5 text-sm text-ink"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="collab-month" className="block text-xs font-semibold text-ink-secondary">
+                        Preferred month
+                      </label>
+                      <input
+                        id="collab-month"
+                        type="text"
+                        value={preferredMonth}
+                        onChange={(e) => setPreferredMonth(e.target.value)}
+                        placeholder="e.g., March"
+                        className="glass-strong mt-1 min-h-[40px] w-full rounded-md px-2.5 py-1.5 text-sm text-ink"
+                      />
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <label htmlFor="collab-message" className="block text-sm font-semibold text-ink-secondary">
                     Brief / goals
@@ -587,8 +714,15 @@ export function CollaborateDrawer({
               </>
             )}
 
-            <p className="text-center text-xs text-ink-muted">
-              Or message us directly on WhatsApp: {SITE_META.phone}
+            <p className="mt-1 border-t border-border-subtle pt-3 text-center text-sm text-ink-secondary">
+              <a
+                href={SITE_META.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-terracotta underline underline-offset-4 hover:text-terracotta-hover"
+              >
+                or message us on WhatsApp ({SITE_META.phone})
+              </a>
             </p>
           </form>
         )}
