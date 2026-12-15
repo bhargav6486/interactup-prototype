@@ -6,18 +6,15 @@ import { CHAPTER_BENEFITS, CHAPTER_BENEFITS_NOTE, NEW_DELHI_IMMERSION } from "./
  */
 
 export const HERO_CONTENT = {
-  badges: [
-    "Registered National-Level Youth NGO",
-    "100% Free & Inclusive Community",
-  ],
-  headline: "Where Nervous Talkers Become National Leaders.",
+  headline: "Where nervous talkers become national leaders.",
   subline:
     "A 100% free public speaking and leadership community built for students across every stream, working professionals, colleges, and partner brands.",
-  stats: [
-    { value: "6,000+", label: "Community members across streams" },
-    { value: "45+", label: "Official campus chapters pan-India" },
-    { value: "13", label: "Core leadership & skill initiatives" },
-    { value: "100%", label: "Free & inclusive" },
+  facts: [
+    "6,000+ members",
+    "45+ campus chapters",
+    "13 initiatives",
+    "registered national-level youth NGO",
+    "free to join",
   ],
 } as const;
 
