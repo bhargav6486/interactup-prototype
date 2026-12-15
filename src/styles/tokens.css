@@ -56,6 +56,12 @@
   --border-subtle: #E5DFD5;
   --border-strong: #111827;
 
+  /* Loading skeletons: a clear step away from ivory, surface and stone so the
+     placeholder reads as a shape rather than a faint smudge. */
+  --skeleton-base: #DDD4C6;
+  --skeleton-sheen: #F7F2EA;
+  --skeleton-ring: rgb(17 24 39 / 0.07);
+
   /* Semantic Theme Aliases (Civic Stage -> shadcn-compatible tokens) */
   --background: var(--bg-ivory);
   --foreground: var(--ink-primary);
@@ -156,6 +162,11 @@
   /* Borders */
   --border-subtle: #2b3948;
   --border-strong: #64748b;
+
+  /* Loading skeletons: lighter than every dark surface so the shape is legible. */
+  --skeleton-base: #243444;
+  --skeleton-sheen: #3B4F65;
+  --skeleton-ring: rgb(255 255 255 / 0.08);
 
   /* Glassmorphism Tokens */
   --glass-fill: rgb(20 28 38 / 0.62);
