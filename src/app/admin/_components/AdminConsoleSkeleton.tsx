@@ -44,19 +44,21 @@ export function AdminConsoleSkeleton() {
             <Skeleton className="h-10 w-32" />
           </div>
 
+          {/* Wide cells collapse below sm: the real table scrolls sideways on a
+              phone, but a skeleton that is cut off just looks broken. */}
           <div className="mt-5 overflow-hidden rounded-[16px] border border-border-subtle bg-surface">
             <div className="flex items-center gap-4 bg-stone/60 px-4 py-3">
               <Skeleton className="h-3 w-24" />
-              <Skeleton className="h-3 w-40" />
+              <Skeleton className="hidden h-3 w-40 sm:block" />
               <Skeleton className="ml-auto h-3 w-20" />
             </div>
             <div className="divide-y divide-border-subtle">
               {Array.from({ length: 6 }).map((_, index) => (
                 <div key={index} className="flex items-center gap-4 px-4 py-4">
-                  <Skeleton className="h-4 w-36" />
-                  <Skeleton className="h-4 w-1/3" />
-                  <Skeleton className="ml-auto h-4 w-24" />
-                  <Skeleton className="h-8 w-8 rounded-full" />
+                  <Skeleton className="h-4 w-32 sm:w-36" />
+                  <Skeleton className="hidden h-4 w-1/3 sm:block" />
+                  <Skeleton className="ml-auto hidden h-4 w-24 sm:block" />
+                  <Skeleton className="ml-auto h-8 w-8 shrink-0 rounded-full sm:ml-0" />
                 </div>
               ))}
             </div>
