@@ -20,6 +20,34 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment variables
+
+Copy `.env.example` to `.env.local` and fill it in. `.env*` is git-ignored; only `.env.example` is tracked.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | no (defaults to `https://interactup.in`) | Canonical URL for metadata, JSON-LD, sitemap and robots |
+| `FORM_WEBHOOK_URL` | no | `/api/submit` webhook. Without it the contact form reports storage as unconfigured |
+| `ADMIN_ID` | yes, for `/admin` | Admin sign-in id |
+| `ADMIN_PASSWORD_HASH` | yes, for `/admin` | `scrypt$<saltHex>$<hashHex>`. In a local `.env` file escape each `$` as `\$` |
+| `ADMIN_PASSWORD` | alternative | Plaintext fallback for secret managers that cannot hold a hash |
+| `ADMIN_SESSION_SECRET` | yes, for `/admin` | At least 32 characters. Signs the HttpOnly session cookie (HMAC-SHA256) |
+| `ADMIN_DATA_DIR` | no | JSON store for admin overrides. Defaults to `.data/admin`; must not be inside `public/` |
+
+### Admin console (`/admin`)
+
+`/admin` requires `ADMIN_ID`, one of `ADMIN_PASSWORD_HASH` or `ADMIN_PASSWORD`, and an `ADMIN_SESSION_SECRET` of 32+ characters. If any is missing, `POST /api/admin/login` answers `503 Admin sign-in is not configured.` — check the environment before assuming a code fault, because the login route never reads storage.
+
+Generate the hash and secret with (the helper requires a password of at least 12 characters):
+
+```bash
+npm run hash:admin
+```
+
+On Vercel, add those three variables under **Project → Settings → Environment Variables** for **Production and Preview**, then redeploy. Environment changes only reach existing deployments after a new build. Paste the `scrypt$<salt>$<hash>` value exactly as printed: the `\$` escaping is only needed inside a local `.env` file, where Next.js expands `$name`.
+
+Never commit admin credentials. Use a long password and rotate both the hash and the session secret if either has been shared in a public channel.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
