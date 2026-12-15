@@ -6,10 +6,10 @@ import { readCssToken } from "@/lib/cssTokens";
 
 export default function HeroShaderBackground() {
   const palette = useMemo(() => {
-    const ivory = readCssToken("--bg-ivory");
-    const stone = readCssToken("--bg-stone");
-    const terracotta = readCssToken("--accent-terracotta");
-    return { ivory, stone, terracotta };
+    const ground = readCssToken("--ground");
+    const surface = readCssToken("--surface");
+    const chroma = readCssToken("--chroma");
+    return { ground, surface, chroma };
   }, []);
 
   return (
@@ -19,16 +19,16 @@ export default function HeroShaderBackground() {
     >
       <Shader className="h-full w-full">
         <Swirl
-          colorA={palette.ivory}
-          colorB={palette.stone}
+          colorA={palette.ground}
+          colorB={palette.surface}
           detail={1.7}
         />
         <ChromaFlow
-          baseColor={palette.ivory}
-          downColor={palette.terracotta}
-          leftColor={palette.terracotta}
-          rightColor={palette.terracotta}
-          upColor={palette.terracotta}
+          baseColor={palette.ground}
+          downColor={palette.chroma}
+          leftColor={palette.chroma}
+          rightColor={palette.chroma}
+          upColor={palette.chroma}
           momentum={13}
           radius={3.5}
         />
@@ -51,4 +51,3 @@ export default function HeroShaderBackground() {
     </div>
   );
 }
-

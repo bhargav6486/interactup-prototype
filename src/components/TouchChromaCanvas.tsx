@@ -18,26 +18,21 @@ import { readCssToken } from "@/lib/cssTokens";
  */
 export default function TouchChromaCanvas() {
   const palette = useMemo(() => {
-    const ivory = readCssToken("--bg-ivory");
-    const stone = readCssToken("--bg-stone");
-    const terracotta = readCssToken("--accent-terracotta");
-    const onDark = readCssToken("--accent-on-dark") || terracotta;
-
-    // The pale on-dark accent disappears on cream, and terracotta disappears on
-    // near-black: pick by the luminance of the surface we are painting over.
-    const dark = isDarkColor(ivory);
-    return { ivory, stone, accent: dark ? onDark : terracotta };
+    const ground = readCssToken("--ground");
+    const surface = readCssToken("--surface");
+    const chroma = readCssToken("--chroma");
+    return { ground, surface, chroma };
   }, []);
 
   return (
     <Shader className="h-full w-full">
-      <Swirl colorA={palette.ivory} colorB={palette.stone} detail={1.7} />
+      <Swirl colorA={palette.ground} colorB={palette.surface} detail={1.7} />
       <ChromaFlow
-        baseColor={palette.ivory}
-        downColor={palette.accent}
-        leftColor={palette.accent}
-        rightColor={palette.accent}
-        upColor={palette.accent}
+        baseColor={palette.ground}
+        downColor={palette.chroma}
+        leftColor={palette.chroma}
+        rightColor={palette.chroma}
+        upColor={palette.chroma}
         momentum={45}
         radius={5}
         intensity={1.5}
@@ -46,14 +41,3 @@ export default function TouchChromaCanvas() {
     </Shader>
   );
 }
-
-/** Cheap sRGB luminance check for a #rrggbb token. */
-function isDarkColor(value: string): boolean {
-  const hex = value.replace("#", "").trim();
-  if (hex.length !== 6) return false;
-  const r = parseInt(hex.slice(0, 2), 16);
-  const g = parseInt(hex.slice(2, 4), 16);
-  const b = parseInt(hex.slice(4, 6), 16);
-  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
-}
-

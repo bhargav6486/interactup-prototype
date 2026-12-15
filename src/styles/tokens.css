@@ -53,6 +53,8 @@
   --field: #8eb69b;
   --on-field: #051f20;
   --logo: #c2410c;
+  /* Hero ChromaFlow accent: second swatch from the top of the light set. */
+  --chroma: #0b2b26;
 
   /*
    * Legacy aliases. Existing components still reference these names; they now
@@ -166,6 +168,8 @@
   --field: #235347;
   --on-field: #daf1de;
   --logo: #c2410c;
+  /* Hero ChromaFlow accent: second swatch from the bottom of the dark set. */
+  --chroma: #8eb69b;
 
   /* Legacy aliases, re-pointed at the derived dark values */
   --bg-ivory: var(--ground);

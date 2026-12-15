@@ -862,8 +862,8 @@ a,
   opacity: 0.55;
   background: radial-gradient(
     42vmax 42vmax at var(--glow-x) var(--glow-y),
-    rgb(194 65 12 / 0.22) 0%,
-    rgb(251 146 60 / 0.1) 38%,
+    color-mix(in srgb, var(--chroma) 28%, transparent) 0%,
+    color-mix(in srgb, var(--chroma) 12%, transparent) 38%,
     transparent 70%
   );
   transition: opacity 400ms ease;
