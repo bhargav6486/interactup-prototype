@@ -753,6 +753,60 @@ a,
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Mobile hero pointer glow
+   Touch counterpart to the desktop ChromaFlow shader. Hidden from md upward;
+   the WebGL shader is deliberately not mounted on phones (desktop LCP is
+   already the slow number, mobile is the fast one).
+   --------------------------------------------------------------------------- */
+
+@property --glow-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 30%;
+}
+
+@property --glow-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 40%;
+}
+
+.hero-pointer-glow {
+  --glow-x: 30%;
+  --glow-y: 40%;
+  opacity: 0.55;
+  background: radial-gradient(
+    42vmax 42vmax at var(--glow-x) var(--glow-y),
+    rgb(194 65 12 / 0.22) 0%,
+    rgb(251 146 60 / 0.1) 38%,
+    transparent 70%
+  );
+  transition: opacity 400ms ease;
+}
+
+.hero-pointer-glow[data-active="false"] {
+  opacity: 0.35;
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow-drift {
+  from {
+    --glow-x: 22%;
+    --glow-y: 34%;
+  }
+  to {
+    --glow-x: 68%;
+    --glow-y: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pointer-glow {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .load-rise,
   .load-mask-line,

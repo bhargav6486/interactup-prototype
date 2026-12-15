@@ -7,6 +7,7 @@ import { HERO_CONTENT } from "@/data/home";
 import { getFaqs } from "@/lib/content";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { HeroShaderWrapper } from "@/components/HeroShaderWrapper";
+import { HeroPointerGlow } from "@/components/HeroPointerGlow";
 import { MaskTextReveal } from "@/components/MaskTextReveal";
 import { CountUpMetric } from "@/components/CountUpMetric";
 import { ScrollManifesto } from "@/components/ScrollManifesto";
@@ -63,6 +64,7 @@ export default async function HomePage() {
       {/* A1. Hero + Key Numbers */}
       <section className="relative overflow-x-clip border-b border-border-subtle/70">
         <HeroShaderWrapper />
+        <HeroPointerGlow />
 
         <div className="relative z-10 mx-auto max-w-[var(--max-width)] px-4 py-16 sm:px-6 md:py-24 lg:px-8">
           <div className="hero-stagger max-w-4xl">
