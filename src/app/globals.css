@@ -726,6 +726,33 @@ a,
   animation: hubPingOnce 0.85s var(--motion-ease-out) 1 forwards;
 }
 
+/* ---------------------------------------------------------------------------
+   Loading skeletons
+   A grey approximation of the real layout, shimmering via CSS only.
+   --------------------------------------------------------------------------- */
+
+.skeleton {
+  border-radius: 10px;
+  background-color: color-mix(in oklab, var(--bg-stone) 70%, transparent);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--bg-ivory) 80%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-sheen 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-sheen {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .load-rise,
   .load-mask-line,
@@ -755,6 +782,11 @@ a,
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* A frozen sheen looks like a bright band; flat grey reads as "loading". */
+  .skeleton {
+    animation: none !important;
+    background-image: none !important;
   }
   /* No motion: let the collage be scrolled instead of silently cropped. */
   .mosaic-stage {
