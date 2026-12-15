@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Radio_Canada, Radio_Canada_Big } from "next/font/google";
+import { Radio_Canada, Radio_Canada_Big, Playfair_Display } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { serializeJsonLd } from "@/lib/json-ld";
 import "./globals.css";
@@ -15,6 +15,12 @@ const radioCanada = Radio_Canada({
 const radioCanadaBig = Radio_Canada_Big({
   subsets: ["latin"],
   variable: "--font-radio-canada-big",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -60,7 +66,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${radioCanada.variable} ${radioCanadaBig.variable} h-full`}
+      className={`${radioCanada.variable} ${radioCanadaBig.variable} ${playfair.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

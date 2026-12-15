@@ -7,6 +7,7 @@ import { CHAPTER_BENEFITS, CHAPTER_BENEFITS_NOTE, NEW_DELHI_IMMERSION } from "./
 
 export const HERO_CONTENT = {
   headline: "Where nervous talkers become national leaders.",
+  headlineLines: ["Where nervous", "talkers become", "national leaders."],
   subline:
     "A 100% free public speaking and leadership community built for students across every stream, working professionals, colleges, and partner brands.",
   facts: [

@@ -64,8 +64,20 @@ export default async function HomePage() {
 
         <div className="relative z-10 mx-auto max-w-[var(--max-width)] px-5 pb-8 pt-24 sm:px-8 md:pb-12 md:pt-32 lg:px-10 lg:pt-36">
           <div className="grid grid-cols-12 gap-x-5 gap-y-8 md:gap-x-6">
-            <h1 className="text-hero col-span-12 font-display text-[var(--ink)] lg:col-span-10 lg:row-start-1">
-              {HERO_CONTENT.headline}
+            <h1
+              aria-label={HERO_CONTENT.headline}
+              className="text-hero col-span-12 text-[var(--ink)] lg:col-span-10 lg:row-start-1"
+            >
+              {HERO_CONTENT.headlineLines.map((line, index) => (
+                <span key={line} className="hero-line-mask" aria-hidden="true">
+                  <span
+                    className="hero-line"
+                    style={{ animationDelay: `${80 + index * 140}ms` }}
+                  >
+                    {line}
+                  </span>
+                </span>
+              ))}
             </h1>
 
             <div className="col-span-12 flex flex-col items-start gap-6 lg:col-span-6 lg:col-start-1 lg:row-start-2">

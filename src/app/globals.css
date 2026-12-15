@@ -27,6 +27,7 @@
   --color-ring: var(--ring);
   --font-display: var(--font-radio-canada-big), system-ui, sans-serif;
   --font-sans: var(--font-radio-canada), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
 :root {
@@ -62,13 +63,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
 }
 
 @layer components {
 /* Redesign display steps */
-.text-hero,
+.text-hero {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
 .text-display-hero {
   font-family: var(--font-display);
   font-weight: 600;
@@ -76,6 +87,43 @@ h1, h2, h3, .font-display {
   line-height: 1.03;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* Hero headline: one masked line per span, rising top to bottom */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+  padding-bottom: 0.14em;
+  margin-top: -0.04em;
+  margin-bottom: -0.14em;
+}
+
+.hero-line {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+  animation: heroLineUp 720ms var(--motion-ease-out) both;
+}
+
+@keyframes heroLineUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroLineFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .text-section {
@@ -888,6 +936,10 @@ a,
 @media (prefers-reduced-motion: reduce) {
   .hero-pointer-glow {
     animation: none !important;
+  }
+  .hero-line {
+    transform: none;
+    animation-name: heroLineFade;
   }
 }
 
