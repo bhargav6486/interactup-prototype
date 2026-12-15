@@ -33,6 +33,10 @@ Copy `.env.example` to `.env.local` and fill it in. `.env*` is git-ignored; only
 | `ADMIN_PASSWORD` | alternative | Plaintext fallback for secret managers that cannot hold a hash |
 | `ADMIN_SESSION_SECRET` | yes, for `/admin` | At least 32 characters. Signs the HttpOnly session cookie (HMAC-SHA256) |
 | `ADMIN_DATA_DIR` | no | JSON store for admin overrides. Defaults to `.data/admin`; must not be inside `public/` |
+| `KV_REST_API_URL` | no | Upstash Redis REST URL. Together with the token it switches admin content from the local JSON files to Redis |
+| `KV_REST_API_TOKEN` | no | Upstash Redis REST token |
+
+Admin content writes go to the local filesystem by default, which is ephemeral on Vercel: edits disappear on the next deployment. To persist them, add an Upstash Redis database from the Vercel Marketplace and connect it to the project; Vercel injects `KV_REST_API_URL` and `KV_REST_API_TOKEN`, and `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` are accepted too. Unset them to fall back to files. Either way the public site renders from seed data if storage is unavailable.
 
 ### Admin console (`/admin`)
 

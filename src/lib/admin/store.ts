@@ -51,8 +51,9 @@ const VALID_AUDIT_ACTIONS: readonly AuditAction[] = [
 ];
 
 /**
- * Admin data lives outside public/ in a JSON file per collection.
- * Configure with ADMIN_DATA_DIR (resolved relative to the process cwd).
+ * Local fallback backend: admin data lives outside public/ in a JSON file per
+ * collection. Configure with ADMIN_DATA_DIR (resolved relative to the process
+ * cwd). Only used when the KV backend is not configured.
  */
 function getDataDir(): string {
   const configured = process.env.ADMIN_DATA_DIR?.trim();
@@ -73,6 +74,95 @@ function getDataDir(): string {
 
 function collectionFilePath(collection: CollectionName): string {
   return path.join(getDataDir(), `${collection}.json`);
+}
+
+// ---------------------------------------------------------------------------
+// Storage backend
+//
+// Production stores content in Upstash Redis over its REST API: no client
+// dependency, no connection pool, and it works from serverless where the
+// filesystem is read-only and ephemeral. Without KV_REST_API_* (or Upstash's
+// own UPSTASH_REDIS_REST_*) the original JSON file store under .data/admin is
+// used, which local dev and the seed-fallback path rely on.
+// ---------------------------------------------------------------------------
+
+const KV_PREFIX = "interactup:content:v1";
+
+/**
+ * Short memo for repeated reads. src/proxy.ts reads "initiatives" on every
+ * /initiatives/:slug request, which used to be a local file read and becomes a
+ * network hop once KV is configured. Every write below clears the entry.
+ */
+const memo = new Map<string, { at: number; value: unknown }>();
+
+function kvConfig(): { url: string; token: string } | null {
+  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+  return url && token ? { url, token } : null;
+}
+
+function kvKey(collection: CollectionName): string {
+  return `${KV_PREFIX}:${collection}`;
+}
+
+async function kvCommand(command: (string | number)[]): Promise<unknown> {
+  const config = kvConfig();
+  if (!config) throw new Error("KV is not configured.");
+  const res = await fetch(config.url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(command),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`KV request failed with ${res.status}.`);
+  const payload = (await res.json()) as { result?: unknown; error?: string };
+  if (payload.error) throw new Error(payload.error);
+  return payload.result;
+}
+
+/** Raw document text, or null when the collection has never been written. */
+async function readRaw(collection: CollectionName): Promise<string | null> {
+  if (kvConfig()) {
+    const value = await kvCommand(["GET", kvKey(collection)]);
+    return typeof value === "string" ? value : null;
+  }
+  try {
+    return await fs.readFile(collectionFilePath(collection), "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+async function writeRaw(collection: CollectionName, text: string): Promise<void> {
+  memo.delete(collection);
+  if (kvConfig()) {
+    await kvCommand(["SET", kvKey(collection), text]);
+    return;
+  }
+  const dir = getDataDir();
+  await fs.mkdir(dir, { recursive: true, mode: 0o700 });
+  const target = collectionFilePath(collection);
+  const temp = `${target}.${randomUUID()}.tmp`;
+  try {
+    await fs.writeFile(temp, text, { encoding: "utf8", mode: 0o600 });
+    await fs.rename(temp, target);
+  } catch (error) {
+    await fs.rm(temp, { force: true }).catch(() => undefined);
+    throw error;
+  }
+}
+
+async function removeRaw(collection: CollectionName): Promise<void> {
+  memo.delete(collection);
+  if (kvConfig()) {
+    await kvCommand(["DEL", kvKey(collection)]);
+    return;
+  }
+  await fs.rm(collectionFilePath(collection), { force: true });
 }
 
 function cloneSeed(collection: CollectionName): unknown[] {
@@ -126,13 +216,8 @@ function validateStoredItems(collection: CollectionName, items: unknown[]): unkn
 }
 
 async function readStoredFile(collection: CollectionName): Promise<StoredFile | null> {
-  let raw: string;
-  try {
-    raw = await fs.readFile(collectionFilePath(collection), "utf8");
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
-  }
+  const raw = await readRaw(collection);
+  if (raw === null) return null;
 
   let parsed: unknown;
   try {
@@ -161,20 +246,7 @@ async function readStoredFile(collection: CollectionName): Promise<StoredFile | 
 }
 
 async function writeStoredFile(collection: CollectionName, data: StoredFile): Promise<void> {
-  const dir = getDataDir();
-  await fs.mkdir(dir, { recursive: true, mode: 0o700 });
-  const target = collectionFilePath(collection);
-  const temp = `${target}.${randomUUID()}.tmp`;
-  try {
-    await fs.writeFile(temp, `${JSON.stringify(data, null, 2)}\n`, {
-      encoding: "utf8",
-      mode: 0o600,
-    });
-    await fs.rename(temp, target);
-  } catch (error) {
-    await fs.rm(temp, { force: true }).catch(() => undefined);
-    throw error;
-  }
+  await writeRaw(collection, `${JSON.stringify(data, null, 2)}\n`);
 }
 
 function toSnapshot(collection: CollectionName, file: StoredFile): CollectionSnapshot {
@@ -206,7 +278,9 @@ function seedSnapshot(collection: CollectionName): CollectionSnapshot {
   };
 }
 
-// Serialize writes per collection in this process.
+// Serialize writes per collection in this process. Cross-instance races are not
+// prevented: there is a single admin user, so read-modify-write is acceptable
+// and optimistic locking is deliberately not built.
 const locks = new Map<CollectionName, Promise<unknown>>();
 
 function withCollectionLock<T>(collection: CollectionName, task: () => Promise<T>): Promise<T> {
@@ -244,6 +318,22 @@ export async function getSnapshot(
 export async function getItems<T>(collection: CollectionName): Promise<T[]> {
   const snapshot = await getSnapshot(collection);
   return snapshot.items as T[];
+}
+
+/**
+ * Memoised read for repeated, latency-sensitive callers. Currently only
+ * src/proxy.ts, which resolves /initiatives/:slug before streaming starts.
+ * Admin and public page reads deliberately keep using the uncached path.
+ */
+export async function getItemsCached<T>(
+  collection: CollectionName,
+  ttlMs = 30_000
+): Promise<T[]> {
+  const hit = memo.get(collection);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.value as T[];
+  const items = await getItems<T>(collection);
+  memo.set(collection, { at: Date.now(), value: items });
+  return items;
 }
 
 export function toAdminPayload(snapshot: CollectionSnapshot): CollectionSnapshotPayload {
@@ -389,7 +479,7 @@ export async function replaceRecords(
 
 export async function resetCollection(collection: CollectionName): Promise<CollectionSnapshot> {
   return withCollectionLock(collection, async () => {
-    await fs.rm(collectionFilePath(collection), { force: true });
+    await removeRaw(collection);
     return seedSnapshot(collection);
   });
 }
