@@ -79,18 +79,6 @@ export default async function HomePage() {
                 </p>
               </div>
             </div>
-
-            <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:row-start-2">
-              <div
-                role="img"
-                aria-label="Placeholder for a real photo from an InteractUp session"
-                className="flex aspect-[4/3] items-end rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-5"
-              >
-                <span className="text-[14px] leading-[1.45] text-[var(--muted)]">
-                  Photo slot — real session photo to be supplied
-                </span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
