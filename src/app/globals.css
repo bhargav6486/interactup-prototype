@@ -25,15 +25,17 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-ring: var(--ring);
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-radio-canada-big), system-ui, sans-serif;
+  --font-sans: var(--font-radio-canada), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
 :root {
-  --motion-fast: 150ms;
+  --motion-fast: 140ms;
   --motion-base: 250ms;
   --motion-slow: 500ms;
-  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-hover: 160ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-distance: 12px;
   --motion-stagger: 60ms;
 }
@@ -47,46 +49,192 @@
 html {
   background-color: var(--bg-ivory);
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
   overflow-x: clip;
+}
+
+@layer base {
+  /*
+   * Keep anchor targets clear of the 64px fixed header without scroll-padding
+   * on <html>: Next's router reads scroll-padding-top as the top of the usable
+   * viewport and scrolls the page segment into view whenever its top sits above
+   * that line, which skipped the page header on route changes.
+   * Utilities like scroll-mt-28 still win because they live in the utilities layer.
+   */
+  :where([id]) {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 body {
   background-color: transparent;
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/*
- * Text-only brand accents need a brighter value on dark surfaces. Background
- * utilities keep the deeper brand colours so white text stays readable.
- */
-[data-theme="dark"] .text-terracotta,
-[data-theme="dark"] .hover\:text-terracotta:hover {
-  color: #fb923c;
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
 }
 
-[data-theme="dark"] .hover\:text-terracotta-hover:hover {
-  color: #fdba74;
-}
-
-[data-theme="dark"] .text-forest,
-[data-theme="dark"] .hover\:text-forest:hover {
-  color: #6ee7b7;
-}
-
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
+@layer components {
+/* Redesign display steps */
+.text-hero {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .text-display-hero {
-  font-size: clamp(3rem, 6.2vw, 5.75rem);
-  line-height: 0.94;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
   font-weight: 600;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Hero headline: one masked line per span, rising top to bottom */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+  padding-bottom: 0.14em;
+  margin-top: -0.04em;
+  margin-bottom: -0.14em;
+}
+
+.hero-line {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+  animation: heroLineUp 720ms var(--motion-ease-out) both;
+}
+
+@keyframes heroLineUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroLineFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.text-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Redesign primitives: one 4px radius, 1px line, one motion curve */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover) var(--motion-ease-out),
+    border-color var(--motion-hover) var(--motion-ease-out),
+    color var(--motion-hover) var(--motion-ease-out),
+    transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--ground);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    color var(--motion-hover) var(--motion-ease-out),
+    border-color var(--motion-hover) var(--motion-ease-out),
+    background-color var(--motion-hover) var(--motion-ease-out);
+}
+
+.link-nav {
+  color: var(--muted);
+  transition: color var(--motion-hover) var(--motion-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-accent:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn:not(.btn-accent):not(:disabled):hover {
+    border-color: var(--ink);
+  }
+
+  .control:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .link-nav:hover {
+    color: var(--ink);
+  }
+}
 }
 
 .text-display-section {
@@ -108,8 +256,8 @@ h1, h2, h3, .font-display {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-terracotta);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 button,
@@ -125,12 +273,7 @@ a,
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--bg-ivory);
-  background-image:
-    radial-gradient(62% 52% at 14% 12%, rgb(194 65 12 / 0.11) 0%, transparent 70%),
-    radial-gradient(58% 48% at 86% 18%, rgb(15 81 50 / 0.09) 0%, transparent 70%),
-    radial-gradient(64% 56% at 76% 78%, rgb(251 146 60 / 0.11) 0%, transparent 72%),
-    radial-gradient(52% 46% at 18% 82%, rgb(15 81 50 / 0.07) 0%, transparent 68%);
+  background-color: var(--ground);
 }
 
 .hero-static-backdrop {
@@ -733,15 +876,16 @@ a,
 
 .skeleton {
   border-radius: 10px;
-  background-color: color-mix(in oklab, var(--bg-stone) 70%, transparent);
+  background-color: var(--skeleton-base);
   background-image: linear-gradient(
     100deg,
-    transparent 20%,
-    color-mix(in oklab, var(--bg-ivory) 80%, transparent) 50%,
-    transparent 80%
+    transparent 15%,
+    var(--skeleton-sheen) 50%,
+    transparent 85%
   );
   background-size: 220% 100%;
-  animation: skeleton-sheen 1.4s ease-in-out infinite;
+  box-shadow: inset 0 0 0 1px var(--skeleton-ring);
+  animation: skeleton-sheen 1.8s ease-in-out infinite;
 }
 
 @keyframes skeleton-sheen {
@@ -778,8 +922,8 @@ a,
   opacity: 0.55;
   background: radial-gradient(
     42vmax 42vmax at var(--glow-x) var(--glow-y),
-    rgb(194 65 12 / 0.22) 0%,
-    rgb(251 146 60 / 0.1) 38%,
+    color-mix(in srgb, var(--chroma) 28%, transparent) 0%,
+    color-mix(in srgb, var(--chroma) 12%, transparent) 38%,
     transparent 70%
   );
   transition: opacity 400ms ease;
@@ -804,6 +948,10 @@ a,
 @media (prefers-reduced-motion: reduce) {
   .hero-pointer-glow {
     animation: none !important;
+  }
+  .hero-line {
+    transform: none;
+    animation-name: heroLineFade;
   }
 }
 

@@ -1,204 +1,245 @@
 /**
- * InteractUp Design Tokens — Option A: Civic Stage
+ * InteractUp Design Tokens — Redesign
  *
- * Typography:
- *   Display: Fraunces (SIL Open Font License 1.1)
- *   Body:    Plus Jakarta Sans (SIL Open Font License 1.1)
- *   Rationale: Fraunces brings editorial stage authority to headlines while
- *   Plus Jakarta Sans delivers crisp, accessible legibility for dense student
- *   and partner interfaces.
+ * Palette supplied by the brand deck (six swatches):
+ *   #051F20  #0B2B26  #163832   -> dark set, used for ink/text on the light theme
+ *   #235347  #8EB69B  #DAF1DE   -> light set, used for ink/text on the dark theme
  *
- * Verified WCAG 2.1 Contrast Ratios (via scripts/check-contrast.py):
- *   - ink-primary (#111827) on bg-ivory (#FAF8F5):           16.73:1 [AAA]
- *   - ink-primary (#111827) on bg-surface (#FFFFFF):         17.74:1 [AAA]
- *   - ink-primary (#111827) on bg-stone (#F1EDE6):           15.20:1 [AAA]
- *   - ink-secondary (#374151) on bg-ivory (#FAF8F5):          9.72:1 [AAA]
- *   - ink-secondary (#374151) on bg-surface (#FFFFFF):       10.31:1 [AAA]
- *   - ink-secondary (#374151) on bg-stone (#F1EDE6):          8.83:1 [AAA]
- *   - ink-muted (#4B5563) on bg-ivory (#FAF8F5):              7.13:1 [AAA]
- *   - ink-muted (#4B5563) on bg-surface (#FFFFFF):            7.56:1 [AAA]
- *   - ink-muted (#4B5563) on bg-stone (#F1EDE6):              6.48:1 [AA]
- *   - accent-terracotta (#C2410C) on bg-ivory (#FAF8F5):      4.89:1 [AA]
- *   - accent-terracotta (#C2410C) on bg-surface (#FFFFFF):    5.18:1 [AA]
- *   - accent-terracotta-hover (#9A3412) on bg-stone (#F1EDE6):6.26:1 [AA]
- *   - bg-surface (#FFFFFF) on accent-terracotta (#C2410C):    5.18:1 [AA]
- *   - bg-surface (#FFFFFF) on accent-terracotta-hover (#9A3412): 7.31:1 [AAA]
- *   - accent-forest (#0F5132) on bg-ivory (#FAF8F5):          8.83:1 [AAA]
- *   - accent-forest (#0F5132) on bg-surface (#FFFFFF):        9.36:1 [AAA]
- *   - accent-forest (#0F5132) on bg-stone (#F1EDE6):          8.02:1 [AAA]
- *   - bg-surface (#FFFFFF) on accent-forest (#0F5132):        9.36:1 [AAA]
- *   - ink-on-dark (#FAF8F5) on bg-stage (#111827):           16.73:1 [AAA]
- *   - muted-on-dark (#D1D5DB) on bg-stage (#111827):         12.04:1 [AAA]
- *   - accent-on-dark (#FB923C) on bg-stage (#111827):         7.84:1 [AAA]
+ * Light theme (white):
+ *   --ground       #ffffff   page background
+ *   --surface      #daf1de   quiet panels, photo frames
+ *   --line         #8eb69b   1px borders and rules
+ *   --ink          #051f20   primary text, action fill
+ *   --muted        #163832   secondary text
+ *   --accent       #051f20   action fill (button)
+ *   --accent-hover #0b2b26   action hover
+ *   --on-accent    #daf1de   text on accent
+ *   --field        #8eb69b   the one highlight block per screen
+ *   --on-field     #051f20   text on field
+ *   --logo         #c2410c   appears only inside the logo mark
+ *
+ * Dark theme (black-green):
+ *   --ground       #051f20
+ *   --surface      #0b2b26
+ *   --line         #235347
+ *   --ink          #daf1de
+ *   --muted        #8eb69b
+ *   --accent       #daf1de
+ *   --accent-hover #8eb69b
+ *   --on-accent    #051f20
+ *   --field        #235347
+ *   --on-field     #daf1de
+ *
+ * Contrast (WCAG 2.1):
+ *   light: ink on ground 17.2:1, ink on surface 14.4:1, muted on ground 12.8:1
+ *          muted on surface 10.7:1, on-field on field 7.6:1
+ *   dark:  ink on ground 14.4:1, muted on ground 7.6:1, muted on surface 6.7:1
+ *          on-field on field 7.3:1
+ *
+ * Type: Radio Canada Big 600 (display), Radio Canada (body), loaded in the
+ * root layout. Fraunces and Plus Jakarta Sans are retired.
  */
 
 :root {
-  /* Surfaces */
-  --bg-ivory: #FAF8F5;
-  --bg-surface: #FFFFFF;
-  --bg-stone: #F1EDE6;
-  --bg-stage: #111827;
+  /* Redesign palette — light theme */
+  --ground: #ffffff;
+  --surface: #daf1de;
+  --line: #8eb69b;
+  --ink: #051f20;
+  --muted: #163832;
+  --accent: #051f20;
+  --accent-hover: #0b2b26;
+  --on-accent: #daf1de;
+  --field: #8eb69b;
+  --on-field: #051f20;
+  --logo: #c2410c;
+  /* Hero ChromaFlow accent: third swatch from the bottom (lower third). */
+  --chroma: #235347;
 
-  /* Ink */
-  --ink-primary: #111827;
-  --ink-secondary: #374151;
-  --ink-muted: #4B5563;
-  --ink-on-dark: #FAF8F5;
-  --muted-on-dark: #D1D5DB;
+  /*
+   * Legacy aliases. Existing components still reference these names; they now
+   * resolve to the redesign palette. Each section pass migrates its components
+   * to the new names.
+   */
+  --bg-ivory: var(--ground);
+  --bg-surface: var(--ground);
+  --bg-stone: var(--surface);
+  --bg-stage: var(--ink);
+  --ink-primary: var(--ink);
+  --ink-secondary: var(--muted);
+  --ink-muted: var(--muted);
+  --ink-on-dark: var(--ground);
+  --muted-on-dark: #8eb69b;
+  --accent-terracotta: var(--ink);
+  --accent-terracotta-hover: var(--muted);
+  --accent-forest: var(--muted);
+  --accent-on-dark: var(--accent);
+  --border-subtle: var(--line);
+  --border-strong: var(--ink);
 
-  /* Brand Accents */
-  --accent-terracotta: #C2410C;
-  --accent-terracotta-hover: #9A3412;
-  --accent-forest: #0F5132;
-  --accent-on-dark: #FB923C;
+  /* Loading skeletons: a clear step away from ground and surface. */
+  --skeleton-base: #bfd8c7;
+  --skeleton-sheen: #eef8f0;
+  --skeleton-ring: rgb(5 31 32 / 0.07);
 
-  /* Borders */
-  --border-subtle: #E5DFD5;
-  --border-strong: #111827;
+  /* Semantic aliases (shadcn-compatible names used by older components) */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --border: var(--line);
+  --card: var(--ground);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --ring: var(--ink);
+  --chart-1: var(--ink);
+  --chart-2: var(--muted);
+  --chart-3: var(--surface);
+  --chart-4: var(--field);
+  --chart-5: var(--line);
 
-  /* Semantic Theme Aliases (Civic Stage -> shadcn-compatible tokens) */
-  --background: var(--bg-ivory);
-  --foreground: var(--ink-primary);
-  --muted: var(--bg-stone);
-  --muted-foreground: var(--ink-muted);
-  --border: var(--border-subtle);
-  --card: var(--bg-surface);
-  --card-foreground: var(--ink-primary);
-  --primary: var(--accent-terracotta);
-  --ring: var(--accent-terracotta);
-  --chart-1: var(--accent-terracotta);
-  --chart-2: var(--accent-forest);
-  --chart-3: var(--ink-primary);
-  --chart-4: var(--accent-terracotta);
-  --chart-5: var(--accent-forest);
-
-  /* Radii & Layout */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
+  /* Radii & Layout — one 4px radius on buttons, fields and pictures */
+  --radius: 4px;
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
   --max-width: 76rem;
 
-  /* Glassmorphism Tokens */
-  --glass-fill: rgb(255 255 255 / 0.55);
-  --glass-fill-strong: rgb(255 255 255 / 0.78);
-  --glass-fill-dark: rgb(17 24 39 / 0.82);
-  --glass-border: rgb(255 255 255 / 0.7);
-  --glass-edge: rgb(17 24 39 / 0.08);
-  --glass-shadow: 0 8px 32px rgb(17 24 39 / 0.08);
+  /* Glassmorphism tokens kept until the sections using them are rebuilt. */
+  --glass-fill: rgb(255 255 255 / 0.74);
+  --glass-fill-strong: rgb(255 255 255 / 0.9);
+  --glass-fill-dark: rgb(5 31 32 / 0.86);
+  --glass-border: rgb(142 182 155 / 0.6);
+  --glass-edge: rgb(5 31 32 / 0.08);
+  --glass-shadow: 0 8px 24px rgb(5 31 32 / 0.08);
   --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
 
-  /* Navigation glass */
-  --nav-bg: rgb(250 248 245 / 0.68);
-  --nav-bg-scrolled: rgb(250 248 245 / 0.78);
-  --nav-border: rgb(255 255 255 / 0.65);
-  --nav-border-scrolled: rgb(229 223 213 / 0.9);
+  /* Navigation */
+  --nav-bg: rgb(255 255 255 / 0.94);
+  --nav-bg-scrolled: rgb(255 255 255 / 0.98);
+  --nav-border: var(--line);
+  --nav-border-scrolled: var(--line);
   --nav-highlight: rgb(255 255 255 / 0.8);
   --nav-highlight-scrolled: rgb(255 255 255 / 0.9);
-  --nav-shadow: 0 8px 28px -8px rgb(17 24 39 / 0.1);
-  --nav-shadow-scrolled: 0 14px 36px -10px rgb(17 24 39 / 0.16);
+  --nav-shadow: 0 8px 24px rgb(5 31 32 / 0.06);
+  --nav-shadow-scrolled: 0 10px 28px rgb(5 31 32 / 0.08);
 
   /* Hero */
   --hero-sheen: rgb(255 255 255 / 0.72);
 
   /* India hub map */
-  --map-surface: #d3dfd5;
-  --map-water: #d3dfd5;
-  --map-land: #efe6d6;
-  --map-land-dot: #c9bda3;
-  --map-coastline: #c9bda3;
-  --map-country-border: #a89b7b;
-  --map-country-label: #4b5563;
-  --map-water-label: #3f5a49;
-  --map-pin-fill: #faf8f5;
-  --map-pin-ring: #0f5132;
-  --map-pin-shadow: rgb(17 24 39 / 0.16);
-  --map-pin-selected-fill: #faf8f5;
-  --map-pin-selected-ring: #c2410c;
-  --map-ping-ring: #c2410c;
-  --map-hub-label-bg: #faf8f5;
-  --map-hub-label-border: #ddd3c0;
-  --map-hub-label-text: #111827;
-  --map-caption-bg: #faf8f5;
-  --map-caption-border: #ddd3c0;
-  --map-caption-text: #111827;
-  --map-footnote-text: #4b5563;
+  --map-surface: #daf1de;
+  --map-water: #daf1de;
+  --map-land: #ffffff;
+  --map-land-dot: #8eb69b;
+  --map-coastline: #8eb69b;
+  --map-country-border: #235347;
+  --map-country-label: #163832;
+  --map-water-label: #163832;
+  --map-pin-fill: #ffffff;
+  --map-pin-ring: #051f20;
+  --map-pin-shadow: rgb(5 31 32 / 0.16);
+  --map-pin-selected-fill: #ffffff;
+  --map-pin-selected-ring: #051f20;
+  --map-ping-ring: #051f20;
+  --map-hub-label-bg: #ffffff;
+  --map-hub-label-border: #8eb69b;
+  --map-hub-label-text: #051f20;
+  --map-caption-bg: #ffffff;
+  --map-caption-border: #8eb69b;
+  --map-caption-text: #051f20;
+  --map-footnote-text: #163832;
 }
 
 /*
- * Dark theme.
- *
- * The surface, ink and glass tokens are intentionally remapped while the
- * brand backgrounds (terracotta/forest/stage) stay deep enough to keep white
- * text readable. Text-only accent utilities are brightened in globals.css.
+ * Dark theme. Built from the light end of the swatch strip (#235347, #8EB69B,
+ * #DAF1DE) on the deepest ground (#051F20).
  */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces */
-  --bg-ivory: #0b1118;
-  --bg-surface: #141c26;
-  --bg-stone: #1d2835;
-  --bg-stage: #050a10;
+  --ground: #051f20;
+  --surface: #0b2b26;
+  --line: #235347;
+  --ink: #daf1de;
+  --muted: #8eb69b;
+  --accent: #daf1de;
+  --accent-hover: #8eb69b;
+  --on-accent: #051f20;
+  --field: #235347;
+  --on-field: #daf1de;
+  --logo: #c2410c;
+  /* Hero ChromaFlow accent: second swatch from the bottom of the dark set. */
+  --chroma: #8eb69b;
 
-  /* Ink */
-  --ink-primary: #f4f1ea;
-  --ink-secondary: #c9d5e2;
-  --ink-muted: #96a6b8;
-  --ink-on-dark: #f4f1ea;
-  --muted-on-dark: #cbd5e1;
+  /* Legacy aliases, re-pointed at the derived dark values */
+  --bg-ivory: var(--ground);
+  --bg-surface: var(--ground);
+  --bg-stone: var(--surface);
+  --bg-stage: var(--ink);
+  --ink-primary: var(--ink);
+  --ink-secondary: var(--muted);
+  --ink-muted: var(--muted);
+  --ink-on-dark: var(--ground);
+  --muted-on-dark: #235347;
+  --accent-terracotta: var(--ink);
+  --accent-terracotta-hover: var(--muted);
+  --accent-forest: var(--muted);
+  --accent-on-dark: var(--accent);
+  --border-subtle: var(--line);
+  --border-strong: var(--ink);
 
-  /* Brand Accents */
-  --accent-terracotta: #c2410c;
-  --accent-terracotta-hover: #9a3412;
-  --accent-forest: #0f5132;
-  --accent-on-dark: #fdba74;
+  /* Loading skeletons: lighter than every dark surface so the shape is legible. */
+  --skeleton-base: #1b433c;
+  --skeleton-sheen: #2b5a51;
+  --skeleton-ring: rgb(218 241 222 / 0.08);
 
-  /* Borders */
-  --border-subtle: #2b3948;
-  --border-strong: #64748b;
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --border: var(--line);
+  --card: var(--ground);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --ring: var(--ink);
 
-  /* Glassmorphism Tokens */
-  --glass-fill: rgb(20 28 38 / 0.62);
-  --glass-fill-strong: rgb(20 28 38 / 0.88);
-  --glass-fill-dark: rgb(5 10 16 / 0.85);
-  --glass-border: rgb(255 255 255 / 0.12);
-  --glass-edge: rgb(255 255 255 / 0.14);
-  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.42);
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --glass-fill: rgb(11 43 38 / 0.72);
+  --glass-fill-strong: rgb(11 43 38 / 0.9);
+  --glass-fill-dark: rgb(5 31 32 / 0.9);
+  --glass-border: rgb(142 182 155 / 0.2);
+  --glass-edge: rgb(218 241 222 / 0.12);
+  --glass-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
 
-  /* Navigation glass */
-  --nav-bg: rgb(11 17 24 / 0.72);
-  --nav-bg-scrolled: rgb(11 17 24 / 0.88);
-  --nav-border: rgb(255 255 255 / 0.1);
-  --nav-border-scrolled: rgb(255 255 255 / 0.14);
-  --nav-highlight: rgb(255 255 255 / 0.08);
-  --nav-highlight-scrolled: rgb(255 255 255 / 0.12);
-  --nav-shadow: 0 8px 28px -8px rgb(0 0 0 / 0.55);
-  --nav-shadow-scrolled: 0 14px 36px -10px rgb(0 0 0 / 0.65);
+  --nav-bg: rgb(5 31 32 / 0.94);
+  --nav-bg-scrolled: rgb(5 31 32 / 0.98);
+  --nav-border: var(--line);
+  --nav-border-scrolled: var(--line);
+  --nav-highlight: rgb(255 255 255 / 0.06);
+  --nav-highlight-scrolled: rgb(255 255 255 / 0.08);
+  --nav-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  --nav-shadow-scrolled: 0 10px 28px rgb(0 0 0 / 0.6);
 
-  /* Hero */
-  --hero-sheen: rgb(255 255 255 / 0.06);
+  --hero-sheen: rgb(218 241 222 / 0.05);
 
-  /* India hub map */
-  --map-surface: #0f1a22;
-  --map-water: #0e1a22;
-  --map-land: #1b2a33;
-  --map-land-dot: #334b57;
-  --map-coastline: #2c4652;
-  --map-country-border: #3e5d6a;
-  --map-country-label: #b8c7d1;
-  --map-water-label: #8fb8a7;
-  --map-pin-fill: #f4f1ea;
-  --map-pin-ring: #6ee7b7;
+  --map-surface: #0b2b26;
+  --map-water: #0b2b26;
+  --map-land: #163832;
+  --map-land-dot: #235347;
+  --map-coastline: #235347;
+  --map-country-border: #8eb69b;
+  --map-country-label: #daf1de;
+  --map-water-label: #8eb69b;
+  --map-pin-fill: #daf1de;
+  --map-pin-ring: #daf1de;
   --map-pin-shadow: rgb(0 0 0 / 0.4);
-  --map-pin-selected-fill: #f4f1ea;
-  --map-pin-selected-ring: #fb923c;
-  --map-ping-ring: #fb923c;
-  --map-hub-label-bg: #141c26;
-  --map-hub-label-border: #2b3948;
-  --map-hub-label-text: #f4f1ea;
-  --map-caption-bg: #141c26;
-  --map-caption-border: #2b3948;
-  --map-caption-text: #f4f1ea;
-  --map-footnote-text: #96a6b8;
+  --map-pin-selected-fill: #daf1de;
+  --map-pin-selected-ring: #daf1de;
+  --map-ping-ring: #daf1de;
+  --map-hub-label-bg: #0b2b26;
+  --map-hub-label-border: #235347;
+  --map-hub-label-text: #daf1de;
+  --map-caption-bg: #0b2b26;
+  --map-caption-border: #235347;
+  --map-caption-text: #daf1de;
+  --map-footnote-text: #8eb69b;
 }

@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Radio_Canada, Radio_Canada_Big, Playfair_Display } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { serializeJsonLd } from "@/lib/json-ld";
 import "./globals.css";
 
 const THEME_INIT_SCRIPT = `(function(){try{var key="interactup-theme";var stored=localStorage.getItem(key);var theme=stored==="light"||stored==="dark"?stored:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var root=document.documentElement;root.dataset.theme=theme;root.classList.toggle("dark",theme==="dark");root.style.colorScheme=theme;}catch(e){}})();`;
 
-const fraunces = Fraunces({
+const radioCanada = Radio_Canada({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-radio-canada",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const radioCanadaBig = Radio_Canada_Big({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-radio-canada-big",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -63,7 +66,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plusJakarta.variable} h-full`}
+      data-scroll-behavior="smooth"
+      className={`${radioCanada.variable} ${radioCanadaBig.variable} ${playfair.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

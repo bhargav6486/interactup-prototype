@@ -27,7 +27,7 @@ export function BrandMark({
         className="shrink-0"
       >
         {/* Subtle acoustic ring */}
-        <circle cx="18" cy="18" r="16.5" stroke="var(--border-subtle)" strokeWidth="1.2" />
+        <circle cx="18" cy="18" r="16.5" stroke="var(--line)" strokeWidth="1.2" />
         {/* Speech bubble */}
         <path
           d="M11 11.5C11 9.567 12.79 8 15 8H24C26.21 8 28 9.567 28 11.5V16.5C28 18.433 26.21 20 24 20H17.5L13.5 23V20H15C12.79 20 11 18.433 11 16.5V11.5Z"
@@ -35,7 +35,7 @@ export function BrandMark({
           strokeWidth="1.75"
           strokeLinejoin="round"
         />
-        <circle cx="16.5" cy="14" r="1.1" fill="var(--accent-terracotta)" />
+        <circle cx="16.5" cy="14" r="1.1" fill="var(--logo)" />
         <circle cx="19.5" cy="14" r="1.1" fill="var(--ink-primary)" />
         <circle cx="22.5" cy="14" r="1.1" fill="var(--ink-primary)" />
         {/* Podium / Lectern forming the "I" */}
@@ -47,11 +47,11 @@ export function BrandMark({
         <rect x="7" y="29.5" width="5.5" height="1.5" rx="0.5" fill="var(--ink-primary)" />
         <path
           d="M9.75 22L8 19.5"
-          stroke="var(--accent-terracotta)"
+          stroke="var(--logo)"
           strokeWidth="1.5"
           strokeLinecap="round"
         />
-        <circle cx="7.7" cy="19.2" r="1" fill="var(--accent-terracotta)" />
+        <circle cx="7.7" cy="19.2" r="1" fill="var(--logo)" />
       </svg>
       {showWordmark && (
         <span
@@ -59,7 +59,7 @@ export function BrandMark({
             responsiveWordmark ? "inline max-[359px]:hidden md:hidden lg:inline" : ""
           }`}
         >
-          Interact<span className="text-terracotta">Up</span>
+          Interact<span className="text-[var(--logo)]">Up</span>
         </span>
       )}
     </span>

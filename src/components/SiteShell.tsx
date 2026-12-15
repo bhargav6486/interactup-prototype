@@ -68,7 +68,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </a>
           <ScrollProgressBar />
           <Navbar onOpenCollaborate={() => openCollaborate("member", { sourcePage: "navbar" })} />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 pb-24 md:pb-0">
             {children}
           </main>
           <Footer onOpenCollaborate={openCollaborate} />
