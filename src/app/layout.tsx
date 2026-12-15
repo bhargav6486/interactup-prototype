@@ -66,6 +66,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${radioCanada.variable} ${radioCanadaBig.variable} ${playfair.variable} h-full`}
     >
       <head>

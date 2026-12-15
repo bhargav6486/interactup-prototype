@@ -49,8 +49,20 @@
 html {
   background-color: var(--bg-ivory);
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
   overflow-x: clip;
+}
+
+@layer base {
+  /*
+   * Keep anchor targets clear of the 64px fixed header without scroll-padding
+   * on <html>: Next's router reads scroll-padding-top as the top of the usable
+   * viewport and scrolls the page segment into view whenever its top sits above
+   * that line, which skipped the page header on route changes.
+   * Utilities like scroll-mt-28 still win because they live in the utilities layer.
+   */
+  :where([id]) {
+    scroll-margin-top: 5.5rem;
+  }
 }
 
 body {
