@@ -9,6 +9,7 @@ import {
   parseCollectionParam,
   readJsonBody,
   requireAdminSession,
+  requireSameOrigin,
   storeErrorResponse,
   unauthorizedResponse,
 } from "@/lib/admin/http";
@@ -20,6 +21,9 @@ interface ImportContext {
 }
 
 export async function POST(request: Request, context: ImportContext) {
+  const crossSite = requireSameOrigin(request);
+  if (crossSite) return crossSite;
+
   const session = await requireAdminSession();
   if (!session) return unauthorizedResponse();
 

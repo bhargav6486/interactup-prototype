@@ -64,7 +64,19 @@ function verifyPassword(password: string, config: AdminConfig): boolean {
     return actual.length === expected.length && timingSafeEqual(actual, expected);
   }
   if (!config.password) return false;
+  warnPlaintextPassword();
   return timingSafeStringEqual(password, config.password);
+}
+
+let warnedPlaintext = false;
+
+/** Plaintext ADMIN_PASSWORD is supported for secret managers, but it is weaker. */
+function warnPlaintextPassword(): void {
+  if (warnedPlaintext) return;
+  warnedPlaintext = true;
+  console.warn(
+    "[admin] ADMIN_PASSWORD is plaintext. Prefer ADMIN_PASSWORD_HASH (run `npm run hash:admin`)."
+  );
 }
 
 /** Constant-time credential check. Returns false when admin auth is unconfigured. */
@@ -143,7 +155,8 @@ export async function getAdminSession(): Promise<AdminSession | null> {
 export function adminCookieOptions(maxAge: number) {
   return {
     httpOnly: true,
-    sameSite: "lax" as const,
+    // The console never needs to be reached from a cross-site navigation.
+    sameSite: "strict" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge,

@@ -10,6 +10,7 @@ import { CampusesTimelineSection } from "@/components/CampusesTimelineSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CAMPUSES_FAQS, IMMERSION_TEASER_FACTS } from "@/data/campuses";
 import { CONTACT } from "@/data/contact";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Campuses",
@@ -45,7 +46,7 @@ export default function CampusesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
       />
       <PageHeader
         eyebrow="45+ Campus Chapters"

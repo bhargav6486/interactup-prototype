@@ -10,6 +10,7 @@ import {
   PARTNER_TRUST,
 } from "@/data/partners";
 import { buildWhatsAppPrefillUrl } from "@/data/contact";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { ProjectTracksGrid } from "@/components/ProjectTracksGrid";
 import { PartnerBriefBuilder } from "@/components/PartnerBriefBuilder";
 import { PartnerWays } from "@/components/PartnerWays";
@@ -57,7 +58,7 @@ export default function PartnersPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(SERVICE_SCHEMA) }}
       />
 
       {/* Hero */}

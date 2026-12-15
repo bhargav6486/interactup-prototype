@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { PARTNER_FAQ } from "@/data/partners";
 import { FaqAccordion, type FaqItem } from "./FaqAccordion";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 const ITEMS: FaqItem[] = PARTNER_FAQ.map((entry) => ({
   question: entry.question,
@@ -36,7 +37,7 @@ export function PartnersFaq() {
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(FAQ_SCHEMA) }}
       />
       <FaqAccordion title="Partner questions, answered." items={ITEMS} />
     </div>

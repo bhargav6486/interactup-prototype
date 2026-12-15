@@ -7,6 +7,7 @@ import { StreakSimulator } from "@/components/StreakSimulator";
 import { LinkedInPostStudio } from "@/components/LinkedInPostStudio";
 import { PracticeLiveStrip } from "@/components/PracticeLiveStrip";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Practice Studio",
@@ -60,7 +61,7 @@ export default function PracticePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
       />
       <PageHeader
         eyebrow="Practice Studio"

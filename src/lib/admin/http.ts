@@ -22,6 +22,39 @@ export function unauthorizedResponse(): NextResponse {
   return jsonResponse(401, { ok: false, error: "Unauthorized" });
 }
 
+export function forbiddenResponse(): NextResponse {
+  return jsonResponse(403, { ok: false, error: "Cross-site request blocked." });
+}
+
+/**
+ * Defence in depth behind the SameSite=Strict session cookie: state-changing
+ * admin routes also reject requests whose Origin/Host does not match this site.
+ * Requests without an Origin header (curl, server-to-server) still need the
+ * signed session cookie, so they are not a CSRF vector.
+ */
+export function requireSameOrigin(request: Request): NextResponse | null {
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    return forbiddenResponse();
+  }
+
+  const origin = request.headers.get("origin");
+  if (!origin) return null;
+
+  const expectedHost =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host")?.trim();
+
+  let originHost: string;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    return forbiddenResponse();
+  }
+
+  if (expectedHost && originHost !== expectedHost) return forbiddenResponse();
+  return null;
+}
+
 export async function requireAdminSession(): Promise<AdminSession | null> {
   return getAdminSession();
 }

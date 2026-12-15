@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { serializeJsonLd } from "@/lib/json-ld";
 import "./globals.css";
 
 const THEME_INIT_SCRIPT = `(function(){try{var key="interactup-theme";var stored=localStorage.getItem(key);var theme=stored==="light"||stored==="dark"?stored:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var root=document.documentElement;root.dataset.theme=theme;root.classList.toggle("dark",theme==="dark");root.style.colorScheme=theme;}catch(e){}})();`;
@@ -70,7 +71,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-transparent font-sans text-ink">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(NGO_SCHEMA) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(NGO_SCHEMA) }}
         />
         <ThemeProvider>{children}</ThemeProvider>
       </body>

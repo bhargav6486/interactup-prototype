@@ -5,6 +5,7 @@ import { Sparkles, ArrowRight, ExternalLink } from "lucide-react";
 import { CONTACT } from "@/data/contact";
 import { HERO_CONTENT } from "@/data/home";
 import { getFaqs } from "@/lib/content";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { HeroShaderWrapper } from "@/components/HeroShaderWrapper";
 import { MaskTextReveal } from "@/components/MaskTextReveal";
 import { CountUpMetric } from "@/components/CountUpMetric";
@@ -56,7 +57,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA(faqs)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(FAQ_SCHEMA(faqs)) }}
       />
 
       {/* A1. Hero + Key Numbers */}

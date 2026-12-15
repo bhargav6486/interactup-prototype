@@ -12,10 +12,13 @@ import {
   getLoginRateLimit,
   recordLoginFailure,
 } from "@/lib/admin/login-rate-limit";
-import { jsonResponse, readJsonBody } from "@/lib/admin/http";
+import { jsonResponse, readJsonBody, requireSameOrigin } from "@/lib/admin/http";
 import { asAdminRecord } from "@/lib/admin/types";
 
 export async function POST(request: Request) {
+  const crossSite = requireSameOrigin(request);
+  if (crossSite) return crossSite;
+
   const ip = getClientIp(request);
   const limit = getLoginRateLimit(ip);
   if (limit.limited) {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { CONTACT } from "@/data/contact";
 import { getInitiatives } from "@/lib/content";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { PageHeader } from "@/components/PageHeader";
 import { InitiativeExplorer } from "@/components/InitiativeExplorer";
 
@@ -71,7 +72,7 @@ export default async function InitiativesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
       />
 
       <PageHeader

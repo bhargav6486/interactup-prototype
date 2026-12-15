@@ -3,6 +3,7 @@ import {
   jsonResponse,
   parseCollectionParam,
   requireAdminSession,
+  requireSameOrigin,
   storeErrorResponse,
   unauthorizedResponse,
 } from "@/lib/admin/http";
@@ -12,7 +13,10 @@ interface ResetContext {
   params: Promise<{ collection: string }>;
 }
 
-export async function POST(_request: Request, context: ResetContext) {
+export async function POST(request: Request, context: ResetContext) {
+  const crossSite = requireSameOrigin(request);
+  if (crossSite) return crossSite;
+
   const session = await requireAdminSession();
   if (!session) return unauthorizedResponse();
 

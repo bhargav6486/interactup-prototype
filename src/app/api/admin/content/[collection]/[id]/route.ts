@@ -10,6 +10,7 @@ import {
   parseCollectionParam,
   readJsonBody,
   requireAdminSession,
+  requireSameOrigin,
   storeErrorResponse,
   unauthorizedResponse,
 } from "@/lib/admin/http";
@@ -21,6 +22,9 @@ interface ItemContext {
 }
 
 async function handleUpdate(request: Request, context: ItemContext) {
+  const crossSite = requireSameOrigin(request);
+  if (crossSite) return crossSite;
+
   const session = await requireAdminSession();
   if (!session) return unauthorizedResponse();
 
@@ -90,7 +94,10 @@ export async function PUT(request: Request, context: ItemContext) {
   return handleUpdate(request, context);
 }
 
-export async function DELETE(_request: Request, context: ItemContext) {
+export async function DELETE(request: Request, context: ItemContext) {
+  const crossSite = requireSameOrigin(request);
+  if (crossSite) return crossSite;
+
   const session = await requireAdminSession();
   if (!session) return unauthorizedResponse();
 
