@@ -53,8 +53,8 @@
   --field: #8eb69b;
   --on-field: #051f20;
   --logo: #c2410c;
-  /* Hero ChromaFlow accent: second swatch from the top of the light set. */
-  --chroma: #0b2b26;
+  /* Hero ChromaFlow accent: third swatch from the bottom (lower third). */
+  --chroma: #235347;
 
   /*
    * Legacy aliases. Existing components still reference these names; they now
