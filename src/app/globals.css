@@ -15,6 +15,7 @@
   --color-border-subtle: var(--border-subtle);
   --color-muted-dark: var(--muted-on-dark);
   --color-accent-dark: var(--accent-on-dark);
+  --color-on-dark: var(--ink-on-dark);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -44,6 +45,7 @@
 }
 
 html {
+  background-color: var(--bg-ivory);
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   overflow-x: clip;
@@ -56,6 +58,24 @@ body {
   line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Text-only brand accents need a brighter value on dark surfaces. Background
+ * utilities keep the deeper brand colours so white text stays readable.
+ */
+[data-theme="dark"] .text-terracotta,
+[data-theme="dark"] .hover\:text-terracotta:hover {
+  color: #fb923c;
+}
+
+[data-theme="dark"] .hover\:text-terracotta-hover:hover {
+  color: #fdba74;
+}
+
+[data-theme="dark"] .text-forest,
+[data-theme="dark"] .hover\:text-forest:hover {
+  color: #6ee7b7;
 }
 
 h1, h2, h3, .font-display {
@@ -113,6 +133,17 @@ a,
     radial-gradient(52% 46% at 18% 82%, rgb(15 81 50 / 0.07) 0%, transparent 68%);
 }
 
+.hero-static-backdrop {
+  background-image: linear-gradient(
+    125deg,
+    var(--bg-ivory) 0%,
+    var(--bg-stone) 46%,
+    var(--hero-sheen) 54%,
+    var(--bg-stone) 64%,
+    var(--bg-ivory) 100%
+  );
+}
+
 .glass {
   background-color: var(--glass-fill);
   border: 1px solid var(--glass-border);
@@ -132,7 +163,7 @@ a,
 }
 
 .glass-blur {
-  background-color: rgb(255 255 255 / 0.94);
+  background-color: var(--glass-fill-strong);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
@@ -153,17 +184,17 @@ a,
 }
 
 .nav-glass {
-  background-color: rgb(250 248 245 / 0.68);
-  border: 1px solid rgb(255 255 255 / 0.65);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 8px 28px -8px rgb(17 24 39 / 0.1);
+  background-color: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  box-shadow: inset 0 1px 0 var(--nav-highlight), var(--nav-shadow);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
 }
 
 .nav-glass-scrolled {
-  background-color: rgb(250 248 245 / 0.78);
-  border-color: rgb(229 223 213 / 0.9);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 14px 36px -10px rgb(17 24 39 / 0.16);
+  background-color: var(--nav-bg-scrolled);
+  border-color: var(--nav-border-scrolled);
+  box-shadow: inset 0 1px 0 var(--nav-highlight-scrolled), var(--nav-shadow-scrolled);
 }
 
 .no-scrollbar {
@@ -268,6 +299,17 @@ a,
   }
 }
 
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes headerWipe {
   from {
     clip-path: inset(0 0 100% 0);
@@ -291,6 +333,15 @@ a,
   .page-header-wipe {
     animation: headerWipe var(--motion-base) var(--motion-ease-out) both;
   }
+  .hero-rise {
+    animation: heroRise 700ms var(--motion-ease-out) both;
+  }
+  .hero-stagger > .hero-rise:nth-child(1) { animation-delay: 60ms; }
+  .hero-stagger > .hero-rise:nth-child(2) { animation-delay: 140ms; }
+  .hero-stagger > .hero-rise:nth-child(3) { animation-delay: 220ms; }
+  .hero-stagger > .hero-rise:nth-child(4) { animation-delay: 300ms; }
+  .hero-stagger > .hero-rise:nth-child(5) { animation-delay: 380ms; }
+  .hero-stagger > .hero-rise:nth-child(n+6) { animation-delay: 460ms; }
 }
 
 .stagger > *:nth-child(1) { animation-delay: calc(var(--motion-stagger) * 0); }
@@ -679,6 +730,7 @@ a,
   .load-rise,
   .load-mask-line,
   .load-pill,
+  .hero-rise,
   .page-header-wipe,
   .section-clip,
   .clip-reveal,

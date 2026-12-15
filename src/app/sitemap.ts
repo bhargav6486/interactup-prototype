@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
-import { INITIATIVES_DIRECTORY } from "@/data/initiatives";
+import { getInitiatives } from "@/lib/content";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://interactup.in";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const initiatives = await getInitiatives();
   const routes = [
     "",
     "/initiatives",
-    ...INITIATIVES_DIRECTORY.map((initiative) => `/initiatives/${initiative.slug}`),
+    ...initiatives.map((initiative) => `/initiatives/${initiative.slug}`),
     "/practice",
     "/campuses",
     "/campuses/immersion",

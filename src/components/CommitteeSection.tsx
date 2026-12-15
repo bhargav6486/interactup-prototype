@@ -134,7 +134,7 @@ export function CommitteeSection() {
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={`inline-flex min-h-[44px] items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                     selected
-                      ? "border-ink bg-stage text-ivory"
+                      ? "border-ink bg-stage text-on-dark"
                       : "border-border-subtle bg-surface text-ink hover:bg-stone"
                   }`}
                 >
@@ -179,7 +179,7 @@ export function CommitteeSection() {
           ref={volunteerTriggerRef}
           type="button"
           onClick={() => setDialogOpen(true)}
-          className="press inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ink"
+          className="press inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-on-dark transition-colors hover:bg-stage"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           Volunteer with the committee
@@ -230,7 +230,7 @@ export function CommitteeSection() {
                 href={buildWhatsAppPrefillUrl(VOLUNTEER_WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ink"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-forest px-5 py-3 text-sm font-semibold text-on-dark transition-colors hover:bg-stage"
               >
                 Yes, continue to WhatsApp
                 <span className="sr-only">(opens in a new tab)</span>

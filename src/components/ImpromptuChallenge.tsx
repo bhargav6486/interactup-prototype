@@ -249,7 +249,7 @@ export function ImpromptuChallenge() {
                 onClick={() => selectCategory(cat)}
                 className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "border-stage bg-stage text-ivory"
+                    ? "border-stage bg-stage text-on-dark"
                     : "border-border-subtle bg-ivory text-ink-secondary hover:bg-stone hover:text-ink"
                 }`}
               >
@@ -344,7 +344,7 @@ export function ImpromptuChallenge() {
             <button
               type="button"
               onClick={handleStartPause}
-              className="inline-flex items-center gap-1.5 rounded-md bg-terracotta px-4 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+              className="inline-flex items-center gap-1.5 rounded-md bg-terracotta px-4 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
             >
               {running ? (
                 <>

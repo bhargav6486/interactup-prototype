@@ -72,7 +72,7 @@ export function ProcessTimeline({
               onClick={() => setActiveIdx(idx)}
               className={`relative flex flex-col items-start rounded-[20px] border p-4 text-left transition-colors ${
                 isActive
-                  ? "border-stage bg-stage text-ivory"
+                  ? "border-stage bg-stage text-on-dark"
                   : "border-border-subtle bg-ivory text-ink hover:bg-stone"
               }`}
             >
@@ -116,7 +116,7 @@ export function ProcessTimeline({
                 <button
                   type="button"
                   onClick={() => onCtaClick(activeStep)}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                 >
                   {ctaLabel}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

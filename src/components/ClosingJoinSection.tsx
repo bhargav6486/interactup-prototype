@@ -36,7 +36,7 @@ export function ClosingJoinSection() {
               href={CONTACT.whatsappCommunityUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary-glass press inline-flex min-h-[48px] items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+              className="btn-primary-glass press inline-flex min-h-[48px] items-center gap-2 rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
             >
               Join the WhatsApp community
               <ExternalLink className="h-4 w-4" aria-hidden="true" />

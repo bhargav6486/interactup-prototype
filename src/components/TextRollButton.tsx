@@ -22,8 +22,8 @@ export function TextRollButton({
 }: TextRollButtonProps) {
   const bg =
     variant === "terracotta"
-      ? "bg-terracotta hover:bg-terracotta-hover text-surface"
-      : "bg-stage hover:bg-ink-secondary text-ivory";
+      ? "bg-terracotta hover:bg-terracotta-hover text-on-dark"
+      : "bg-stage hover:bg-stage/90 text-on-dark";
 
   const arrowColor = variant === "terracotta" ? "text-terracotta" : "text-ink";
 

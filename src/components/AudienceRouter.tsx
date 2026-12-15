@@ -87,7 +87,7 @@ function AudienceRouterInner() {
                   onClick={() => setSelectedTab(tab.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`relative min-h-[44px] rounded-[14px] px-3 py-2 text-center text-xs font-semibold transition-colors sm:text-sm md:rounded-full ${
-                    selected ? "text-ivory" : "text-ink-secondary hover:text-ink"
+                    selected ? "text-on-dark" : "text-ink-secondary hover:text-ink"
                   }`}
                 >
                   {selected && (
@@ -238,7 +238,7 @@ function AudienceRouterInner() {
                 {"href" in active.primaryCta ? (
                   <Link
                     href={active.primaryCta.href}
-                    className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                    className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                   >
                     {active.primaryCta.label}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -249,7 +249,7 @@ function AudienceRouterInner() {
                     onClick={() =>
                       openCollaborate("campus", { sourcePage: "audience-router" })
                     }
-                    className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                    className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                   >
                     {active.primaryCta.label}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

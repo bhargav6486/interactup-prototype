@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import {
-  INITIATIVES_DIRECTORY,
   INITIATIVE_TRACKS,
+  type InitiativeDetail,
   type InitiativeTrackSlug,
 } from "@/data/initiatives";
 import { useCollaborate } from "./SiteShell";
@@ -18,7 +18,7 @@ const VALID_SLUGS = new Set<InitiativeTrackSlug>([
   "global-social",
 ]);
 
-function InitiativeExplorerInner() {
+function InitiativeExplorerInner({ items }: { items: InitiativeDetail[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawTrack = searchParams.get("track") as InitiativeTrackSlug | null;
@@ -34,8 +34,8 @@ function InitiativeExplorerInner() {
 
   const filtered =
     activeTrack === "all"
-      ? INITIATIVES_DIRECTORY
-      : INITIATIVES_DIRECTORY.filter((item) => item.trackSlug === activeTrack);
+      ? items
+      : items.filter((item) => item.trackSlug === activeTrack);
 
   // Add "Not sure where to start?" card when visible count leaves an orphan single card on 3-col desktop
   const showMatcherFiller = filtered.length % 3 === 1;
@@ -54,15 +54,16 @@ function InitiativeExplorerInner() {
           onClick={() => selectTrack("all")}
           className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
             activeTrack === "all"
-              ? "bg-stage text-ivory"
+              ? "bg-stage text-on-dark"
               : "text-ink-secondary hover:bg-surface/60 hover:text-ink"
           }`}
         >
-          All ({INITIATIVES_DIRECTORY.length})
+          All ({items.length})
         </button>
 
         {INITIATIVE_TRACKS.map((track) => {
           const active = activeTrack === track.slug;
+          const count = items.filter((item) => item.trackSlug === track.slug).length;
           return (
             <button
               key={track.slug}
@@ -71,11 +72,11 @@ function InitiativeExplorerInner() {
               onClick={() => selectTrack(track.slug)}
               className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 active
-                  ? "bg-stage text-ivory"
+                  ? "bg-stage text-on-dark"
                   : "text-ink-secondary hover:bg-surface/60 hover:text-ink"
               }`}
             >
-              {track.label} ({track.count})
+              {track.label} ({count})
             </button>
           );
         })}
@@ -83,7 +84,7 @@ function InitiativeExplorerInner() {
 
       {/* Live region announcing result count */}
       <p className="mt-4 text-sm font-medium tabular-nums text-ink-muted" aria-live="polite">
-        Showing {filtered.length} of {INITIATIVES_DIRECTORY.length} initiatives
+        Showing {filtered.length} of {items.length} initiatives
       </p>
 
       {/* 3 cols desktop, 2 tablet, 1 mobile; opacity-only transitions to prevent layout jumps */}
@@ -121,7 +122,7 @@ function InitiativeExplorerInner() {
                       selectedCircle: item.name,
                     })
                   }
-                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                 >
                   {item.cta.label}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -132,7 +133,7 @@ function InitiativeExplorerInner() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${item.cta.label} (opens in a new tab)`}
-                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                 >
                   {item.cta.label}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -140,7 +141,7 @@ function InitiativeExplorerInner() {
               ) : (
                 <Link
                   href={item.cta.target}
-                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                  className="btn-primary-glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                 >
                   {item.cta.label}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +168,7 @@ function InitiativeExplorerInner() {
             <div className="mt-6">
               <Link
                 href="/practice#matcher"
-                className="glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-stage px-5 py-2 text-sm font-semibold text-ivory hover:bg-ink-secondary"
+                className="glass press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-stage px-5 py-2 text-sm font-semibold text-on-dark hover:bg-stage/90"
               >
                 Open Circle Matcher
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -180,10 +181,10 @@ function InitiativeExplorerInner() {
   );
 }
 
-export function InitiativeExplorer() {
+export function InitiativeExplorer({ items }: { items: InitiativeDetail[] }) {
   return (
     <Suspense fallback={<div className="glass h-96 rounded-[20px]" />}>
-      <InitiativeExplorerInner />
+      <InitiativeExplorerInner items={items} />
     </Suspense>
   );
 }

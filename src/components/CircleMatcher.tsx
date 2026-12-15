@@ -66,7 +66,7 @@ export function CircleMatcher() {
                     onClick={() => setProfile(item.id)}
                     className={`rounded-md border px-3 py-2 text-left text-xs font-semibold transition-colors ${
                       active
-                        ? "border-stage bg-stage text-ivory"
+                        ? "border-stage bg-stage text-on-dark"
                         : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                     }`}
                   >
@@ -93,7 +93,7 @@ export function CircleMatcher() {
                     onClick={() => setPriority(item.id)}
                     className={`rounded-md border px-3 py-2 text-left text-xs font-semibold transition-colors ${
                       active
-                        ? "border-stage bg-stage text-ivory"
+                        ? "border-stage bg-stage text-on-dark"
                         : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                     }`}
                   >
@@ -120,7 +120,7 @@ export function CircleMatcher() {
                     onClick={() => setCommitment(item.id)}
                     className={`rounded-md border px-3 py-2 text-left text-xs font-semibold transition-colors ${
                       active
-                        ? "border-stage bg-stage text-ivory"
+                        ? "border-stage bg-stage text-on-dark"
                         : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                     }`}
                   >
@@ -176,7 +176,7 @@ export function CircleMatcher() {
                   href={CONTACT.whatsappCommunityUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                 >
                   Join the official WhatsApp community
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

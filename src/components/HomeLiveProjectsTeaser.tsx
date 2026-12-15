@@ -28,7 +28,7 @@ export function HomeLiveProjectsTeaser() {
 
           <Link
             href="/partners"
-            className="btn-primary-glass press inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface hover:bg-terracotta-hover"
+            className="btn-primary-glass press inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark hover:bg-terracotta-hover"
           >
             Explore Partner Tracks
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

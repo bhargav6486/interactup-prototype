@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useTheme } from "./ThemeProvider";
 
 const HeroShaderBackground = dynamic(() => import("./HeroShaderBackground"), {
   ssr: false,
@@ -10,12 +11,8 @@ const HeroShaderBackground = dynamic(() => import("./HeroShaderBackground"), {
 function StaticHeroBackdrop() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="hero-static-backdrop pointer-events-none absolute inset-0 z-0 overflow-hidden"
       aria-hidden="true"
-      style={{
-        backgroundImage:
-          "linear-gradient(125deg, #FAF8F5 0%, #F1EDE6 46%, rgba(255,255,255,0.72) 54%, #F1EDE6 64%, #FAF8F5 100%)",
-      }}
     >
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ivory to-transparent" />
     </div>
@@ -28,6 +25,7 @@ function StaticHeroBackdrop() {
  * Serves the WebGL shader stack only on capable desktop devices after idle when visible.
  */
 export function HeroShaderWrapper() {
+  const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [capable, setCapable] = useState(false);
   const [idleReady, setIdleReady] = useState(false);
@@ -90,7 +88,7 @@ export function HeroShaderWrapper() {
   return (
     <div ref={containerRef} className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
       <StaticHeroBackdrop />
-      {shouldRenderWebGL && <HeroShaderBackground />}
+      {shouldRenderWebGL && <HeroShaderBackground key={theme} />}
     </div>
   );
 }

@@ -3,12 +3,18 @@ import React from "react";
 interface BrandMarkProps {
   className?: string;
   showWordmark?: boolean;
+  /** Hide the wordmark on narrow layouts where the navigation needs the room. */
+  responsiveWordmark?: boolean;
 }
 
 /**
  * Vector brand mark derived from InteractUp's official lectern-and-speech-bubble logo.
  */
-export function BrandMark({ className = "h-8 w-auto", showWordmark = true }: BrandMarkProps) {
+export function BrandMark({
+  className = "h-8 w-auto",
+  showWordmark = true,
+  responsiveWordmark = false,
+}: BrandMarkProps) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg
@@ -48,7 +54,11 @@ export function BrandMark({ className = "h-8 w-auto", showWordmark = true }: Bra
         <circle cx="7.7" cy="19.2" r="1" fill="var(--accent-terracotta)" />
       </svg>
       {showWordmark && (
-        <span className="font-display text-xl font-bold tracking-tight text-ink">
+        <span
+          className={`font-display text-xl font-bold tracking-tight text-ink ${
+            responsiveWordmark ? "inline max-[359px]:hidden md:hidden lg:inline" : ""
+          }`}
+        >
           Interact<span className="text-terracotta">Up</span>
         </span>
       )}

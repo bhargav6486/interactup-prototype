@@ -30,7 +30,7 @@ export function BenefitNavigator() {
                 onClick={() => setSelectedId(benefit.id)}
                 className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
                   active
-                    ? "border-stage bg-stage text-ivory"
+                    ? "border-stage bg-stage text-on-dark"
                     : "border-border-subtle bg-surface text-ink hover:bg-stone/70"
                 }`}
               >

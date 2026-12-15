@@ -4,9 +4,10 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { m, useReducedMotion } from "motion/react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, LockKeyhole } from "lucide-react";
 import { PRIMARY_NAV } from "@/data/site";
 import { BrandMark } from "./BrandMark";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface NavbarProps {
   onOpenCollaborate: () => void;
@@ -84,7 +85,7 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
               onClick={() => handleTabClick("/")}
               className="inline-flex min-h-[44px] shrink-0 items-center rounded-full"
             >
-              <BrandMark />
+              <BrandMark responsiveWordmark />
             </Link>
 
             {/* Desktop Segmented Nav with Reversible Sliding Pill */}
@@ -103,9 +104,9 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
                     aria-current={isActive ? "page" : undefined}
                     onMouseEnter={() => setHoveredHref(item.href)}
                     onClick={() => handleTabClick(item.href)}
-                    className={`relative inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors duration-200 ${
+                    className={`relative inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-medium transition-colors duration-200 lg:px-3.5 lg:text-sm ${
                       isPillHere
-                        ? "text-ivory"
+                        ? "text-on-dark"
                         : isActive
                           ? "font-semibold text-ink"
                           : "text-ink-secondary hover:text-ink"
@@ -126,13 +127,25 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
           </div>
 
           <div className="flex items-center gap-2 pr-0.5">
+            <ThemeToggle className="max-sm:hidden" />
+
+            <Link
+              href="/admin"
+              aria-label="Admin login"
+              title="Admin login"
+              className="hidden min-h-[44px] items-center gap-1.5 rounded-full border border-border-subtle bg-surface/80 px-3 text-sm font-semibold text-ink-secondary transition-colors duration-200 hover:bg-stone hover:text-ink md:inline-flex lg:px-3.5"
+            >
+              <LockKeyhole className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden lg:inline">Admin</span>
+            </Link>
+
             {/* Primary "Join free" CTA — always visible on mobile & desktop */}
             <button
               type="button"
               onClick={onOpenCollaborate}
-              className="btn-primary-glass press group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta py-1.5 pl-4 pr-1.5 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-terracotta-hover"
+              className="btn-primary-glass press group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-terracotta py-1.5 pl-4 pr-1.5 text-sm font-semibold text-on-dark transition-colors duration-200 hover:bg-terracotta-hover"
             >
-              <span className="relative block h-5 overflow-hidden leading-5">
+              <span className="relative block h-5 shrink-0 overflow-hidden whitespace-nowrap leading-5">
                 <span className="flex flex-col transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1/2">
                   <span className="block h-5 leading-5">Join free</span>
                   <span className="block h-5 leading-5" aria-hidden="true">
@@ -154,7 +167,7 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-sheet"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-stage p-2.5 text-ivory md:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-stage p-2.5 text-on-dark md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -199,7 +212,7 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
                     aria-current={active ? "page" : undefined}
                     onClick={() => handleTabClick(item.href)}
                     className={`load-rise flex min-h-[48px] items-center rounded-full px-4 text-base font-medium ${
-                      active ? "bg-stage font-semibold text-ivory" : "text-ink-secondary hover:bg-stone"
+                      active ? "bg-stage font-semibold text-on-dark" : "text-ink-secondary hover:bg-stone"
                     }`}
                   >
                     {item.label}
@@ -208,13 +221,27 @@ export function Navbar({ onOpenCollaborate }: NavbarProps) {
               })}
             </div>
 
+            <ThemeToggle
+              showLabel
+              className="mt-3 w-full justify-center border-border-subtle bg-surface/80 text-base"
+            />
+
+            <Link
+              href="/admin"
+              onClick={() => setMobileOpen(false)}
+              className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface/80 px-4 text-base font-semibold text-ink-secondary hover:bg-stone hover:text-ink"
+            >
+              <LockKeyhole className="h-4 w-4" aria-hidden="true" />
+              Admin login
+            </Link>
+
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenCollaborate();
               }}
-              className="btn-primary-glass mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-3 text-base font-semibold text-surface hover:bg-terracotta-hover"
+              className="btn-primary-glass mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-4 py-3 text-base font-semibold text-on-dark hover:bg-terracotta-hover"
             >
               Join free
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

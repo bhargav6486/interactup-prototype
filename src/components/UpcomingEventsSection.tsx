@@ -67,7 +67,7 @@ export function UpcomingEventsSection() {
                     href={event.rsvpHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary-glass press mt-6 inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-surface hover:bg-terracotta-hover"
+                    className="btn-primary-glass press mt-6 inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-full bg-terracotta px-5 py-2 text-sm font-semibold text-on-dark hover:bg-terracotta-hover"
                   >
                     RSVP
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

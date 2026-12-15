@@ -13,7 +13,7 @@ interface FooterProps {
 
 export function Footer({ onOpenCollaborate }: FooterProps) {
   return (
-    <footer className="glass-dark border-t border-white/15 text-ivory">
+    <footer className="glass-dark border-t border-white/15 text-on-dark">
       <div className="mx-auto max-w-[var(--max-width)] px-4 py-12 sm:px-6 lg:px-8">
         <div className="stagger grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="text-rise md:col-span-2">
@@ -38,7 +38,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 href={SITE_META.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-ivory"
+                className="inline-flex items-center gap-1 hover:text-on-dark"
               >
                 LinkedIn <ExternalLink className="h-3 w-3" />
               </a>
@@ -46,7 +46,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 href={SITE_META.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-ivory"
+                className="inline-flex items-center gap-1 hover:text-on-dark"
               >
                 Instagram <ExternalLink className="h-3 w-3" />
               </a>
@@ -70,7 +70,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
             <ul className="mt-3 space-y-2 text-sm">
               {PRIMARY_NAV.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                  <Link href={item.href} className="link-underline text-muted-dark transition-colors hover:text-on-dark">
                     {item.label}
                   </Link>
                 </li>
@@ -84,17 +84,17 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/privacy" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                <Link href="/privacy" className="link-underline text-muted-dark transition-colors hover:text-on-dark">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                <Link href="/terms" className="link-underline text-muted-dark transition-colors hover:text-on-dark">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/refund" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                <Link href="/refund" className="link-underline text-muted-dark transition-colors hover:text-on-dark">
                   Refund &amp; Cancellation Policy
                 </Link>
               </li>
@@ -110,7 +110,7 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenCollaborate("partner")}
-                  className="link-underline text-left text-muted-dark transition-colors hover:text-ivory"
+                  className="link-underline text-left text-muted-dark transition-colors hover:text-on-dark"
                 >
                   Partner / Live Projects
                 </button>
@@ -119,13 +119,13 @@ export function Footer({ onOpenCollaborate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenCollaborate("campus")}
-                  className="link-underline text-left text-muted-dark transition-colors hover:text-ivory"
+                  className="link-underline text-left text-muted-dark transition-colors hover:text-on-dark"
                 >
                   Launch Campus Chapter
                 </button>
               </li>
               <li>
-                <Link href="/governance" className="link-underline text-muted-dark transition-colors hover:text-ivory">
+                <Link href="/governance" className="link-underline text-muted-dark transition-colors hover:text-on-dark">
                   National Core Committee Charter
                 </Link>
               </li>

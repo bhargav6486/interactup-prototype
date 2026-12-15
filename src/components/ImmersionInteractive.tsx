@@ -53,7 +53,7 @@ export function MindGamesExplorer() {
                 onClick={() => setCat(c.id)}
                 className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "border-stage bg-stage text-ivory"
+                    ? "border-stage bg-stage text-on-dark"
                     : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                 }`}
               >
@@ -75,7 +75,7 @@ export function MindGamesExplorer() {
                 onClick={() => setSelectedTitle(game.title)}
                 className={`flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-left text-xs transition-colors ${
                   selected
-                    ? "border-stage bg-stage text-ivory"
+                    ? "border-stage bg-stage text-on-dark"
                     : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                 }`}
               >
@@ -192,7 +192,7 @@ export function ModularScheduleTimeline() {
               onClick={() => setActiveDay(day.id)}
               className={`rounded-md border px-4 py-2 text-xs font-semibold transition-colors ${
                 active
-                  ? "border-stage bg-stage text-ivory"
+                  ? "border-stage bg-stage text-on-dark"
                   : "border-border-subtle bg-surface text-ink hover:bg-stone"
               }`}
             >
@@ -313,7 +313,7 @@ export function CohortBudgetEstimator({
                 onClick={() => updateDays(d)}
                 className={`rounded-md border px-3 py-1 text-xs font-semibold ${
                   days === d
-                    ? "border-stage bg-stage text-ivory"
+                    ? "border-stage bg-stage text-on-dark"
                     : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                 }`}
               >
@@ -451,7 +451,7 @@ export function ImmersionProposalForm() {
             href={buildWhatsAppPrefillUrl(whatsappSummary)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface hover:bg-terracotta-hover"
+            className="inline-flex items-center gap-2 rounded-md bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark hover:bg-terracotta-hover"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             Open WhatsApp now ({CONTACT.whatsappNumberDisplay})
@@ -591,7 +591,7 @@ export function ImmersionProposalForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-md bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover disabled:opacity-60"
         >
           {submitting ? "Submitting..." : "Submit Proposal Request"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -1,9 +1,10 @@
 import React from "react";
 import { io } from "next/cache";
 import { CalendarDays, ChevronDown, ExternalLink } from "lucide-react";
-import { ANNOUNCEMENTS, type Announcement } from "@/data/announcements";
-import { COMMUNITY_EVENTS, type CommunityEvent } from "@/data/events";
+import type { Announcement } from "@/data/announcements";
+import type { CommunityEvent } from "@/data/events";
 import { CONTACT, buildWhatsAppPrefillUrl } from "@/data/contact";
+import { getAnnouncements, getCommunityEvents } from "@/lib/content";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EARLIER_AFTER_DAYS = 60;
@@ -67,8 +68,8 @@ function AnnouncementCard({ item }: { item: Announcement }) {
   );
 }
 
-function EventsList() {
-  if (COMMUNITY_EVENTS.length === 0) {
+function EventsList({ events }: { events: CommunityEvent[] }) {
+  if (events.length === 0) {
     return (
       <div className="rounded-[20px] border border-dashed border-border-subtle bg-surface/60 p-6">
         <p className="text-sm leading-relaxed text-ink-secondary">
@@ -78,7 +79,7 @@ function EventsList() {
           href={CONTACT.whatsappCommunityUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-ivory transition-colors hover:bg-ink"
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-stage"
         >
           Join the WhatsApp community
           <span className="sr-only">(opens in a new tab)</span>
@@ -89,7 +90,7 @@ function EventsList() {
 
   return (
     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      {COMMUNITY_EVENTS.map((event) => (
+      {events.map((event) => (
         <li key={event.id}>
           <article className="glass flex h-full flex-col rounded-[20px] p-6">
             <div className="flex flex-wrap items-center gap-2">
@@ -135,9 +136,10 @@ export async function CommunityPulse() {
   // "Now" must be request time, not build time, so the 60-day cutoff stays true.
   // `io()` keeps this read out of the static shell (see next/cache io docs).
   await io();
+  const [announcements, events] = await Promise.all([getAnnouncements(), getCommunityEvents()]);
   // eslint-disable-next-line react-hooks/purity -- request-time read, documented pattern for io()
   const nowMs = Date.now();
-  const sorted = [...ANNOUNCEMENTS].sort((a, b) => parseDate(b.date) - parseDate(a.date));
+  const sorted = [...announcements].sort((a, b) => parseDate(b.date) - parseDate(a.date));
   const latest = sorted.filter((item) => !isEarlier(item, nowMs));
   const earlier = sorted.filter((item) => isEarlier(item, nowMs));
   const latestOrdered = [
@@ -154,14 +156,14 @@ export async function CommunityPulse() {
       <div>
         <h3 className="text-display-card font-display font-semibold text-ink">Events</h3>
         <div className="mt-4">
-          <EventsList />
+          <EventsList events={events} />
         </div>
       </div>
 
       <div>
         <h3 className="text-display-card font-display font-semibold text-ink">Announcements</h3>
 
-        {ANNOUNCEMENTS.length === 0 ? (
+        {announcements.length === 0 ? (
           <div className="mt-4 rounded-[20px] border border-dashed border-border-subtle bg-surface/60 p-6">
             <p className="text-sm leading-relaxed text-ink-secondary">
               No announcements yet. Community updates are shared in the WhatsApp group.
@@ -170,7 +172,7 @@ export async function CommunityPulse() {
               href={CONTACT.whatsappCommunityUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-ivory transition-colors hover:bg-ink"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-stage"
             >
               Join the WhatsApp community
               <span className="sr-only">(opens in a new tab)</span>

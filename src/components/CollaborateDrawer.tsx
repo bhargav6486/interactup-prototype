@@ -417,7 +417,7 @@ export function CollaborateDrawer({
               <button
                 type="button"
                 onClick={resetForm}
-                className="min-h-[44px] rounded-full bg-ink px-5 py-2 text-sm font-semibold text-ivory hover:bg-ink-secondary"
+                className="min-h-[44px] rounded-full bg-stage px-5 py-2 text-sm font-semibold text-on-dark hover:bg-stage/90"
               >
                 Submit Another
               </button>
@@ -505,7 +505,7 @@ export function CollaborateDrawer({
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="btn-primary-glass inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                    className="btn-primary-glass inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-base font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
                   >
                     Continue (Step 2 of 2)
                     <ArrowRight className="h-4 w-4" />
@@ -705,7 +705,7 @@ export function CollaborateDrawer({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-primary-glass inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover disabled:opacity-60"
+                    className="btn-primary-glass inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-base font-semibold text-on-dark transition-colors hover:bg-terracotta-hover disabled:opacity-60"
                   >
                     {submitting ? "Sending..." : `Submit — ${activeMeta.label}`}
                     <ArrowRight className="h-4 w-4" />

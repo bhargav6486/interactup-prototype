@@ -114,7 +114,7 @@ export function CollegeSearchSection() {
                     prefillOrganization: trimmed || undefined,
                   })
                 }
-                className="btn-primary-glass press inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+                className="btn-primary-glass press inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
               >
                 Start a chapter
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

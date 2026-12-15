@@ -35,6 +35,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# admin-managed content overrides (server-side JSON store)
+/.data/
 
 # vercel
 .vercel

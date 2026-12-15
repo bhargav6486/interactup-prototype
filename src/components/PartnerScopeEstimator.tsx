@@ -50,7 +50,7 @@ export function PartnerScopeEstimator() {
                   onClick={() => setSelectedProject(track)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-stage bg-stage text-ivory"
+                      ? "border-stage bg-stage text-on-dark"
                       : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                   }`}
                 >
@@ -76,7 +76,7 @@ export function PartnerScopeEstimator() {
                   onClick={() => toggleHub(hub)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-forest bg-forest text-surface"
+                      ? "border-forest bg-forest text-on-dark"
                       : "border-border-subtle bg-ivory text-ink hover:bg-stone"
                   }`}
                 >
@@ -105,7 +105,7 @@ export function PartnerScopeEstimator() {
               targetHubs: selectedHubs.length > 0 ? selectedHubs : ["Pan-India"],
             })
           }
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
         >
           Request Partner Brief
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

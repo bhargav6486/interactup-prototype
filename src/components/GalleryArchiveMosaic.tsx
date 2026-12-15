@@ -101,14 +101,14 @@ function PhotoTileCard({ tile }: { tile: PhotoTile }) {
 }
 
 const TONE: Record<StatVariant, string> = {
-  terracotta: "bg-terracotta text-surface",
-  forest: "bg-forest text-surface",
-  stage: "bg-stage text-ivory",
+  terracotta: "bg-terracotta text-on-dark",
+  forest: "bg-forest text-on-dark",
+  stage: "bg-stage text-on-dark",
   stone: "bg-stone text-ink border border-border-subtle",
 };
 
 function StatTileCard({ tile }: { tile: StatTile }) {
-  const subTone = tile.variant === "stone" ? "text-ink-secondary" : "text-ivory/85";
+  const subTone = tile.variant === "stone" ? "text-ink-secondary" : "text-on-dark/85";
   return (
     <div
       className={`grain-tile flex aspect-[4/5] flex-col justify-between rounded-[20px] p-5 ${TONE[tile.variant]}`}

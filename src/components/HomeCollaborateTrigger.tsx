@@ -30,7 +30,7 @@ export function HomeCollaborateTrigger({
         </span>
       </span>
       <span
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stage text-ivory transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stage text-on-dark transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-45"
         aria-hidden="true"
       >
         <ArrowRight className="h-3.5 w-3.5" />

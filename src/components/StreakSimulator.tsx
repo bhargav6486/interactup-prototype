@@ -119,7 +119,7 @@ export function StreakSimulator() {
             <button
               type="button"
               onClick={handleWin}
-              className="inline-flex items-center gap-1.5 rounded-md bg-terracotta px-4 py-2 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+              className="inline-flex items-center gap-1.5 rounded-md bg-terracotta px-4 py-2 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
             >
               <Trophy className="h-4 w-4" aria-hidden="true" />
               Win match

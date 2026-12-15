@@ -75,7 +75,7 @@ export function PanIndiaHubsSection() {
                 onClick={() => setActiveHub(hub.id)}
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   pressed
-                    ? "btn-primary-glass bg-terracotta text-surface"
+                    ? "btn-primary-glass bg-terracotta text-on-dark"
                     : "glass text-ink hover:bg-surface/80"
                 }`}
               >
@@ -91,7 +91,7 @@ export function PanIndiaHubsSection() {
             onClick={() => setActiveHub("overview")}
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeHub === "overview"
-                ? "btn-primary-glass bg-terracotta text-surface"
+                ? "btn-primary-glass bg-terracotta text-on-dark"
                 : "glass text-ink hover:bg-surface/80"
             }`}
           >

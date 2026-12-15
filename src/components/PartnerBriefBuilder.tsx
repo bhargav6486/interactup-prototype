@@ -110,7 +110,7 @@ function BriefBuilder({
                   }}
                   className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-ink bg-stage text-ivory"
+                      ? "border-ink bg-stage text-on-dark"
                       : "border-border-subtle bg-surface text-ink hover:bg-stone"
                   }`}
                 >
@@ -163,7 +163,7 @@ function BriefBuilder({
                   }}
                   className={`inline-flex min-h-[44px] items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-forest bg-forest text-ivory"
+                      ? "border-forest bg-forest text-on-dark"
                       : "border-border-subtle bg-surface text-ink hover:bg-stone"
                   }`}
                 >
@@ -214,7 +214,7 @@ function BriefBuilder({
           type="button"
           onClick={handleRequest}
           disabled={!ready}
-          className="btn-primary-glass inline-flex min-h-[48px] items-center justify-center rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-surface transition-colors hover:bg-terracotta-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary-glass inline-flex min-h-[48px] items-center justify-center rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-on-dark transition-colors hover:bg-terracotta-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           Request Partner Brief
         </button>

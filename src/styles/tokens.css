@@ -86,4 +86,119 @@
   --glass-edge: rgb(17 24 39 / 0.08);
   --glass-shadow: 0 8px 32px rgb(17 24 39 / 0.08);
   --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
+
+  /* Navigation glass */
+  --nav-bg: rgb(250 248 245 / 0.68);
+  --nav-bg-scrolled: rgb(250 248 245 / 0.78);
+  --nav-border: rgb(255 255 255 / 0.65);
+  --nav-border-scrolled: rgb(229 223 213 / 0.9);
+  --nav-highlight: rgb(255 255 255 / 0.8);
+  --nav-highlight-scrolled: rgb(255 255 255 / 0.9);
+  --nav-shadow: 0 8px 28px -8px rgb(17 24 39 / 0.1);
+  --nav-shadow-scrolled: 0 14px 36px -10px rgb(17 24 39 / 0.16);
+
+  /* Hero */
+  --hero-sheen: rgb(255 255 255 / 0.72);
+
+  /* India hub map */
+  --map-surface: #d3dfd5;
+  --map-water: #d3dfd5;
+  --map-land: #efe6d6;
+  --map-land-dot: #c9bda3;
+  --map-coastline: #c9bda3;
+  --map-country-border: #a89b7b;
+  --map-country-label: #4b5563;
+  --map-water-label: #3f5a49;
+  --map-pin-fill: #faf8f5;
+  --map-pin-ring: #0f5132;
+  --map-pin-shadow: rgb(17 24 39 / 0.16);
+  --map-pin-selected-fill: #faf8f5;
+  --map-pin-selected-ring: #c2410c;
+  --map-ping-ring: #c2410c;
+  --map-hub-label-bg: #faf8f5;
+  --map-hub-label-border: #ddd3c0;
+  --map-hub-label-text: #111827;
+  --map-caption-bg: #faf8f5;
+  --map-caption-border: #ddd3c0;
+  --map-caption-text: #111827;
+  --map-footnote-text: #4b5563;
+}
+
+/*
+ * Dark theme.
+ *
+ * The surface, ink and glass tokens are intentionally remapped while the
+ * brand backgrounds (terracotta/forest/stage) stay deep enough to keep white
+ * text readable. Text-only accent utilities are brightened in globals.css.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-ivory: #0b1118;
+  --bg-surface: #141c26;
+  --bg-stone: #1d2835;
+  --bg-stage: #050a10;
+
+  /* Ink */
+  --ink-primary: #f4f1ea;
+  --ink-secondary: #c9d5e2;
+  --ink-muted: #96a6b8;
+  --ink-on-dark: #f4f1ea;
+  --muted-on-dark: #cbd5e1;
+
+  /* Brand Accents */
+  --accent-terracotta: #c2410c;
+  --accent-terracotta-hover: #9a3412;
+  --accent-forest: #0f5132;
+  --accent-on-dark: #fdba74;
+
+  /* Borders */
+  --border-subtle: #2b3948;
+  --border-strong: #64748b;
+
+  /* Glassmorphism Tokens */
+  --glass-fill: rgb(20 28 38 / 0.62);
+  --glass-fill-strong: rgb(20 28 38 / 0.88);
+  --glass-fill-dark: rgb(5 10 16 / 0.85);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-edge: rgb(255 255 255 / 0.14);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.42);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+
+  /* Navigation glass */
+  --nav-bg: rgb(11 17 24 / 0.72);
+  --nav-bg-scrolled: rgb(11 17 24 / 0.88);
+  --nav-border: rgb(255 255 255 / 0.1);
+  --nav-border-scrolled: rgb(255 255 255 / 0.14);
+  --nav-highlight: rgb(255 255 255 / 0.08);
+  --nav-highlight-scrolled: rgb(255 255 255 / 0.12);
+  --nav-shadow: 0 8px 28px -8px rgb(0 0 0 / 0.55);
+  --nav-shadow-scrolled: 0 14px 36px -10px rgb(0 0 0 / 0.65);
+
+  /* Hero */
+  --hero-sheen: rgb(255 255 255 / 0.06);
+
+  /* India hub map */
+  --map-surface: #0f1a22;
+  --map-water: #0e1a22;
+  --map-land: #1b2a33;
+  --map-land-dot: #334b57;
+  --map-coastline: #2c4652;
+  --map-country-border: #3e5d6a;
+  --map-country-label: #b8c7d1;
+  --map-water-label: #8fb8a7;
+  --map-pin-fill: #f4f1ea;
+  --map-pin-ring: #6ee7b7;
+  --map-pin-shadow: rgb(0 0 0 / 0.4);
+  --map-pin-selected-fill: #f4f1ea;
+  --map-pin-selected-ring: #fb923c;
+  --map-ping-ring: #fb923c;
+  --map-hub-label-bg: #141c26;
+  --map-hub-label-border: #2b3948;
+  --map-hub-label-text: #f4f1ea;
+  --map-caption-bg: #141c26;
+  --map-caption-border: #2b3948;
+  --map-caption-text: #f4f1ea;
+  --map-footnote-text: #96a6b8;
 }

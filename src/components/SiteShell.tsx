@@ -34,6 +34,11 @@ export function useCollaborate() {
   return useContext(CollaborateContext);
 }
 
+/**
+ * Public site chrome. Only mounted by the `(site)` layout so the isolated
+ * `/admin` routes never render the navbar, footer, drawer, cookie banner, or
+ * analytics.
+ */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [initialPath, setInitialPath] = useState<CollaboratePath>("member");
@@ -57,7 +62,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="glass-backdrop" aria-hidden="true" />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-stage focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-stage focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-dark"
           >
             Skip to main content
           </a>

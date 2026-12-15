@@ -111,7 +111,7 @@ export function LinkedInPostStudio() {
               onClick={() => selectPreset(p.id)}
               className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 presetId === p.id
-                  ? "border-stage bg-stage text-ivory"
+                  ? "border-stage bg-stage text-on-dark"
                   : "border-border-subtle bg-ivory text-ink hover:bg-stone"
               }`}
             >
@@ -192,7 +192,7 @@ export function LinkedInPostStudio() {
           <button
             type="button"
             onClick={copyPost}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-terracotta-hover"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
           >
             {copied ? (
               <>
