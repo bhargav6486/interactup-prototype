@@ -4,6 +4,7 @@ import { io } from "next/cache";
 import { getAdminSession } from "@/lib/admin/auth";
 import { AdminLogin } from "./_components/AdminLogin";
 import { AdminPanel } from "./_components/AdminPanel";
+import { AdminConsoleSkeleton } from "./_components/AdminConsoleSkeleton";
 
 export const metadata: Metadata = {
   title: "Admin console",
@@ -34,12 +35,6 @@ async function AdminGate() {
 }
 
 function AdminPageFallback() {
-  return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="text-center">
-        <p className="font-display text-xl font-semibold text-ink">Admin console</p>
-        <p className="mt-1 text-sm text-ink-muted">Checking your session…</p>
-      </div>
-    </div>
-  );
+  // Same skeleton as admin/loading.tsx so the flash is consistent.
+  return <AdminConsoleSkeleton />;
 }

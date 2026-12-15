@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getItems } from "@/lib/admin/store";
+import { getItemsCached } from "@/lib/admin/store";
 
 const INITIATIVE_PATH = /^\/initiatives\/([^/]+)\/?$/;
 
@@ -20,7 +20,9 @@ export async function proxy(request: NextRequest) {
     return notFound(request);
   }
 
-  const initiatives = await getItems<{ slug: string }>("initiatives");
+  // Memoised: this runs on every initiative page request, and the store may be
+  // a network hop (Upstash REST) rather than a local file read.
+  const initiatives = await getItemsCached<{ slug: string }>("initiatives");
   if (!initiatives.some((item) => item.slug === slug)) {
     return notFound(request);
   }

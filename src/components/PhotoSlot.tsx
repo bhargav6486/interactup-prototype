@@ -81,7 +81,7 @@ export function PhotoSlot({
             fetchPriority="high"
           />
         )}
-        <div className={`relative w-full ${finalAspect}`}>
+        <div className={`skeleton relative w-full overflow-hidden ${finalAspect}`}>
           {/* Pre-optimised WebP with our own srcSet from the image manifest. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -94,7 +94,7 @@ export function PhotoSlot({
             loading={priority ? "eager" : "lazy"}
             decoding="async"
             fetchPriority={priority ? "high" : "auto"}
-            className="h-full w-full object-cover"
+            className="relative h-full w-full object-cover"
             style={{ objectPosition: photo.objectPosition }}
           />
           {photo.illustrative && showIllustrativeLabel && (
@@ -115,7 +115,7 @@ export function PhotoSlot({
       <figure
         className={`overflow-hidden rounded-2xl border border-border-subtle bg-stone/40 ${className}`}
       >
-        <div className={`relative w-full ${finalAspect}`}>
+        <div className={`skeleton relative w-full overflow-hidden ${finalAspect}`}>
           <Image src={src} alt={finalAlt} fill className="object-cover" sizes={sizes} />
         </div>
         {finalCaption && (

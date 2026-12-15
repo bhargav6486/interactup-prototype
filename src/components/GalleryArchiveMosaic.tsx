@@ -77,7 +77,7 @@ function PhotoTileCard({ tile }: { tile: PhotoTile }) {
   const photo = getImage(tile.imageId);
   return (
     <figure className="image-reveal-frame overflow-hidden rounded-[20px] border border-border-subtle bg-surface">
-      <div className="image-reveal relative aspect-[4/5] w-full overflow-hidden">
+      <div className="skeleton image-reveal relative aspect-[4/5] w-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={photo.src}
@@ -88,7 +88,7 @@ function PhotoTileCard({ tile }: { tile: PhotoTile }) {
           alt={photo.alt}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="relative h-full w-full object-cover"
           style={{ objectPosition: photo.objectPosition }}
         />
         {photo.illustrative && <IllustrativeBadge className="absolute bottom-2 left-2" />}
